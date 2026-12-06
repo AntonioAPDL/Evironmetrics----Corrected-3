@@ -110,6 +110,7 @@ def discover(campaign):
         if family is None:
             continue
         cfg = load_yaml(run / "resolved_config.yaml")
+        require(cfg["run"]["run_id"] == run.name and cfg["dates"]["data_start"] == "1987-05-29", "Run identity or full-history start differs: " + run.name)
         cutoff = str(planned_row.get("cutoff") or cfg.get("dates", {}).get("cutoff_date", cfg.get("dates", {}).get("cutoff", ""))).replace("-", "")
         if cutoff not in CUTOFFS:
             cutoff = next((c for c in CUTOFFS if "_" + c + "_" in run.name), "")
@@ -128,6 +129,7 @@ def discover(campaign):
             acceptance = json.loads(acceptance_path.read_text())
             metadata = json.loads(metadata_path.read_text())
             require(acceptance.get("passed") is True and acceptance.get("numerical_complete") is True and acceptance.get("input_equivalence_verified") is True and all(acceptance["checks"].values()), "Gaussian numerical acceptance failed: " + run.name)
+            require(acceptance["effective_start"] == "1987-05-29" and acceptance["effective_end"] == origin.isoformat() and acceptance["expected_T"] == equivalence["cutoffs"][cutoff]["historical_rows"], "Accepted historical window differs: " + run.name)
             require(metadata.get("status") == "passed" and metadata.get("internal_scale") == "log1p_cms" and metadata["source_commit"] == frozen["source"]["commit"], "Unverified corrected prediction units/source: " + run.name)
             require(metadata["family"] == family and metadata["cutoff"] == cutoff and metadata["run_id"] == run.name and metadata["config_sha256"] == planned_row["config_sha256"], "Prediction/configuration identity mismatch: " + run.name)
             require(sha(planned_row["config_path"]) == planned_row["config_sha256"], "Source configuration changed after fitting: " + run.name)
@@ -137,12 +139,12 @@ def discover(campaign):
             extra = dict(acceptance_path=str(acceptance_path), acceptance_sha256=sha(acceptance_path),
                          prediction_metadata_path=str(metadata_path), prediction_metadata_sha256=sha(metadata_path),
                          predictive_method=metadata["predictive_method"], source_commit=metadata["source_commit"],
-                         expected_draws=metadata["draws"], source_config_sha256=metadata["config_sha256"])
+                         expected_draws=metadata["draws"], source_config_path=planned_row["config_path"], source_config_sha256=metadata["config_sha256"])
         result.append(dict(cutoff=cutoff, origin_date=origin.isoformat(),
                            model_id=FAMILIES[family], family=family, run_id=run.name, run_root=str(run),
                            prediction_path=str(prediction), score_path=str(score),
                            prediction_sha256=sha(prediction), config_sha256=sha(run / "resolved_config.yaml"),
-                           run_manifest_sha256=sha(path), **extra))
+                           score_sha256=sha(score), run_manifest_sha256=sha(path), **extra))
     require(len(result) == 15 and {(r["cutoff"], r["family"]) for r in result} == {(c, f) for c in CUTOFFS for f in FAMILIES},
             "A complete campaign requires exactly five cutoffs times three Gaussian variants")
     return sorted(result, key=lambda r: (r["cutoff"], r["model_id"]))
@@ -302,18 +304,38 @@ def revised_claims(root, origins, dims):
     text, n = re.subn(r"Gaussian U models 64, Gaussian M models 48", lambda _: replacement, text)
     require(n == 1, "The Gaussian draw-count sentence needs manual reconciliation")
     text = text.replace("The AL and exAL fits use mean-field VB; Gaussian variants use Gaussian filtering and smoothing.",
-        "The AL and exAL fits use mean-field VB. The Gaussian univariate model uses conjugate filtering and Student-$t$ observation prediction; the multivariate Gaussian variants alternate Gaussian state filtering and smoothing with variational variance updates.")
+        "The AL and exAL fits use mean-field VB. The Gaussian univariate model uses conjugate normal--inverse-gamma filtering and Student-$t$ observation prediction; the multivariate Gaussian variants alternate Gaussian state filtering and smoothing with variational variance updates.")
     appendix = (root / "appendices.tex").read_text().replace(
         "AL and exAL fits use mean-field variational Bayes (VB); Gaussian variants use Gaussian filtering and smoothing.",
-        "AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates.")
+        "AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate normal--inverse-gamma filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates.")
     evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28), gaussian_transfer_28day_improvement_origins=n28,
                     gaussian_transfer_8day_improvement_origins=n8, eight_day_minimum_methods=groups, draw_counts=counts)
     return text, appendix, evidence
 
 
+def revised_package(root):
+    package = json.loads((root / "PUBLICATION_PACKAGE.json").read_text())
+    redirects = {
+        "main_aggregate": "comparisons/aggregate.csv",
+        "main_calibration": "diagnostics/results/interval_summary.csv",
+        "si_origin_crps": "comparisons/by_origin_horizon.csv",
+        "si_exact_score_sensitivity": "diagnostics/results/summary_pooled.csv",
+        "si_discharge_score": "diagnostics/results/summary_pooled.csv",
+        "si_origin_coverage": "diagnostics/results/interval_summary.csv",
+    }
+    for asset in package["submitted_assets"]:
+        if asset["id"] in redirects:
+            asset["sources"] = [str(BASE / redirects[asset["id"]])]
+    package.setdefault("additional_retained_evidence", []).append({
+        "id": "gaussian_full_history_authority", "path": str(BASE / "publication_manifest.csv"),
+        "disposition": "repository", "note": "Current 45-row authority with fifteen corrected Gaussian fits; previous scientific bundles are retained as historical evidence."})
+    return package
+
+
 def import_campaign(root, campaign):
     require(not (root / BASE).exists(), "This article already has a Gaussian replacement bundle; use --check or a new worktree")
     sources = discover(campaign)
+    figure_hashes = {a["path"]: sha(root / a["path"]) for a in json.loads((root / "PUBLICATION_PACKAGE.json").read_text())["submitted_assets"] if a["kind"] == "figure"}
     # All imports are built away from active article paths until validation ends.
     with tempfile.TemporaryDirectory(prefix="gaussian-article-", dir=root / "artifacts") as tmp:
         stage = Path(tmp)
@@ -344,14 +366,18 @@ def import_campaign(root, campaign):
         (stage / "previous_appendices.tex").write_bytes((root / "appendices.tex").read_bytes())
         (stage / "revised_wileyNJD-APA.tex").write_text(main)
         (stage / "revised_appendices.tex").write_text(appendix)
+        (stage / "previous_PUBLICATION_PACKAGE.json").write_bytes((root / "PUBLICATION_PACKAGE.json").read_bytes())
+        dump(stage / "revised_PUBLICATION_PACKAGE.json", revised_package(root))
         for s in sources:
             for path_field, hash_field in (("prediction_path", "prediction_sha256"), ("acceptance_path", "acceptance_sha256"),
-                                          ("prediction_metadata_path", "prediction_metadata_sha256")):
+                                          ("prediction_metadata_path", "prediction_metadata_sha256"),
+                                          ("score_path", "score_sha256"), ("source_config_path", "source_config_sha256")):
                 require(sha(s[path_field]) == s[hash_field], "Accepted campaign source changed during import: " + s[path_field])
         dump(stage / "source_manifest.json", {"schema": 1, "campaign_root": str(campaign), "sources": sources,
              "draw_counts": [{"cutoff": c, "model_id": m, "n_values_nominal": int(v["n_values_nominal"])} for (c,m),v in sorted(dims.items())],
              "historical_article_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
-             "preserved_non_gaussian_rows": True, "source_predictions_unchanged": all(sha(s["prediction_path"]) == s["prediction_sha256"] for s in sources)})
+             "preserved_non_gaussian_rows": True, "submitted_figure_sha256": figure_hashes,
+             "source_predictions_unchanged": all(sha(s["prediction_path"]) == s["prediction_sha256"] for s in sources)})
         inventory = {str(p.relative_to(stage)): sha(p) for p in stage.rglob("*") if p.is_file()}
         dump(stage / "manifest.json", {"schema": 1, "status": "validated", "files": inventory})
         shutil.copytree(stage, root / BASE)
@@ -359,11 +385,29 @@ def import_campaign(root, campaign):
     active = {"schema": 1, "kind": "gaussian_correctness_refit", "bundle": str(BASE), "manifest_sha256": sha(root / BASE / "manifest.json"),
               "publication_manifest": str(BASE / "publication_manifest.csv"), "compact_inputs": redirects,
               "draw_counts": json.loads((root / BASE / "source_manifest.json").read_text())["draw_counts"]}
-    dump(root / ACTIVE, active)
-    (root / "wileyNJD-APA.tex").write_bytes((root / BASE / "revised_wileyNJD-APA.tex").read_bytes())
-    (root / "appendices.tex").write_bytes((root / BASE / "revised_appendices.tex").read_bytes())
-    command([sys.executable, "scripts/compact_publication.py", "--root", root, "--refresh-sources"], root)
-    check(root)
+    old_manifest = json.loads((root / "artifacts/compact_publication/manifest.json").read_text())
+    paths = {ACTIVE, Path("wileyNJD-APA.tex"), Path("appendices.tex"), Path("PUBLICATION_PACKAGE.json"),
+             Path("artifacts/compact_publication/manifest.json"), *(Path(p) for p in old_manifest["outputs"])}
+    before = {p: (root / p).read_bytes() if (root / p).is_file() else None for p in paths}
+    try:
+        dump(root / ACTIVE, active)
+        for name in ("wileyNJD-APA.tex", "appendices.tex", "PUBLICATION_PACKAGE.json"):
+            (root / name).write_bytes((root / BASE / ("revised_" + name)).read_bytes())
+        command([sys.executable, "scripts/compact_publication.py", "--root", root, "--refresh-sources"], root)
+        check(root)
+    except BaseException:
+        # Restore every previously active article byte. Keep failed derived
+        # evidence in the ignored review tree; model fits are never touched.
+        for path, content in before.items():
+            if content is None:
+                (root / path).unlink(missing_ok=True)
+            else:
+                (root / path).write_bytes(content)
+        (root / "reports").mkdir(exist_ok=True)
+        quarantine = Path(tempfile.mkdtemp(prefix="gaussian-import-failed-", dir=root / "reports"))
+        shutil.move(str(root / BASE), str(quarantine / "gaussian_refit_revision"))
+        print("Article activation failed; previous article restored. Derived evidence: " + str(quarantine), file=sys.stderr)
+        raise
 
 
 def check(root):
@@ -375,12 +419,18 @@ def check(root):
     require(manifest["status"] == "validated", "Replacement has not passed validation")
     for rel, expected in manifest["files"].items():
         require(sha(base / rel) == expected, "Replacement file changed: " + rel)
+    source = json.loads((base / "source_manifest.json").read_text())
+    for rel, expected in source["submitted_figure_sha256"].items():
+        require(sha(root / rel) == expected, "An unchanged submitted figure was altered: " + rel)
     for rel in ("aggregate.csv", "by_origin_horizon.csv", "per_time.csv"):
         preserved(read(root / "artifacts/comment2_revision/external_baselines" / rel), read(base / "comparisons" / rel), rel)
     for p in (base / "diagnostics/results").glob("*.csv"):
         old = root / "artifacts/no_refit_revision/results" / p.name
         if old.exists():
             preserved(read(old), read(p), p.name)
+    require((root / "wileyNJD-APA.tex").read_bytes() == (base / "revised_wileyNJD-APA.tex").read_bytes(), "Current text differs from reviewed data-derived comparisons")
+    require((root / "appendices.tex").read_bytes() == (base / "revised_appendices.tex").read_bytes(), "Current appendix differs from reviewed Gaussian computation description")
+    require((root / "PUBLICATION_PACKAGE.json").read_bytes() == (base / "revised_PUBLICATION_PACKAGE.json").read_bytes(), "Publication display lineage is stale")
     command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
     print("Gaussian article replacement verified: 15 runs; unchanged non-Gaussian scientific rows; portable scoring evidence; current tables.")
 
