@@ -21,6 +21,58 @@ CSPEC.loader.exec_module(compact)
 
 
 class GaussianPromotionTests(unittest.TestCase):
+    def test_variational_residuals_accept_r_array_or_named_object(self):
+        for value in ([1e-9, 2.5e-7], {"sigma": 1e-9, "forecast_covariance": 2.5e-7}):
+            promotion.accepted_factor_residual({"factor_update_residual": value, "residual_threshold": .001}, "ndlm_main_drop")
+        promotion.accepted_factor_residual({"factor_update_residual": None}, "ndlm_univar_keep")
+        for value in ([1e-9], [1e-9, float("nan")], [1e-9, .002], [True, 0], None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "factor-update residuals"):
+                promotion.accepted_factor_residual({"factor_update_residual": value, "residual_threshold": .001}, "ndlm_main_keep")
+
+    def test_portable_gate_requires_exact_accepted_distribution_lineage(self):
+        with tempfile.TemporaryDirectory() as d:
+            campaign = Path(d)
+            directory = campaign / "control/portable_forecasts"; directory.mkdir(parents=True)
+            for name in ("acceptance", "predictions"):
+                (campaign / "control" / name).mkdir()
+            cases = []
+            for i in range(15):
+                rid = "case_" + str(i)
+                path = directory / (rid + ".rds"); path.write_bytes(b"fixture distribution")
+                meta_path = directory / (rid + ".json")
+                prediction = dict(family="ndlm_main_drop", cutoff="20221225", predictive_method="gaussian_variational_scale_mixture",
+                                  target_dates=["2022-12-26"], draws=4096, seed=777,
+                                  prediction_path=str(campaign / (rid + "_cache.rds")), prediction_sha256="cache_hash")
+                acceptance = dict(fit_path=str(campaign / (rid + "_fit.RData")), fit_sha256="fit_hash")
+                metadata = dict(run_id=rid, verification_status="passed", exact_production_cache_regeneration_identical=True,
+                                full_fit_loaded_for_regeneration=False, historical_arrays_included=False,
+                                family=prediction["family"], cutoff=prediction["cutoff"], internal_scale="log1p_cms",
+                                sample_dependence="marginal_per_lead", prediction_method=prediction["predictive_method"],
+                                forecast_dates=prediction["target_dates"], production_draws=4096, production_seed=777,
+                                portable_path=str(path), portable_sha256=promotion.sha(path), portable_bytes=path.stat().st_size,
+                                source_fit_path=acceptance["fit_path"], source_fit_sha256="fit_hash",
+                                actual_cache_path=prediction["prediction_path"], actual_cache_sha256="cache_hash")
+                promotion.dump(meta_path, metadata)
+                promotion.dump(campaign / "control/acceptance" / (rid + ".json"), acceptance)
+                promotion.dump(campaign / "control/predictions" / (rid + ".json"), prediction)
+                cases.append(dict(run_id=rid, portable_path=str(path), portable_sha256=promotion.sha(path),
+                                  portable_bytes=path.stat().st_size, metadata_path=str(meta_path), metadata_sha256=promotion.sha(meta_path)))
+            status = dict(state="complete", accepted=15, exported_verified=15, historical_arrays_included=False,
+                          all_exact_regeneration_without_full_fit=True, cases=cases)
+            promotion.dump(directory / "status.json", status)
+            expected = {r["run_id"] for r in cases}
+            self.assertEqual(set(promotion.portable_distributions(campaign, expected)), expected)
+            status["state"] = "monitoring"; promotion.dump(directory / "status.json", status)
+            with self.assertRaisesRegex(ValueError, "Fifteen verified"):
+                promotion.portable_distributions(campaign, expected)
+            status["state"] = "complete"
+            changed = Path(cases[0]["metadata_path"])
+            metadata = json.loads(changed.read_text()); metadata["actual_cache_sha256"] = "different_cache"
+            promotion.dump(changed, metadata); cases[0]["metadata_sha256"] = promotion.sha(changed)
+            promotion.dump(directory / "status.json", status)
+            with self.assertRaisesRegex(ValueError, "source differs"):
+                promotion.portable_distributions(campaign, expected)
+
     def test_incomplete_campaign_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "runs").mkdir()

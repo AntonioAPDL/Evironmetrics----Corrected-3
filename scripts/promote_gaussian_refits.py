@@ -85,6 +85,71 @@ def load_yaml(path):
         return yaml.safe_load(f)
 
 
+def accepted_factor_residual(acceptance, family):
+    """R JSON exports may encode the two residuals as an array or an object."""
+    value = acceptance.get("factor_update_residual")
+    if family == "ndlm_univar_keep":
+        require(value is None, "Conjugate Gaussian model has unexpected factor-update residuals")
+        return
+    values = list(value.values()) if isinstance(value, dict) else value
+    threshold = acceptance.get("residual_threshold")
+    require(isinstance(values, list) and len(values) == 2 and
+            isinstance(threshold, (int, float)) and not isinstance(threshold, bool) and
+            math.isfinite(threshold) and threshold > 0 and
+            all(isinstance(v, (int, float)) and not isinstance(v, bool) and
+                math.isfinite(v) and 0 <= v <= threshold for v in values),
+            "Invalid or incomplete Gaussian factor-update residuals")
+
+
+def portable_distributions(campaign, run_ids):
+    """Verify the separately exported, freshly regenerated forecast distributions."""
+    directory = campaign / "control/portable_forecasts"
+    status = json.loads((directory / "status.json").read_text())
+    expected = set(run_ids)
+    require(len(expected) == 15 and status.get("state") == "complete" and
+            status.get("accepted") == status.get("exported_verified") == 15 and
+            status.get("historical_arrays_included") is False and
+            status.get("all_exact_regeneration_without_full_fit") is True,
+            "Fifteen verified portable forecast distributions are required")
+    rows = status["cases"]
+    require(len(rows) == 15 and {r["run_id"] for r in rows} == expected,
+            "Portable forecast export cases differ from the accepted campaign")
+    result = {}
+    for record in rows:
+        rid = record["run_id"]
+        path, metadata_path = directory / (rid + ".rds"), directory / (rid + ".json")
+        require(Path(record["portable_path"]).resolve() == path.resolve() and
+                Path(record["metadata_path"]).resolve() == metadata_path.resolve() and
+                sha(metadata_path) == record["metadata_sha256"], "Portable metadata identity changed: " + rid)
+        metadata = json.loads(metadata_path.read_text())
+        acceptance = json.loads((campaign / "control/acceptance" / (rid + ".json")).read_text())
+        prediction = json.loads((campaign / "control/predictions" / (rid + ".json")).read_text())
+        require(metadata.get("verification_status") == "passed" and
+                metadata.get("exact_production_cache_regeneration_identical") is True and
+                metadata.get("full_fit_loaded_for_regeneration") is False and
+                metadata.get("historical_arrays_included") is False,
+                "Portable distribution has not passed independent regeneration: " + rid)
+        require(metadata["run_id"] == rid and metadata["family"] == prediction["family"] and
+                metadata["cutoff"] == prediction["cutoff"] and metadata["internal_scale"] == "log1p_cms" and
+                metadata["sample_dependence"] == "marginal_per_lead" and
+                metadata["prediction_method"] == prediction["predictive_method"] and
+                metadata["forecast_dates"] == prediction["target_dates"] and
+                metadata["production_draws"] == prediction["draws"] and
+                metadata["production_seed"] == prediction["seed"], "Portable forecast identity differs: " + rid)
+        require(Path(metadata["portable_path"]).resolve() == path.resolve() and
+                metadata["portable_sha256"] == record["portable_sha256"] == sha(path) and
+                path.stat().st_size == metadata["portable_bytes"] == record["portable_bytes"],
+                "Portable distribution hash or size differs: " + rid)
+        require(metadata["source_fit_sha256"] == acceptance["fit_sha256"] and
+                Path(metadata["source_fit_path"]).resolve() == Path(acceptance["fit_path"]).resolve() and
+                metadata["actual_cache_sha256"] == prediction["prediction_sha256"] and
+                Path(metadata["actual_cache_path"]).resolve() == Path(prediction["prediction_path"]).resolve(),
+                "Portable forecast source differs from the accepted fit/cache: " + rid)
+        result[rid] = dict(portable_path=str(path), portable_sha256=sha(path),
+                           portable_metadata_path=str(metadata_path), portable_metadata_sha256=sha(metadata_path))
+    return result
+
+
 def discover(campaign):
     result = []
     plan_path = campaign / "control/campaign.json"
@@ -103,6 +168,7 @@ def discover(campaign):
         require(sha(preflight_path) == frozen["config_preflight_sha256"] and json.loads(preflight_path.read_text()).get("passed") is True, "Unverified configuration/verification-truth preflight")
         state = json.loads((control / "status.json").read_text())
         require(state.get("state") == "complete" and state.get("accepted") == 15 and all(state["cases"].get(rid, {}).get("status") == "accepted" for rid in planned), "Campaign has not completed all fifteen accepted fits")
+    portable = portable_distributions(campaign, planned)
     for path in sorted((campaign / "runs").glob("*/run_manifest.yaml")):
         run = path.parent
         planned_row = planned.get(run.name, {})
@@ -129,6 +195,7 @@ def discover(campaign):
             acceptance = json.loads(acceptance_path.read_text())
             metadata = json.loads(metadata_path.read_text())
             require(acceptance.get("passed") is True and acceptance.get("numerical_complete") is True and acceptance.get("input_equivalence_verified") is True and all(acceptance["checks"].values()), "Gaussian numerical acceptance failed: " + run.name)
+            accepted_factor_residual(acceptance, family)
             require(acceptance["effective_start"] == "1987-05-29" and acceptance["effective_end"] == origin.isoformat() and acceptance["expected_T"] == equivalence["cutoffs"][cutoff]["historical_rows"], "Accepted historical window differs: " + run.name)
             require(metadata.get("status") == "passed" and metadata.get("internal_scale") == "log1p_cms" and metadata["source_commit"] == frozen["source"]["commit"], "Unverified corrected prediction units/source: " + run.name)
             require(metadata["family"] == family and metadata["cutoff"] == cutoff and metadata["run_id"] == run.name and metadata["config_sha256"] == planned_row["config_sha256"], "Prediction/configuration identity mismatch: " + run.name)
@@ -139,7 +206,8 @@ def discover(campaign):
             extra = dict(acceptance_path=str(acceptance_path), acceptance_sha256=sha(acceptance_path),
                          prediction_metadata_path=str(metadata_path), prediction_metadata_sha256=sha(metadata_path),
                          predictive_method=metadata["predictive_method"], source_commit=metadata["source_commit"],
-                         expected_draws=metadata["draws"], source_config_path=planned_row["config_path"], source_config_sha256=metadata["config_sha256"])
+                         expected_draws=metadata["draws"], source_config_path=planned_row["config_path"], source_config_sha256=metadata["config_sha256"],
+                         **portable[run.name])
         result.append(dict(cutoff=cutoff, origin_date=origin.isoformat(),
                            model_id=FAMILIES[family], family=family, run_id=run.name, run_root=str(run),
                            prediction_path=str(prediction), score_path=str(score),
@@ -366,15 +434,40 @@ def import_campaign(root, campaign):
                 target = stage / "workflow_acceptance" / source.parent.name / source.name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
+            for field in ("portable_path", "portable_metadata_path"):
+                source = Path(s[field])
+                target = stage / "forecast_distributions" / source.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+        portable_directory = campaign / "control/portable_forecasts"
+        shutil.copyfile(portable_directory / "status.json", stage / "workflow_acceptance/portable_forecasts_status.json")
+        plan = json.loads((campaign / "control/campaign.json").read_text())
+        freeze = json.loads((campaign / "control/source_freeze.json").read_text())
+        helper = Path(plan["repo_root"]) / "R/environmetrics/02_helpers_core.R"
+        require(sha(helper) == freeze["source"]["files"]["R/environmetrics/02_helpers_core.R"],
+                "Frozen portable forecasting helper changed")
+        require(all(json.loads(Path(s["portable_metadata_path"]).read_text())["core_helper_sha256"] == sha(helper) for s in sources),
+                "Portable regeneration used a different prediction helper")
+        replay = stage / "reproduce/forecast_distributions"
+        replay.mkdir(parents=True)
+        shutil.copyfile(helper, replay / "02_helpers_core.R")
+        for name in ("export_distribution.R", "verify_distribution.R"):
+            source = portable_directory / name
+            expected = "export_script_sha256" if name.startswith("export") else "verification_script_sha256"
+            require(all(json.loads(Path(s["portable_metadata_path"]).read_text())[expected] == sha(source) for s in sources),
+                    "Portable export/verification source changed: " + name)
+            shutil.copyfile(source, replay / name)
         command(["Rscript", "--vanilla", root / "scripts/export_gaussian_refit_predictions.R", root,
                  stage / "sources.csv", stage / "export"], root)
         daily, dims = prepare_bundle(root, stage, sources)
         origins, aggregate = comparison_tables(root, stage, daily)
         authority_rows(root, stage, sources, origins)
-        for name in ("promote_gaussian_refits.py", "export_gaussian_refit_predictions.R", "compact_publication.py"):
+        for name in ("promote_gaussian_refits.py", "export_gaussian_refit_predictions.R", "verify_gaussian_portable_forecasts.R", "compact_publication.py"):
             target = stage / "reproduce/article" / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / "scripts" / name, target)
+        command(["Rscript", "--vanilla", root / "scripts/verify_gaussian_portable_forecasts.R", stage,
+                 stage / "workflow_acceptance/portable_regeneration.json"], root)
         main, appendix, claims = revised_claims(root, origins, dims)
         dump(stage / "claims.json", claims)
         (stage / "previous_wileyNJD-APA.tex").write_bytes((root / "wileyNJD-APA.tex").read_bytes())
@@ -386,6 +479,7 @@ def import_campaign(root, campaign):
         for s in sources:
             for path_field, hash_field in (("prediction_path", "prediction_sha256"), ("acceptance_path", "acceptance_sha256"),
                                           ("prediction_metadata_path", "prediction_metadata_sha256"),
+                                          ("portable_path", "portable_sha256"), ("portable_metadata_path", "portable_metadata_sha256"),
                                           ("score_path", "score_sha256"), ("source_config_path", "source_config_sha256")):
                 require(sha(s[path_field]) == s[hash_field], "Accepted campaign source changed during import: " + s[path_field])
         dump(stage / "source_manifest.json", {"schema": 1, "campaign_root": str(campaign), "sources": sources,

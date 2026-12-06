@@ -34,7 +34,13 @@ Each run must provide:
   draws in rows and the 28 consecutive verified forecast days in columns;
 - `post/outputs/<run_id>/tables/crps_forecast_per_time.csv`;
 - explicit prediction metadata, numerical acceptance and the common-input
-  equivalence evidence recorded by the workflow campaign.
+  equivalence evidence recorded by the workflow campaign;
+- `control/portable_forecasts/status.json` confirming all fifteen minimal
+  forecast distributions were exported and independently regenerated the actual
+  retained prediction matrices exactly, in a fresh process without loading a
+  full fit. This verification precedes full-fit archival; the minimal
+  distributions, metadata and frozen prediction helper are copied into the new
+  article bundle during import.
 
 The article importer independently recalculates the original quantile-grid
 score from the saved predictions and checks the production score for each
@@ -47,6 +53,15 @@ fitting models or generating draws. Draw counts come from actual saved matrices.
 Every non-Gaussian scientific cell must reproduce exactly. The independent
 replay is also checked against the production Gaussian scores. Source prediction
 hashes are checked again after derivation.
+
+The retained minimal distributions preserve Student-t location, scale and
+degrees of freedom for N-U-T1, and forecast state moments, full gauge loadings
+and variational observation-variance factors for the multivariate models.
+`scripts/verify_gaussian_portable_forecasts.R` repeats exact cache regeneration
+using paths entirely inside the article bundle. It does not change the draws
+used for scientific scores. Historical state arrays and full fits are excluded
+from the synchronized article; verified full-fit archive copies and originals
+remain in runtime storage.
 
 ## Import and verification
 
