@@ -271,9 +271,14 @@ def revised_claims(root, origins, dims):
     text = (root / "wileyNJD-APA.tex").read_text()
     lookup = {(r["cutoff_date"].replace("-", ""), r["model"], int(r["horizon_days"])): float(r["mean_crps"]) for r in origins}
     candidates = tuple(FAMILIES.values()) + ("AL-U-T1", "AL-M-T0", "AL-M-T1", "exAL-U-T1", "exAL-M-T0", "exAL-M-T1", "RAW-GLOFAS", "RAW-NWS")
+    bayesian_candidates = tuple(m for m in candidates if not m.startswith("RAW-"))
     months = dict(zip(CUTOFFS, ("January 2021", "November 2021", "December 2021", "May 2022", "December 2022")))
-    def wins(method, h):
-        return sum(lookup[c, method, h] <= min(lookup[c, m, h] for m in candidates if (c,m,h) in lookup) for c in CUTOFFS)
+    def origins_text(n):
+        return ("all five origins" if n == 5 else ("none of the five origins" if n == 0 else ("one", "two", "three", "four")[n-1] + " of the five origins"))
+    def joined(values):
+        return values[0] if len(values) == 1 else ", ".join(values[:-1]) + " and " + values[-1]
+    def wins(method, h, candidate_set=candidates):
+        return sum(lookup[c, method, h] <= min(lookup[c, m, h] for m in candidate_set if (c,m,h) in lookup) for c in CUTOFFS)
     n28, n8 = (sum(lookup[c,"N-M-T1",h] < lookup[c,"N-M-T0",h] for c in CUTOFFS) for h in (28,8))
     groups = {}
     for c in CUTOFFS:
@@ -281,10 +286,10 @@ def revised_claims(root, origins, dims):
         for m in candidates:
             if lookup[c,m,8] == best:
                 groups.setdefault(m, []).append(months[c])
-    eight = "; ".join(m.replace("RAW-NWS", "raw NWS").replace("RAW-GLOFAS", "raw GloFAS") + " in " + ", ".join(v) for m,v in groups.items())
+    eight = "; ".join(m.replace("RAW-NWS", "raw NWS").replace("RAW-GLOFAS", "raw GloFAS") + " in " + joined(v) for m,v in groups.items())
     paragraph = ("Within AL and exAL, source inclusion and retention of forecast transfer improve 28-day CRPS at every origin. "
-        f"The exAL-M-T1 model has the lowest score among the nine Bayesian variants and raw products at {wins('exAL-M-T1',28)} of five origins over 28 days. "
-        f"For the Gaussian likelihood, N-M-T1 improves on N-M-T0 at {n28} origins over 28 days and {n8} origins over eight days. "
+        f"The exAL-M-T1 model has the lowest score among the nine Bayesian variants and raw products at {origins_text(wins('exAL-M-T1',28))} over 28 days. "
+        f"For the Gaussian likelihood, N-M-T1 improves on N-M-T0 at {origins_text(n28)} over 28 days and {origins_text(n8)} over eight days. "
         f"Eight-day minima among the Bayesian variants and raw products occur for {eight}. "
         "Source inclusion improves exAL at four origins and AL at three over eight days; exAL-M-T1 improves on AL-M-T1 at four.")
     text, n = re.subn(r"^Within AL and exAL,.*$", lambda _: paragraph, text, flags=re.MULTILINE)
@@ -295,7 +300,13 @@ def revised_claims(root, origins, dims):
     text = text.replace("Large discharge-scale scores for N-M-T1 and exAL-M-T0 reveal extreme-tail sensitivity.",
                         "Discharge-scale scores also reflect the influence of predictive tail values.")
     text = text.replace("It outperforms the other Bayesian variants at every origin and EMOS at four of five origins;",
-                        f"It has the lowest 28-day CRPS among the nine Bayesian variants at {wins('exAL-M-T1',28)} of five origins and improves on EMOS at four;" )
+                        f"It has the lowest 28-day CRPS among the nine Bayesian variants at {origins_text(wins('exAL-M-T1',28,bayesian_candidates))} and improves on EMOS at four;" )
+    text = text.replace("its aggregate 28-day advantage also persists on the discharge scale.",
+                        "its aggregate 28-day advantage over raw GloFAS and EMOS also persists on the discharge scale.")
+    raw_nws_better = [months[c] for c in CUTOFFS if lookup[c,"RAW-NWS",8] < lookup[c,"exAL-M-T1",8]]
+    nws_comparison = ("raw NWS improves on exAL-M-T1 over eight days in " + joined(raw_nws_better)) if raw_nws_better else "exAL-M-T1 improves on raw NWS over eight days at every origin"
+    text = text.replace("EMOS performs better in May 2022 over both horizons, whereas raw NWS leads at the two winter eight-day origins.",
+                        "EMOS improves on exAL-M-T1 in May 2022 over both horizons, whereas " + nws_comparison + ".")
     counts = {m: sorted({int(v["n_values_nominal"]) for (c,mm),v in dims.items() if mm == m}) for m in GAUSSIAN}
     def count_text(m):
         v = counts[m]
@@ -305,10 +316,14 @@ def revised_claims(root, origins, dims):
     require(n == 1, "The Gaussian draw-count sentence needs manual reconciliation")
     text = text.replace("The AL and exAL fits use mean-field VB; Gaussian variants use Gaussian filtering and smoothing.",
         "The AL and exAL fits use mean-field VB. The Gaussian univariate model uses conjugate normal--inverse-gamma filtering and Student-$t$ observation prediction; the multivariate Gaussian variants alternate Gaussian state filtering and smoothing with variational variance updates.")
+    text = text.replace("The approximation separates the joint Gaussian state trajectory,",
+                        "For the AL and exAL models, the approximation separates the joint Gaussian state trajectory,")
     appendix = (root / "appendices.tex").read_text().replace(
         "AL and exAL fits use mean-field variational Bayes (VB); Gaussian variants use Gaussian filtering and smoothing.",
         "AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate normal--inverse-gamma filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates.")
-    evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28), gaussian_transfer_28day_improvement_origins=n28,
+    evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28),
+                    exAL_M_T1_28day_bayesian_minimum_origins=wins("exAL-M-T1",28,bayesian_candidates),
+                    raw_nws_8day_improvement_over_exAL_M_T1_origins=raw_nws_better, gaussian_transfer_28day_improvement_origins=n28,
                     gaussian_transfer_8day_improvement_origins=n8, eight_day_minimum_methods=groups, draw_counts=counts)
     return text, appendix, evidence
 
@@ -410,7 +425,7 @@ def import_campaign(root, campaign):
         raise
 
 
-def check(root):
+def check(root, check_tables=True):
     active = json.loads((root / ACTIVE).read_text())
     require(active["kind"] == "gaussian_correctness_refit" and active["schema"] == 1, "Unknown active scientific authority")
     base = root / active["bundle"]
@@ -431,7 +446,8 @@ def check(root):
     require((root / "wileyNJD-APA.tex").read_bytes() == (base / "revised_wileyNJD-APA.tex").read_bytes(), "Current text differs from reviewed data-derived comparisons")
     require((root / "appendices.tex").read_bytes() == (base / "revised_appendices.tex").read_bytes(), "Current appendix differs from reviewed Gaussian computation description")
     require((root / "PUBLICATION_PACKAGE.json").read_bytes() == (base / "revised_PUBLICATION_PACKAGE.json").read_bytes(), "Publication display lineage is stale")
-    command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
+    if check_tables:
+        command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
     print("Gaussian article replacement verified: 15 runs; unchanged non-Gaussian scientific rows; portable scoring evidence; current tables.")
 
 
@@ -440,9 +456,10 @@ def main():
     p.add_argument("--article-root", type=Path, default=ROOT)
     p.add_argument("--campaign-root", type=Path)
     p.add_argument("--check", action="store_true")
+    p.add_argument("--check-sources", action="store_true", help="Validate current scientific inputs before regenerating presentation tables")
     a = p.parse_args()
-    if a.check:
-        check(a.article_root.resolve())
+    if a.check or a.check_sources:
+        check(a.article_root.resolve(), check_tables=not a.check_sources)
     else:
         require(a.campaign_root is not None, "--campaign-root is required for import")
         import_campaign(a.article_root.resolve(), a.campaign_root.resolve())

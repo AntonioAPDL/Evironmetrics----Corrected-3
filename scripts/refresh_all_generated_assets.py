@@ -9,6 +9,7 @@ from pathlib import Path
 
 from comment1_figure_revision import reapply_comment1_figure_revision, verify_comment1_figure_revision
 from article_runtime_bindings import binding_as_optional_path, binding_as_path, load_runtime_bindings
+from active_publication import refresh_active_authority
 
 def run(cmd: list[str]) -> None:
     print('+', ' '.join(cmd))
@@ -79,6 +80,8 @@ def main() -> None:
     args = parser.parse_args()
 
     article_root = args.article_root.resolve()
+    if refresh_active_authority(article_root):
+        return
     verify_comment1_figure_revision(article_root)
     bindings = load_runtime_bindings(article_root)
     workflow_root = args.workflow_root.resolve() if args.workflow_root is not None else binding_as_path(bindings, 'workflow_root')

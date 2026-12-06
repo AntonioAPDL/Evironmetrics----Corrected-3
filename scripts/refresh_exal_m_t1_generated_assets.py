@@ -11,6 +11,7 @@ from pathlib import Path
 from article_runtime_bindings import binding_as_path, load_runtime_bindings
 from article_repo_layout import build_layout
 from exal_m_t1_authoritative import load_authoritative_five_run_specs
+from active_publication import refresh_active_authority
 
 REPRESENTATIVE_FILES = [
     'exdqlm_multivar_synth_keep_cutoff_window_posterior_samples.pdf',
@@ -228,6 +229,8 @@ def main() -> None:
     args = parser.parse_args()
 
     article_root = args.article_root.resolve()
+    if refresh_active_authority(article_root):
+        return
     bindings = load_runtime_bindings(article_root)
     runtime_root = (
         args.runtime_root.resolve()

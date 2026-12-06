@@ -8,6 +8,7 @@ from pathlib import Path
 
 from article_asset_manifest import load_manifest, manifest_path
 from article_repo_layout import TABLE_TEX_FILENAMES, build_layout
+from active_publication import refresh_active_authority
 
 CUTOFF_ORDER = ['20210123', '20211112', '20211221', '20220511', '20221225']
 MODEL_ORDER = ['N-U-T1', 'N-M-T0', 'N-M-T1', 'AL-U-T1', 'AL-M-T0', 'AL-M-T1', 'exAL-U-T1', 'exAL-M-T0', 'exAL-M-T1']
@@ -280,6 +281,8 @@ def main() -> None:
     args = parser.parse_args()
 
     article_root = args.article_root.resolve()
+    if refresh_active_authority(article_root):
+        return
     layout = build_layout(article_root)
     layout.ensure_base_dirs()
     manifest = load_manifest(article_root)

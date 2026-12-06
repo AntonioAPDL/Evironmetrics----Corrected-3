@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 from article_repo_layout import build_layout
+from active_publication import refresh_active_authority
 
 MANIFEST_FILES = [
     'he2_bayesian_publication_manifest.md',
@@ -100,6 +101,8 @@ def main() -> None:
     args = parser.parse_args()
 
     article_root = args.article_root.resolve()
+    if refresh_active_authority(article_root):
+        return
     workflow_root = args.workflow_root.resolve()
     layout = build_layout(article_root)
     layout.ensure_base_dirs()
