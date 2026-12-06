@@ -63,6 +63,23 @@ used for scientific scores. Historical state arrays and full fits are excluded
 from the synchronized article; verified full-fit archive copies and originals
 remain in runtime storage.
 
+Both the standalone importer and durable follow-up require all fifteen frozen-
+model and actual-cache Monte Carlo checks to be complete and stable. Completion
+alone is insufficient: primary score changes must be at most one percent, and
+the actual production seeds, cache hashes, fit hashes, verification dates and
+independent larger-sample streams must agree with the accepted records. The
+actual NU production seed is retained separately from the fixed seed 777 used
+for the independent 4,096-draw diagnostic stream.
+
+The new bundle retains the complete small Monte Carlo JSON reports, actual-cache
+analysis, frozen scoring source, runtime analysis source and exact verification
+truth, with SHA256 links. The ordinary `--check` validates these gates entirely
+from retained article files. Bundle-local R replay additionally regenerates all
+reported 4,096-, 8,192- and optional 16,384-draw diagnostic streams from the
+minimal distributions and verifies their scores on both scales, without loading
+full fits or changing publication caches. The discharge transformation is the
+same untruncated `expm1` used for the article scores.
+
 ## Import and verification
 
 Run from the isolated article worktree after the workflow acceptance gate passes:

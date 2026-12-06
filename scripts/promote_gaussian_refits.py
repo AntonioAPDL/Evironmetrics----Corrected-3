@@ -101,6 +101,116 @@ def accepted_factor_residual(acceptance, family):
             "Invalid or incomplete Gaussian factor-update residuals")
 
 
+def monte_carlo_acceptance(plan, freeze, followup, frozen, actual, acceptances, predictions,
+                           frozen_report_sha256, runtime_script_sha256):
+    """Shared live/offline gate; completed calculations alone do not imply stability."""
+    expected = {r["run_id"] for r in plan["cases"]}
+    require(len(expected) == 15 and followup.get("state") == "complete" and
+            followup.get("accepted") == 15 and followup.get("all_frozen_mc_and_actual_cache_checks_completed") is True,
+            "Monte Carlo follow-up has not completed fifteen cases")
+    require(frozen.get("completed") is True and frozen.get("successful_cases") == 15 and
+            frozen.get("requested_cases") == 15 and not frozen.get("skipped_cases") and
+            set(frozen["cases"]) == expected and actual.get("completed") is True and
+            set(actual["cases"]) == expected, "Monte Carlo reports must cover exactly fifteen accepted cases")
+    for report in (frozen, actual):
+        require(report["campaign_sha256"] == freeze["campaign_sha256"] and
+                report["core_helper_sha256"] == freeze["source"]["files"]["R/environmetrics/02_helpers_core.R"] and
+                report["verification_truth_sha256"] == plan["verification_truth"]["copied_sha256"],
+                "Monte Carlo campaign, forecasting helper or verification truth differs")
+    require(frozen["script_sha256"] == freeze["source"]["files"]["scripts/check_gaussian_refit_monte_carlo.R"] and
+            actual["source_mc_sha256"] == frozen_report_sha256 and actual["runtime_script_sha256"] == runtime_script_sha256,
+            "Monte Carlo computation source or frozen-report link differs")
+    keys = {(scale, method, h) for scale in ("log1p_cms", "raw_cms")
+            for method in ("production_quantile_grid", "empirical_distribution", "seven_quantile_grid") for h in (8, 28)}
+    def summary(rows, draws, seed):
+        result = {(r["score_scale"], r["method"], int(r["horizon_days"])): r for r in rows}
+        require(len(rows) == 12 and set(result) == keys and all(
+                r["n_draws"] == draws and r["seed"] == seed and
+                isinstance(r["mean_crps"], (int, float)) and math.isfinite(r["mean_crps"]) and r["mean_crps"] >= 0
+                for r in rows), "Monte Carlo score summaries are incomplete or use different seeds/draw counts")
+        return result
+    def comparison(rows, a, b, na, nb, stable):
+        lookup = {(r["score_scale"], r["method"], int(r["horizon_days"])): r for r in rows}
+        require(len(rows) == 12 and set(lookup) == keys, "Incomplete Monte Carlo comparison cells")
+        for k, row in lookup.items():
+            x, y = a[k]["mean_crps"], b[k]["mean_crps"]
+            delta, relative = abs(y-x), abs(y-x)/max(abs(y), 1e-12)
+            require(row["smaller_draws"] == na and row["larger_draws"] == nb and all(
+                    math.isclose(row[field], value, rel_tol=1e-10, abs_tol=1e-12)
+                    for field, value in (("mean_crps_smaller", x), ("mean_crps_larger", y),
+                                         ("absolute_difference", delta), ("relative_difference", relative))),
+                    "Monte Carlo comparison disagrees with its score summaries")
+            require(not stable or k[1] == "seven_quantile_grid" or relative <= .01,
+                    "Monte Carlo primary-score stability exceeds one percent")
+    for rid in sorted(expected):
+        f, a, accepted, prediction = frozen["cases"][rid], actual["cases"][rid], acceptances[rid], predictions[rid]
+        require(f.get("computation_completed") is True and f.get("primary_change_at_most_one_percent") is True and
+                a.get("completed") is True and a.get("exact_regeneration_identical") is True and
+                a.get("actual_primary_change_at_most_one_percent") is True, "Monte Carlo stability or exact replay failed: " + rid)
+        require(f["fit_sha256"] == a["fit_sha256"] == accepted["fit_sha256"] and
+                Path(f["fit_path"]) == Path(accepted["fit_path"]) and
+                a["actual_cache_sha256"] == prediction["prediction_sha256"] and
+                Path(a["actual_cache_path"]) == Path(prediction["prediction_path"]) and
+                a["actual_seed"] == prediction["seed"] and f["verification_dates"] == prediction["target_dates"] and
+                f["family"] == prediction["family"] and f["cutoff"] == prediction["cutoff"],
+                "Monte Carlo fit/cache/seed/target identity differs: " + rid)
+        sample_rows = {}
+        for name, draws, seed in (("base", 4096, 777), ("larger", 8192, 12345), ("largest", 16384, 24691)):
+            if name not in f["samples"]:
+                require(name == "largest", "Required independent Monte Carlo sample is absent")
+                continue
+            sample = f["samples"][name]
+            control = sample["forecast_draw_control"]
+            require(sample["n_draws"] == draws and sample["seed"] == seed and
+                    control["requested"] == control["actual"] == draws and control["seed"] == seed and
+                    control["resample"] is True and control["cache_used"] is False and
+                    sample["predictive_method"] == prediction["predictive_method"] and
+                    0 <= sample["independent_identity_max_relative_error"] <= 1e-12,
+                    "Independent Monte Carlo draw metadata differs: " + rid)
+            sample_rows[name] = summary(sample["summary"], draws, seed)
+        has_largest = "largest" in sample_rows
+        require(f["escalated_to_16384"] is has_largest, "Monte Carlo escalation metadata disagrees")
+        comparison(f["comparisons"]["4096_vs_8192"], sample_rows["base"], sample_rows["larger"], 4096, 8192, not has_largest)
+        if has_largest:
+            comparison(f["comparisons"]["8192_vs_16384"], sample_rows["larger"], sample_rows["largest"], 8192, 16384, True)
+        current = summary(a["actual_summary"], prediction["draws"], prediction["seed"])
+        actual_largest = "actual4096_vs_16384" in a["comparisons"]
+        comparison(a["comparisons"]["actual4096_vs_8192"], current, sample_rows["larger"], 4096, 8192, not actual_largest)
+        if actual_largest:
+            larger = sample_rows.get("largest")
+            if larger is None:
+                extra = a["additional_samples"]
+                require(extra["n_draws"] == 16384 and extra["seed"] == 24691, "Actual-cache escalation seed/draw count differs")
+                larger = summary(extra["summary"], 16384, 24691)
+            comparison(a["comparisons"]["actual4096_vs_16384"], current, larger, 4096, 16384, True)
+        accepted_score = accepted["score_summary"]
+        accepted_score = accepted_score if isinstance(accepted_score, list) else [accepted_score]
+        scored = [r for r in accepted_score if int(r["horizon_days"]) == 28]
+        require(len(scored) == 1 and math.isclose(scored[0]["mean_crps"], current["log1p_cms", "production_quantile_grid", 28]["mean_crps"], rel_tol=1e-11, abs_tol=1e-12),
+                "Actual-cache Monte Carlo score differs from accepted production score: " + rid)
+    return dict(passed=True, verified_cases=15, all_primary_stability_checks_passed=True,
+                exact_actual_cache_regeneration=True, descriptive_near_ties=frozen.get("descriptive_near_ties", []))
+
+
+def monte_carlo_sources(campaign, run_ids):
+    directory = campaign / "control/mc"
+    plan = json.loads((campaign / "control/campaign.json").read_text())
+    freeze = json.loads((campaign / "control/source_freeze.json").read_text())
+    paths = {"followup": directory / "followup_status.json", "frozen": directory / "all_accepted.json",
+             "actual": directory / "all_accepted.actual_cache.json", "actual_script": directory / "check_actual_cache_monte_carlo.R",
+             "frozen_script": Path(plan["repo_root"]) / "scripts/check_gaussian_refit_monte_carlo.R",
+             "truth": Path(plan["verification_truth"]["copied_path"])}
+    reports = {k: json.loads(paths[k].read_text()) for k in ("followup", "frozen", "actual")}
+    require(set(run_ids) == {r["run_id"] for r in plan["cases"]}, "Monte Carlo cases differ from import candidates")
+    acceptances = {rid: json.loads((campaign / "control/acceptance" / (rid + ".json")).read_text()) for rid in run_ids}
+    predictions = {rid: json.loads((campaign / "control/predictions" / (rid + ".json")).read_text()) for rid in run_ids}
+    require(sha(paths["frozen_script"]) == freeze["source"]["files"]["scripts/check_gaussian_refit_monte_carlo.R"] and
+            sha(paths["truth"]) == plan["verification_truth"]["copied_sha256"], "Monte Carlo script or verification truth changed")
+    acceptance = monte_carlo_acceptance(plan, freeze, reports["followup"], reports["frozen"], reports["actual"],
+                                        acceptances, predictions, sha(paths["frozen"]), sha(paths["actual_script"]))
+    return paths, acceptance
+
+
 def portable_distributions(campaign, run_ids):
     """Verify the separately exported, freshly regenerated forecast distributions."""
     directory = campaign / "control/portable_forecasts"
@@ -169,6 +279,7 @@ def discover(campaign):
         state = json.loads((control / "status.json").read_text())
         require(state.get("state") == "complete" and state.get("accepted") == 15 and all(state["cases"].get(rid, {}).get("status") == "accepted" for rid in planned), "Campaign has not completed all fifteen accepted fits")
     portable = portable_distributions(campaign, planned)
+    monte_carlo_sources(campaign, planned)
     for path in sorted((campaign / "runs").glob("*/run_manifest.yaml")):
         run = path.parent
         planned_row = planned.get(run.name, {})
@@ -424,11 +535,21 @@ def revised_package(root):
 def import_campaign(root, campaign):
     require(not (root / BASE).exists(), "This article already has a Gaussian replacement bundle; use --check or a new worktree")
     sources = discover(campaign)
+    mc_paths, mc_acceptance = monte_carlo_sources(campaign, [s["run_id"] for s in sources])
     figure_hashes = {a["path"]: sha(root / a["path"]) for a in json.loads((root / "PUBLICATION_PACKAGE.json").read_text())["submitted_assets"] if a["kind"] == "figure"}
     # All imports are built away from active article paths until validation ends.
     with tempfile.TemporaryDirectory(prefix="gaussian-article-", dir=root / "artifacts") as tmp:
         stage = Path(tmp)
         write(stage / "sources.csv", sources)
+        mc_files = {}
+        for name, source in mc_paths.items():
+            folder = "reproduce/monte_carlo" if name.endswith("script") else "workflow_acceptance/monte_carlo"
+            target = stage / folder / source.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            mc_files[name] = dict(source_path=str(source), snapshot_relpath=str(target.relative_to(stage)), sha256=sha(target))
+        dump(stage / "workflow_acceptance/monte_carlo/source_files.json", mc_files)
+        dump(stage / "workflow_acceptance/monte_carlo/acceptance.json", mc_acceptance)
         for name in ("campaign.json", "source_freeze.json", "input_equivalence.json", "config_preflight.json", "status.json"):
             source = campaign / "control" / name
             target = stage / "workflow_acceptance" / name
@@ -489,10 +610,13 @@ def import_campaign(root, campaign):
                                           ("score_path", "score_sha256"), ("source_config_path", "source_config_sha256")):
                 require(sha(s[path_field]) == s[hash_field], "Accepted campaign source changed during import: " + s[path_field])
         dump(stage / "source_manifest.json", {"schema": 1, "campaign_root": str(campaign), "sources": sources,
+             "monte_carlo": dict(acceptance=mc_acceptance, files=mc_files),
              "draw_counts": [{"cutoff": c, "model_id": m, "n_values_nominal": int(v["n_values_nominal"])} for (c,m),v in sorted(dims.items())],
              "historical_article_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
              "preserved_non_gaussian_rows": True, "submitted_figure_sha256": figure_hashes,
              "source_predictions_unchanged": all(sha(s["prediction_path"]) == s["prediction_sha256"] for s in sources)})
+        for item in mc_files.values():
+            require(sha(item["source_path"]) == item["sha256"], "Monte Carlo source changed during import")
         inventory = {str(p.relative_to(stage)): sha(p) for p in stage.rglob("*") if p.is_file()}
         dump(stage / "manifest.json", {"schema": 1, "status": "validated", "files": inventory})
         shutil.copytree(stage, root / BASE)
@@ -535,6 +659,7 @@ def check(root, check_tables=True):
     for rel, expected in manifest["files"].items():
         require(sha(base / rel) == expected, "Replacement file changed: " + rel)
     source = json.loads((base / "source_manifest.json").read_text())
+    check_monte_carlo_bundle(base, source)
     for rel, expected in source["submitted_figure_sha256"].items():
         require(sha(root / rel) == expected, "An unchanged submitted figure was altered: " + rel)
     for rel in ("aggregate.csv", "by_origin_horizon.csv", "per_time.csv"):
@@ -549,6 +674,26 @@ def check(root, check_tables=True):
     if check_tables:
         command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
     print("Gaussian article replacement verified: 15 runs; unchanged non-Gaussian scientific rows; portable scoring evidence; current tables.")
+
+
+def check_monte_carlo_bundle(base, source):
+    """Validate the complete MC gate without accessing the original run storage."""
+    evidence = source["monte_carlo"]
+    files = evidence["files"]
+    for item in files.values():
+        require(sha(base / item["snapshot_relpath"]) == item["sha256"], "Retained Monte Carlo evidence changed")
+    value = lambda name: json.loads((base / files[name]["snapshot_relpath"]).read_text())
+    plan = json.loads((base / "workflow_acceptance/campaign.json").read_text())
+    freeze = json.loads((base / "workflow_acceptance/source_freeze.json").read_text())
+    require(sha(base / "workflow_acceptance/campaign.json") == freeze["campaign_sha256"] and
+            files["truth"]["sha256"] == plan["verification_truth"]["copied_sha256"] and
+            files["frozen_script"]["sha256"] == freeze["source"]["files"]["scripts/check_gaussian_refit_monte_carlo.R"],
+            "Retained Monte Carlo campaign, source or truth changed")
+    accepted = {r["run_id"]: json.loads((base / "workflow_acceptance/acceptance" / (r["run_id"] + ".json")).read_text()) for r in source["sources"]}
+    predictions = {r["run_id"]: json.loads((base / "workflow_acceptance/predictions" / (r["run_id"] + ".json")).read_text()) for r in source["sources"]}
+    result = monte_carlo_acceptance(plan, freeze, value("followup"), value("frozen"), value("actual"),
+                                    accepted, predictions, files["frozen"]["sha256"], files["actual_script"]["sha256"])
+    require(result == evidence["acceptance"], "Retained Monte Carlo acceptance summary changed")
 
 
 def main():

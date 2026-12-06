@@ -1,5 +1,6 @@
 """Failure-mode checks for Gaussian article replacement and scientific claims."""
 import csv
+import copy
 import importlib.util
 import json
 from pathlib import Path
@@ -21,6 +22,74 @@ CSPEC.loader.exec_module(compact)
 
 
 class GaussianPromotionTests(unittest.TestCase):
+    @staticmethod
+    def mc_fixture():
+        def summaries(n, seed):
+            return [dict(score_scale=s, method=m, horizon_days=h, mean_crps=1.0, n_draws=n, seed=seed)
+                    for s in ("log1p_cms", "raw_cms") for m in ("production_quantile_grid", "empirical_distribution", "seven_quantile_grid") for h in (8,28)]
+        def comparisons():
+            return [dict(score_scale=r["score_scale"], method=r["method"], horizon_days=r["horizon_days"],
+                         smaller_draws=4096, larger_draws=8192, mean_crps_smaller=1., mean_crps_larger=1.,
+                         absolute_difference=0., relative_difference=0.) for r in summaries(4096,777)]
+        plan = dict(cases=[dict(run_id="case_"+str(i)) for i in range(15)], verification_truth=dict(copied_sha256="truth"))
+        freeze = dict(campaign_sha256="campaign", source=dict(files={"R/environmetrics/02_helpers_core.R":"helper", "scripts/check_gaussian_refit_monte_carlo.R":"script"}))
+        followup = dict(state="complete", accepted=15, all_frozen_mc_and_actual_cache_checks_completed=True)
+        common = dict(completed=True, campaign_sha256="campaign", core_helper_sha256="helper", verification_truth_sha256="truth")
+        frozen = dict(**common, successful_cases=15,requested_cases=15,skipped_cases={},script_sha256="script",cases={})
+        actual = dict(**common, source_mc_sha256="frozen_report", runtime_script_sha256="runtime_script",cases={})
+        acceptances, predictions = {}, {}
+        for case in plan["cases"]:
+            rid=case["run_id"]
+            predictions[rid]=dict(family="ndlm_main_drop",cutoff="20221225",seed=777,draws=4096,
+                                  prediction_path="/unavailable/"+rid+".rds",prediction_sha256="cache",target_dates=["2022-12-26"],predictive_method="gaussian_variational_scale_mixture")
+            acceptances[rid]=dict(fit_sha256="fit",fit_path="/unavailable/"+rid+".RData",score_summary=[dict(horizon_days=28,mean_crps=1.)])
+            samples={}
+            for name,n,seed in (("base",4096,777),("larger",8192,12345)):
+                samples[name]=dict(n_draws=n,seed=seed,summary=summaries(n,seed),forecast_draw_control=dict(requested=n,actual=n,seed=seed,resample=True,cache_used=False),predictive_method="gaussian_variational_scale_mixture",independent_identity_max_relative_error=0.)
+            frozen["cases"][rid]=dict(computation_completed=True,primary_change_at_most_one_percent=True,fit_sha256="fit",fit_path=acceptances[rid]["fit_path"],verification_dates=predictions[rid]["target_dates"],family="ndlm_main_drop",cutoff="20221225",samples=samples,escalated_to_16384=False,comparisons={"4096_vs_8192":comparisons()})
+            actual["cases"][rid]=dict(completed=True,exact_regeneration_identical=True,actual_primary_change_at_most_one_percent=True,fit_sha256="fit",actual_cache_path=predictions[rid]["prediction_path"],actual_cache_sha256="cache",actual_seed=777,actual_summary=summaries(4096,777),comparisons={"actual4096_vs_8192":comparisons()})
+        return [plan,freeze,followup,frozen,actual,acceptances,predictions,"frozen_report","runtime_script"]
+
+    def test_monte_carlo_gate_binds_stability_and_actual_prediction_identity(self):
+        args=self.mc_fixture()
+        self.assertTrue(promotion.monte_carlo_acceptance(*args)["passed"])
+        for which,field,value in ((4,"actual_seed",20221225),(4,"exact_regeneration_identical",False),(3,"primary_change_at_most_one_percent",False)):
+            changed=copy.deepcopy(args);changed[which]["cases"]["case_0"][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):promotion.monte_carlo_acceptance(*changed)
+        changed=copy.deepcopy(args);changed[4]["source_mc_sha256"]="wrong"
+        with self.assertRaisesRegex(ValueError,"source or frozen-report"):promotion.monte_carlo_acceptance(*changed)
+        changed=copy.deepcopy(args);changed[3]["cases"]["case_0"]["comparisons"]["4096_vs_8192"][0]["relative_difference"]=.5
+        with self.assertRaisesRegex(ValueError,"disagrees"):promotion.monte_carlo_acceptance(*changed)
+        changed=copy.deepcopy(args)
+        for r in changed[3]["cases"]["case_0"]["samples"]["larger"]["summary"]:r["mean_crps"]=2.
+        for r in changed[3]["cases"]["case_0"]["comparisons"]["4096_vs_8192"]:r.update(mean_crps_larger=2.,absolute_difference=1.,relative_difference=.5)
+        with self.assertRaisesRegex(ValueError,"stability exceeds"):promotion.monte_carlo_acceptance(*changed)
+
+    def test_retained_monte_carlo_checks_work_without_original_run_storage(self):
+        args=self.mc_fixture();plan,freeze,followup,frozen,actual,accepted,predictions,_,_=args
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);proof=base/"workflow_acceptance";proof.mkdir()
+            for name in ("acceptance","predictions"):(proof/name).mkdir()
+            promotion.dump(proof/"campaign.json",plan);freeze["campaign_sha256"]=promotion.sha(proof/"campaign.json")
+            files={}
+            for key,content in (("truth",b"fixture truth"),("frozen_script",b"fixture frozen script"),("actual_script",b"fixture actual script")):
+                p=proof/(key+".txt");p.write_bytes(content);files[key]=dict(snapshot_relpath=str(p.relative_to(base)),sha256=promotion.sha(p))
+            plan["verification_truth"]["copied_sha256"]=files["truth"]["sha256"];promotion.dump(proof/"campaign.json",plan)
+            freeze["campaign_sha256"]=promotion.sha(proof/"campaign.json");freeze["source"]["files"]["scripts/check_gaussian_refit_monte_carlo.R"]=files["frozen_script"]["sha256"]
+            promotion.dump(proof/"source_freeze.json",freeze)
+            for r in (frozen,actual):r.update(campaign_sha256=freeze["campaign_sha256"],verification_truth_sha256=files["truth"]["sha256"])
+            frozen["script_sha256"]=files["frozen_script"]["sha256"];promotion.dump(proof/"frozen.json",frozen)
+            actual.update(source_mc_sha256=promotion.sha(proof/"frozen.json"),runtime_script_sha256=files["actual_script"]["sha256"])
+            for key,value in (("followup",followup),("frozen",frozen),("actual",actual)):
+                p=proof/(key+".json");promotion.dump(p,value);files[key]=dict(snapshot_relpath=str(p.relative_to(base)),sha256=promotion.sha(p))
+            for rid in accepted:
+                promotion.dump(proof/"acceptance"/(rid+".json"),accepted[rid]);promotion.dump(proof/"predictions"/(rid+".json"),predictions[rid])
+            evidence=promotion.monte_carlo_acceptance(plan,freeze,followup,frozen,actual,accepted,predictions,files["frozen"]["sha256"],files["actual_script"]["sha256"])
+            source=dict(sources=[dict(run_id=rid) for rid in accepted],monte_carlo=dict(files=files,acceptance=evidence))
+            promotion.check_monte_carlo_bundle(base,source)
+            (proof/"actual.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError,"evidence changed"):promotion.check_monte_carlo_bundle(base,source)
+
     def test_variational_residuals_accept_r_array_or_named_object(self):
         for value in ([1e-9, 2.5e-7], {"sigma": 1e-9, "forecast_covariance": 2.5e-7}):
             promotion.accepted_factor_residual({"factor_update_residual": value, "residual_threshold": .001}, "ndlm_main_drop")
