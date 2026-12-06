@@ -1,0 +1,32 @@
+{
+  "actual": {
+    "sha256": "6fba62bdd5e14ed97fb5c57d9d1b50e597a2a834eb5cd65e4059c6e54e816187",
+    "snapshot_relpath": "workflow_acceptance/monte_carlo/all_accepted.actual_cache.json",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/mc/all_accepted.actual_cache.json"
+  },
+  "actual_script": {
+    "sha256": "1a6f965993d42d59bc025f156121d71154ba6af656b540b7125781ef6aeb33db",
+    "snapshot_relpath": "reproduce/monte_carlo/check_actual_cache_monte_carlo.R",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/mc/check_actual_cache_monte_carlo.R"
+  },
+  "followup": {
+    "sha256": "e96a4880bd43332bd2132fc4f8f1aba163c6b9b9a181caaca47e3f7763977072",
+    "snapshot_relpath": "workflow_acceptance/monte_carlo/followup_status.json",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/mc/followup_status.json"
+  },
+  "frozen": {
+    "sha256": "e25775be3e3050c33c7c800d395e4ae99c09fed62d3119c896ed9f6cbe79a266",
+    "snapshot_relpath": "workflow_acceptance/monte_carlo/all_accepted.json",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/mc/all_accepted.json"
+  },
+  "frozen_script": {
+    "sha256": "fc5dda13c03fa87fdd4a086dd7d3bcaaf0322c1b2935937ff5e76d8e747fb261",
+    "snapshot_relpath": "reproduce/monte_carlo/check_gaussian_refit_monte_carlo.R",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/model_audit_20261205/scripts/check_gaussian_refit_monte_carlo.R"
+  },
+  "truth": {
+    "sha256": "46c554b7cd0d70da547824a0f36e3e2afd8395c753117a50aaf1ce7dd802111b",
+    "snapshot_relpath": "workflow_acceptance/monte_carlo/usgs_daily_full.csv",
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv"
+  }
+}

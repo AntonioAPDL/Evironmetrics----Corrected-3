@@ -1,0 +1,55 @@
+{
+  "draw_counts": {
+    "N-M-T0": [
+      4096
+    ],
+    "N-M-T1": [
+      4096
+    ],
+    "N-U-T1": [
+      4096
+    ]
+  },
+  "eight_day_minimum_methods": {
+    "AL-U-T1": [
+      "January 2021"
+    ],
+    "N-U-T1": [
+      "December 2022"
+    ],
+    "RAW-NWS": [
+      "December 2021"
+    ],
+    "exAL-M-T1": [
+      "November 2021",
+      "May 2022"
+    ]
+  },
+  "exAL_M_T1_28day_bayesian_minimum_origins": 5,
+  "exAL_M_T1_28day_minimum_origins": 5,
+  "gaussian_transfer_28day_improvement_origins": 3,
+  "gaussian_transfer_8day_improvement_origins": 4,
+  "pooled_eight_day_mean_crps": {
+    "AL-M-T0": 0.6136770744630964,
+    "AL-M-T1": 0.3094438169899219,
+    "AL-U-T1": 0.3408565118650487,
+    "CLIM-SEASONAL": 0.7293112645467165,
+    "EMOS-GLOFAS": 0.44450254483967744,
+    "N-M-T0": 0.6165908971500421,
+    "N-M-T1": 0.4684879846725975,
+    "N-U-T1": 0.256128248590654,
+    "PERSISTENCE": 0.9985361415429914,
+    "RAW-GLOFAS": 0.7750193391111332,
+    "RAW-NWS": 0.664783951365155,
+    "exAL-M-T0": 1.134210339137755,
+    "exAL-M-T1": 0.2992613803022834,
+    "exAL-U-T1": 0.3514439071585701
+  },
+  "pooled_eight_day_minimum_methods": [
+    "N-U-T1"
+  ],
+  "raw_nws_8day_improvement_over_exAL_M_T1_origins": [
+    "December 2021",
+    "December 2022"
+  ]
+}

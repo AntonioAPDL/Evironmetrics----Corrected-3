@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "verified_cases": 15,
+  "all_paths_resolved_inside_bundle": true,
+  "monte_carlo_sample_streams_verified": 30,
+  "cases": {
+    "gaussian_correctness_20210123_ndlm_main_drop_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "3da7f48cf7c694c978acd0d5748d7ad67c68a2a1ac0362ab9d410f8ba3e2e821",
+      "portable_sha256": "fb3d17e0b791e6b668e4828dc69a2c8261c4fcbaf163b64e3670843b83c651d0"
+    },
+    "gaussian_correctness_20210123_ndlm_main_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "06e104e8d031dbb39a4f56090ae42b1131504fdc60088a060f63aa3efabb404c",
+      "portable_sha256": "e30fd2e67dff095b005c96592ea30c30596b83dbdb4563e37712c7b8bc482dff"
+    },
+    "gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "49ee22ff90a49dfbdeebaacc75bb422ef45c9fa3bfde6f173f7740997c60d7f6",
+      "portable_sha256": "8d9880e2417b9c667051894c32be88878bd0e9af8a53851fbb2ddc073a62561a"
+    },
+    "gaussian_correctness_20211112_ndlm_main_drop_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "80de06d42df2627468e3e7c9ccb4b0f492cb8456dd6afb42b6f06169e23a3cca",
+      "portable_sha256": "7d978f0fa2f95998f6ac8f816630156957f15c37983f4a16153a6a1336b2364d"
+    },
+    "gaussian_correctness_20211112_ndlm_main_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "5b3d455394920044dffaa805c13304e5ac3326a85baa06b4b514c52d64d4e39f",
+      "portable_sha256": "8a43c2b975d3c7f697db6231dd8c9add108cd3d45744a2675e0d3c6c7a909118"
+    },
+    "gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "80a58081299103b6eb4d73aff35d263a1836abc3384f74371ad6d3dc9b4478ac",
+      "portable_sha256": "6d6de9b6c3f2436463dc6d6a5c4c439a26f79c9e3590a44a84b872ea1bf378bd"
+    },
+    "gaussian_correctness_20211221_ndlm_main_drop_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "016cac751ee2c43ca7f8feece6d9e7f24d5f271830c8c877f8096b082d752e10",
+      "portable_sha256": "3351f98ac46bf569cf28150510c88b6734f9d06103c2867d7a681e1ea40cc52f"
+    },
+    "gaussian_correctness_20211221_ndlm_main_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "829de20bbdf8fde97db64616010c416a202b888c045e2b6b1a99e28e97b7124d",
+      "portable_sha256": "67fd43b637184f9fbcdecf2ce794a2a0334baefaa2d113ff279ee329c7b81d57"
+    },
+    "gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "47824501382dee62d2f4666f9dc02784e0bda70d174be553f937e85ced4dc798",
+      "portable_sha256": "93bc538ec2b35c2f5bf5a7ec7f8a3ac0e1fec926fba5b654a0bb5e4c00422f36"
+    },
+    "gaussian_correctness_20220511_ndlm_main_drop_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "22cf1586fdcc45861edd2578e9fce67fb6b66e15e5c6eb7204d279eae3660431",
+      "portable_sha256": "73769d57675adaf8045078a838f09c882955653f9295b93aadb0993c4adeb0e9"
+    },
+    "gaussian_correctness_20220511_ndlm_main_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "4c9726fd3327c8c22d46032d789df637b1340e033b5a9903bf2bb554237c6008",
+      "portable_sha256": "1188999a57d5f8f717a1b0c6000627d19abdf73d791839cec6319bbf2ad19cae"
+    },
+    "gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "cd51e3dba17041c43f1472eaa087635476af965499c48d34bda8121c623cfb34",
+      "portable_sha256": "30d8d279003b2cbcdec8fa3246cec9fe6a0a188c0446baed5ca7f7d4ad93ec75"
+    },
+    "gaussian_correctness_20221225_ndlm_main_drop_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "da632c1ce0a77106b05ca18800996c0a0782e5e64afd2d6da5b2661399982c3a",
+      "portable_sha256": "71faa45165aa0873f0c153bd35f6a4fe5011ebdad493c9fd7b0c19ae699bb6db"
+    },
+    "gaussian_correctness_20221225_ndlm_main_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "8ee77eb0acbcf7d86ecd72adce9f73ec96cd647ef7569081727342f1f948f179",
+      "portable_sha256": "4d5687db53365c8a9c83ed087d2ee19392bbc79163d7709158ea2a3268c5f380"
+    },
+    "gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01": {
+      "passed": true,
+      "exact_cache_identity": true,
+      "full_fit_loaded": false,
+      "historical_arrays_included": false,
+      "prediction_sha256": "10bdb81ad1c00ea367ae965ffb4a1e16ea98bc63cab6639c5f1d11bc0169d913",
+      "portable_sha256": "6cc6026682538799a3f7ff096426b40c2262f1e9edcc79ec4859b18556380708"
+    }
+  }
+}

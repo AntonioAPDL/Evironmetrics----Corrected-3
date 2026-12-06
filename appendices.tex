@@ -27,7 +27,7 @@ External discharge comes from ECMWF's Global Flood Awareness System (GloFAS; \ci
 \subsection{Model Comparisons by Origin}
 \label{app:externalreferences}
 
-The five origins are January 23, November 12 and December 21, 2021, and May 11 and December 25, 2022. Nine Bayesian variants combine Gaussian (N), asymmetric Laplace (AL) or extended asymmetric Laplace (exAL) likelihoods with gauge-only (U) or source-inclusive (M) observations and transfer-active (T1) or forecast-transfer-suppressed (T0) configurations. M-T0 retains transfer during historical fitting. AL/exAL predictive syntheses combine fits at probabilities $0.05,0.20,0.35,0.50,0.65,0.80,0.95$. The exAL-M-T1 configuration is the reference specification.
+The five origins are January 23, November 12 and December 21, 2021, and May 11 and December 25, 2022. Nine Bayesian variants combine Gaussian (N), asymmetric Laplace (AL) or extended asymmetric Laplace (exAL) likelihoods with gauge-only (U) or source-inclusive (M) historical observations and transfer-active (T1) or forecast-transfer-suppressed (T0) configurations. M-T0 retains transfer during historical fitting. AL/exAL predictive syntheses combine fits at probabilities $0.05,0.20,0.35,0.50,0.65,0.80,0.95$. The exAL-M-T1 configuration is the reference specification.
 
 Table~\ref{tab:crps_all_origins} gives mean continuous ranked probability scores (CRPS; smaller is better) using the reported quantile-grid calculation on transformed discharge. External references are raw GloFAS/NWS ensembles, seasonal climatology, persistence and GloFAS ensemble model output statistics (EMOS). The horizons retain matching verification dates, with NWS available only for eight days. Aggregate means and climatology-relative skill appear in Table~\ref{tab:external_benchmarks}.
 
@@ -79,7 +79,7 @@ Figures~\ref{fig:forecast_origins_2021_early} and \ref{fig:forecast_origins_2021
 \subsection{Computing Time}
 \label{app:computationtime}
 
-AL and exAL fits use mean-field variational Bayes (VB); Gaussian variants use Gaussian filtering and smoothing. For the daily record in this application, seven independent quantile fits run in parallel; their representative combined fitting and forecasting time is approximately two hours on a Linux server with 64 cores and 503 GiB of memory, after preparation of the observation and covariate series. The two stages were not timed separately. Computing time depends on the hardware, implementation, series length and state dimension.
+AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate normal--inverse-gamma filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates. For the daily record in this application, seven independent quantile fits run in parallel; their representative combined fitting and forecasting time is approximately two hours on a Linux server with 64 cores and 503 GiB of memory, after preparation of the observation and covariate series. The two stages were not timed separately. Computing time depends on the hardware, implementation, series length and state dimension.
 
 \subsection{Seasonal Rotations}
 \label{app:seasonalconstruction}

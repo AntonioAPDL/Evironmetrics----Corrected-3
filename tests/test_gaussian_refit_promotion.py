@@ -184,6 +184,7 @@ class GaussianPromotionTests(unittest.TestCase):
         self.assertIn("at none of the five origins over 28 days", main)
         self.assertIn("at all five origins over 28 days and all five origins over eight days", main)
         self.assertIn("N-U-T1 4,096", main)
+        self.assertIn("Over eight days, N-M-T1 has the lowest pooled transformed-scale CRPS", main)
         self.assertEqual(evidence["gaussian_transfer_28day_improvement_origins"], 5)
         self.assertIn("Student-$t$", appendix)
         self.assertIn("For the AL and exAL models, the approximation separates", main)

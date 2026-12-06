@@ -98,6 +98,13 @@ is never overwritten in place. A full importer rehearsal with archived matrices
 as explicitly labelled plumbing fixtures verifies the import route without
 claiming to replace any production fit.
 
+After review of the imported results, `--refresh-claims` regenerates the
+data-derived comparisons from retained scientific inputs and the preserved
+pre-import article. It records the prior text and numerical-claim summary,
+updates the retained generator snapshot and revised article, and renews the
+bundle hashes together. This operation changes no predictions or numerical
+tables. A final test suite and compilation must follow any such prose refresh.
+
 ## Article changes
 
 All six Gaussian-dependent compact displays are regenerated: aggregate CRPS and

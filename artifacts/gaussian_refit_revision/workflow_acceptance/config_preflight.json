@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-01-24",
+      "verification_end": "2021-02-20",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_drop_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-01-24",
+      "verification_end": "2021-02-20",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-01-24",
+      "verification_end": "2021-02-20",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-11-13",
+      "verification_end": "2021-12-10",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_drop_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-11-13",
+      "verification_end": "2021-12-10",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-11-13",
+      "verification_end": "2021-12-10",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-12-22",
+      "verification_end": "2022-01-18",
+      "parsed_truth_max_abs_difference_from_article": 2.2204e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_drop_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-12-22",
+      "verification_end": "2022-01-18",
+      "parsed_truth_max_abs_difference_from_article": 2.2204e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2021-12-22",
+      "verification_end": "2022-01-18",
+      "parsed_truth_max_abs_difference_from_article": 2.2204e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-05-12",
+      "verification_end": "2022-06-08",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_drop_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-05-12",
+      "verification_end": "2022-06-08",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-05-12",
+      "verification_end": "2022-06-08",
+      "parsed_truth_max_abs_difference_from_article": 1.1102e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-12-26",
+      "verification_end": "2023-01-22",
+      "parsed_truth_max_abs_difference_from_article": 4.4409e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_drop_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-12-26",
+      "verification_end": "2023-01-22",
+      "parsed_truth_max_abs_difference_from_article": 4.4409e-16
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_keep_20261205_r01",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01.yaml",
+      "passed": true,
+      "post_truth_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+      "post_truth_resolution": "fit_cache",
+      "verification_start": "2022-12-26",
+      "verification_end": "2023-01-22",
+      "parsed_truth_max_abs_difference_from_article": 4.4409e-16
+    }
+  ],
+  "campaign_sha256": "943f850ea3cf3ffbbe682c45b5ea8f3a5994f82d7b9d00bbb7294191c11e438c",
+  "article_observations_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/no_refit_revision/results/observations.csv",
+  "article_observations_sha256": "5df63b1c0b5a31d0802252f7ac6aad8547050428e3539ae12cdf31a8039adb3d"
+}

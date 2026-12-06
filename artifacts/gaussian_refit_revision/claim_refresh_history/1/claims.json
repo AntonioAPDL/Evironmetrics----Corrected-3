@@ -1,0 +1,36 @@
+{
+  "draw_counts": {
+    "N-M-T0": [
+      4096
+    ],
+    "N-M-T1": [
+      4096
+    ],
+    "N-U-T1": [
+      4096
+    ]
+  },
+  "eight_day_minimum_methods": {
+    "AL-U-T1": [
+      "January 2021"
+    ],
+    "N-U-T1": [
+      "December 2022"
+    ],
+    "RAW-NWS": [
+      "December 2021"
+    ],
+    "exAL-M-T1": [
+      "November 2021",
+      "May 2022"
+    ]
+  },
+  "exAL_M_T1_28day_bayesian_minimum_origins": 5,
+  "exAL_M_T1_28day_minimum_origins": 5,
+  "gaussian_transfer_28day_improvement_origins": 3,
+  "gaussian_transfer_8day_improvement_origins": 4,
+  "raw_nws_8day_improvement_over_exAL_M_T1_origins": [
+    "December 2021",
+    "December 2022"
+  ]
+}

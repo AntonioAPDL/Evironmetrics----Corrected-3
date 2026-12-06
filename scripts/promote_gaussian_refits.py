@@ -459,6 +459,16 @@ def revised_claims(root, origins, dims):
     def wins(method, h, candidate_set=candidates):
         return sum(lookup[c, method, h] <= min(lookup[c, m, h] for m in candidate_set if (c,m,h) in lookup) for c in CUTOFFS)
     n28, n8 = (sum(lookup[c,"N-M-T1",h] < lookup[c,"N-M-T0",h] for c in CUTOFFS) for h in (28,8))
+    pooled_eight = {m: math.fsum(lookup[c,m,8] for c in CUTOFFS) / len(CUTOFFS)
+                   for m in sorted({r["model"] for r in origins}) if all((c,m,8) in lookup for c in CUTOFFS)}
+    pooled_minimum = min(pooled_eight.values())
+    pooled_winners = [m for m,v in pooled_eight.items() if v == pooled_minimum]
+    pooled_names = joined([m.replace("RAW-NWS", "raw NWS").replace("RAW-GLOFAS", "raw GloFAS") for m in pooled_winners])
+    pooled_sentence = f"Over eight days, {pooled_names} {'has' if len(pooled_winners) == 1 else 'have'} the lowest pooled transformed-scale CRPS, {pooled_minimum:.5f}"
+    pooled_sentence += (f" versus {pooled_eight['exAL-M-T1']:.5f} for exAL-M-T1." if "exAL-M-T1" not in pooled_winners else ".")
+    anchor = "EMOS-GLOFAS also improves on climatology,"
+    require(text.count(anchor) == 1, "The pooled forecast-comparison paragraph needs manual reconciliation")
+    text = text.replace(anchor, pooled_sentence + " " + anchor)
     groups = {}
     for c in CUTOFFS:
         best = min(lookup[c,m,8] for m in candidates)
@@ -507,6 +517,7 @@ def revised_claims(root, origins, dims):
     appendix = appendix.replace("with gauge-only (U) or source-inclusive (M) observations",
                                 "with gauge-only (U) or source-inclusive (M) historical observations")
     evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28),
+                    pooled_eight_day_minimum_methods=pooled_winners, pooled_eight_day_mean_crps=pooled_eight,
                     exAL_M_T1_28day_bayesian_minimum_origins=wins("exAL-M-T1",28,bayesian_candidates),
                     raw_nws_8day_improvement_over_exAL_M_T1_origins=raw_nws_better, gaussian_transfer_28day_improvement_origins=n28,
                     gaussian_transfer_8day_improvement_origins=n8, eight_day_minimum_methods=groups, draw_counts=counts)
@@ -696,14 +707,68 @@ def check_monte_carlo_bundle(base, source):
     require(result == evidence["acceptance"], "Retained Monte Carlo acceptance summary changed")
 
 
+def refresh_claims(root):
+    """Regenerate reviewed prose from retained scientific inputs, preserving history."""
+    check(root)
+    active = json.loads((root / ACTIVE).read_text())
+    base = root / active["bundle"]
+    dims = {(r["cutoff"], r["model_id"]): r for r in read(base / "export/gaussian_prediction_dimensions.csv")}
+    with tempfile.TemporaryDirectory(prefix="claim-baseline-") as directory:
+        baseline = Path(directory)
+        for name in ("wileyNJD-APA.tex", "appendices.tex"):
+            (baseline / name).write_bytes((base / ("previous_" + name)).read_bytes())
+        main, appendix, claims = revised_claims(baseline, read(base / "comparisons/by_origin_horizon.csv"), dims)
+    if main == (root / "wileyNJD-APA.tex").read_text() and appendix == (root / "appendices.tex").read_text() and claims == json.loads((base / "claims.json").read_text()):
+        print("Data-derived article comparisons already current.")
+        return
+    compact_manifest = json.loads((root / "artifacts/compact_publication/manifest.json").read_text())
+    paths = [root / ACTIVE, root / "wileyNJD-APA.tex", root / "appendices.tex", base / "revised_wileyNJD-APA.tex",
+             base / "revised_appendices.tex", base / "claims.json", base / "source_manifest.json", base / "manifest.json",
+             base / "reproduce/article/promote_gaussian_refits.py", root / "artifacts/compact_publication/manifest.json",
+             *(root / p for p in compact_manifest["outputs"])]
+    before = {p: p.read_bytes() for p in paths}
+    history = base / "claim_refresh_history" / str(len(json.loads((base / "source_manifest.json").read_text()).get("claim_refreshes", [])) + 1)
+    require(not history.exists(), "Existing claim-refresh history is preserved")
+    try:
+        history.mkdir(parents=True)
+        for name in ("revised_wileyNJD-APA.tex", "revised_appendices.tex", "claims.json"):
+            (history / name).write_bytes((base / name).read_bytes())
+        for path in (root / "wileyNJD-APA.tex", base / "revised_wileyNJD-APA.tex"):
+            path.write_text(main)
+        for path in (root / "appendices.tex", base / "revised_appendices.tex"):
+            path.write_text(appendix)
+        dump(base / "claims.json", claims)
+        shutil.copyfile(root / "scripts/promote_gaussian_refits.py", base / "reproduce/article/promote_gaussian_refits.py")
+        source = json.loads((base / "source_manifest.json").read_text())
+        source.setdefault("claim_refreshes", []).append(dict(reason="Explicit pooled eight-day comparison from retained results",
+             previous_main_sha256=hashlib.sha256(before[root / "wileyNJD-APA.tex"]).hexdigest(), history=str(history.relative_to(base)),
+             generator_sha256=sha(root / "scripts/promote_gaussian_refits.py")))
+        dump(base / "source_manifest.json", source)
+        dump(base / "manifest.json", dict(schema=1, status="validated", files={str(p.relative_to(base)): sha(p)
+             for p in base.rglob("*") if p.is_file() and p != base / "manifest.json"}))
+        active["manifest_sha256"] = sha(base / "manifest.json")
+        dump(root / ACTIVE, active)
+        command([sys.executable, "scripts/compact_publication.py", "--root", root, "--refresh-sources"], root)
+        check(root)
+    except BaseException:
+        for path, content in before.items():
+            path.write_bytes(content)
+        shutil.rmtree(history)
+        raise
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--article-root", type=Path, default=ROOT)
     p.add_argument("--campaign-root", type=Path)
     p.add_argument("--check", action="store_true")
     p.add_argument("--check-sources", action="store_true", help="Validate current scientific inputs before regenerating presentation tables")
+    p.add_argument("--refresh-claims", action="store_true", help="Regenerate only data-derived text and its retained lineage after review")
     a = p.parse_args()
-    if a.check or a.check_sources:
+    if a.refresh_claims:
+        require(not (a.check or a.check_sources or a.campaign_root), "Claim refresh must be requested independently")
+        refresh_claims(a.article_root.resolve())
+    elif a.check or a.check_sources:
         check(a.article_root.resolve(), check_tables=not a.check_sources)
     else:
         require(a.campaign_root is not None, "--campaign-root is required for import")

@@ -1,0 +1,2428 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-12-06T06:46:49.993564+00:00",
+  "repo_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/model_audit_20261205",
+  "settings": {
+    "schema_version": 1,
+    "campaign_id": "gaussian_correctness_refit_20261205_r01",
+    "artifact_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01",
+    "article_root": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3",
+    "publication_manifest": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/he2_publication_freeze/he2_bayesian_publication_manifest.csv",
+    "verification_reference": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/no_refit_revision/inputs/usgs_verification.csv",
+    "verification_source": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/data_recovery/site=11160500/recovery_run=site11160500_recovery_20260406T185022Z/family=usgs_daily_flow/full_runs/source_native_tranche1_20260406T194500Z/outputs/usgs_daily_flow_11160500.csv",
+    "data_start": "1987-05-29",
+    "cutoffs": [
+      "20210123",
+      "20211112",
+      "20211221",
+      "20220511",
+      "20221225"
+    ],
+    "families": [
+      "ndlm_univar_keep",
+      "ndlm_main_drop",
+      "ndlm_main_keep"
+    ],
+    "pilot_cutoff": "20221225",
+    "forecast_draws": 4096,
+    "historical_draws": {
+      "ndlm_main": 48,
+      "ndlm_univar": 64
+    },
+    "minimum_multivariate_iterations": 20,
+    "maximum_multivariate_iterations": 500,
+    "maximum_factor_residual": 0.001,
+    "maximum_concurrent": 3,
+    "memory_reserve_gib": 32,
+    "memory_per_fit_gib": 24,
+    "disk_reserve_gib": 20,
+    "command_timeout_seconds": 21600,
+    "poll_seconds": 10
+  },
+  "publication_manifest": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/he2_publication_freeze/he2_bayesian_publication_manifest.csv",
+  "publication_manifest_sha256": "c2f7cfe3dbfd030a814308e280749093c92d39c9a33c299b3c8d802d82cedeb4",
+  "verification_truth": {
+    "passed": true,
+    "cutoffs": {
+      "20210123": {
+        "rows": 28,
+        "start": "2021-01-24",
+        "end": "2021-02-20",
+        "raw_max_abs_difference": 0.0,
+        "log1p_max_abs_difference": 0.0
+      },
+      "20211112": {
+        "rows": 28,
+        "start": "2021-11-13",
+        "end": "2021-12-10",
+        "raw_max_abs_difference": 0.0,
+        "log1p_max_abs_difference": 0.0
+      },
+      "20211221": {
+        "rows": 28,
+        "start": "2021-12-22",
+        "end": "2022-01-18",
+        "raw_max_abs_difference": 0.0,
+        "log1p_max_abs_difference": 0.0
+      },
+      "20220511": {
+        "rows": 28,
+        "start": "2022-05-12",
+        "end": "2022-06-08",
+        "raw_max_abs_difference": 0.0,
+        "log1p_max_abs_difference": 0.0
+      },
+      "20221225": {
+        "rows": 28,
+        "start": "2022-12-26",
+        "end": "2023-01-22",
+        "raw_max_abs_difference": 0.0,
+        "log1p_max_abs_difference": 0.0
+      }
+    },
+    "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/data_recovery/site=11160500/recovery_run=site11160500_recovery_20260406T185022Z/family=usgs_daily_flow/full_runs/source_native_tranche1_20260406T194500Z/outputs/usgs_daily_flow_11160500.csv",
+    "source_sha256": "46c554b7cd0d70da547824a0f36e3e2afd8395c753117a50aaf1ce7dd802111b",
+    "reference_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/no_refit_revision/inputs/usgs_verification.csv",
+    "reference_sha256": "acab96303293f2e6b396fcb49270b549df07b8290134de8bec55ff687612465c",
+    "copied_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/inputs/usgs_daily_full.csv",
+    "copied_sha256": "46c554b7cd0d70da547824a0f36e3e2afd8395c753117a50aaf1ce7dd802111b"
+  },
+  "cases": [
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01",
+      "cutoff": "20210123",
+      "family": "ndlm_univar_keep",
+      "model_key": "ndlm_univar",
+      "manuscript_label": "N-U-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01.yaml",
+      "config_sha256": "61f8b09ce007d9d970a28238188d4a29f5ad24cc362bb044aee549c59af0ce3c",
+      "previous_run_id": "multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/resolved_config.yaml",
+      "previous_config_sha256": "2e6df02db656285e9a28cfa8a00d56a4f5193926e29f00935e32a68695cdd398",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "b3f1a160b6f937c4f868a152bab02ec4efe6d8add2d6a281e6e8b0698016e1dd",
+          "bytes": 225960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d253d932673ae44c36f64c3798127e6c1162b3a4970723c9116b4706582fe785",
+          "bytes": 362187
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "53cb98b286a6a3b8845880dfb87a2ea41aebb1aee6b406964d0a0812e0b936b4",
+          "bytes": 1861680
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "6a2efbbcbbeb1d7d2a476d691224d886d8ea730f2412b784fbead8bb189ce0a5",
+          "bytes": 1517
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "474039ce4cab692cfc03b6a44ebc885c2d9370259155a99e74c5e9c153bec4c5",
+          "bytes": 2156
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "b68339118755c4ed34034bc4b04778d3dffa0963acdbceeded3e901ac535ff79",
+          "bytes": 2230
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "66d6171569624e7c3fe5baf6f50a25f578afefc08b4dd410500aa9efd42f8ac5",
+          "bytes": 18780
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "ccc941fd32e488daf53cfbb751f0b1629d8a0cd04e214f7620cf6a8e52727464",
+          "bytes": 14711
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "597d6a4108538a94952cd06b0e6918b099097bf7080a6457d20e46a8ccd4bad6",
+          "bytes": 20152
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cdcc54f3fd6e2a4c677301c8fd0e2e6985ec4b5b8748192e9698632b6d9ea7ca",
+          "bytes": 13017
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "1439a5d9753a61466228e2481b2c8bd8ba95716295cf7df8ac330039cb5401e7",
+          "bytes": 1214
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7a1f769a4c0ac288522f1435dabba7076ce27651c1e75c94b48dc09fba476f7a",
+          "bytes": 817519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "53ac4f2ed12b4b1451913be4791f842c547117b3f6711b1c858b76abdf35c193",
+          "bytes": 1573
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "5ade1b3728d1a2aeab9188a08f359bf36590b8a41dba5d465b69242fd0eedfb8",
+          "bytes": 422451
+        }
+      ],
+      "expected_T": 12294,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-01-23",
+      "specification": {
+        "family": "ndlm_univar_keep",
+        "implementation_mode": "theory_aligned_closed_form",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "n0": 20,
+          "S0": 1
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10
+        },
+        "forecast_horizon_cap": 90
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_drop_20261205_r01",
+      "cutoff": "20210123",
+      "family": "ndlm_main_drop",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T0",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01.yaml",
+      "config_sha256": "9a64d3520fec7e43a6c563ebd31f3a4dd6a626357e9d56c3334ce9be061279e0",
+      "previous_run_id": "multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/resolved_config.yaml",
+      "previous_config_sha256": "007c38382cf100c5a342e4bed46d03f980f86ad71749505ccbead7a53cd9823c",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "b3f1a160b6f937c4f868a152bab02ec4efe6d8add2d6a281e6e8b0698016e1dd",
+          "bytes": 225960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d253d932673ae44c36f64c3798127e6c1162b3a4970723c9116b4706582fe785",
+          "bytes": 362187
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "53cb98b286a6a3b8845880dfb87a2ea41aebb1aee6b406964d0a0812e0b936b4",
+          "bytes": 1861680
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "1136a70d437df20b5cec5c1fbdcdf24348569f5090fba3eed100e4299b977127",
+          "bytes": 1413
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "2d0989ad32c2bea51c74c68580b2a2ad3ad3973abc40e2d57309aa2362750e69",
+          "bytes": 1948
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "0d5dba2aaea0a10ca85bf1bff6141d43b3dc89d012259a0670f73b4d5d2e887b",
+          "bytes": 2152
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "66d6171569624e7c3fe5baf6f50a25f578afefc08b4dd410500aa9efd42f8ac5",
+          "bytes": 18780
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "ccc941fd32e488daf53cfbb751f0b1629d8a0cd04e214f7620cf6a8e52727464",
+          "bytes": 14711
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "597d6a4108538a94952cd06b0e6918b099097bf7080a6457d20e46a8ccd4bad6",
+          "bytes": 20152
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cdcc54f3fd6e2a4c677301c8fd0e2e6985ec4b5b8748192e9698632b6d9ea7ca",
+          "bytes": 13017
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "1439a5d9753a61466228e2481b2c8bd8ba95716295cf7df8ac330039cb5401e7",
+          "bytes": 1214
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7a1f769a4c0ac288522f1435dabba7076ce27651c1e75c94b48dc09fba476f7a",
+          "bytes": 817519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "b46e97884f912cd8f9e1b67a4a4d3ab1e6e9e14911dff53e03722c2fc44d5f4f",
+          "bytes": 1547
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20210123_v8_he2tbl1fix20260612_ndlm_main_drop/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "5ade1b3728d1a2aeab9188a08f359bf36590b8a41dba5d465b69242fd0eedfb8",
+          "bytes": 422451
+        }
+      ],
+      "expected_T": 12294,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-01-23",
+      "specification": {
+        "family": "ndlm_main_drop",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "drop",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.99999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_keep_20261205_r01",
+      "cutoff": "20210123",
+      "family": "ndlm_main_keep",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01.yaml",
+      "config_sha256": "d54d8c5ec82c6ab644853d5575b51d2128d9ad4cdd4e2b289f829e158bd20359",
+      "previous_run_id": "multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/resolved_config.yaml",
+      "previous_config_sha256": "454938ca22007d2645b169e4990bc3268c0616f52295d43069434b3a3a78ba31",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "b3f1a160b6f937c4f868a152bab02ec4efe6d8add2d6a281e6e8b0698016e1dd",
+          "bytes": 225960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d253d932673ae44c36f64c3798127e6c1162b3a4970723c9116b4706582fe785",
+          "bytes": 362187
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "53cb98b286a6a3b8845880dfb87a2ea41aebb1aee6b406964d0a0812e0b936b4",
+          "bytes": 1861680
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "acafcd6a91797689bae3ba6efcb35dce255825a9d9907291be4be86b2f625343",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "c0997b74b66b1572799340d152ab543eb5b48b1442018340d50e9228b220ff4f",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "a12c279b23a76cc279f54f3a181fde5a71d007bd6f6cc2d7b8ddcd0c41f0a0e8",
+          "bytes": 2224
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "66d6171569624e7c3fe5baf6f50a25f578afefc08b4dd410500aa9efd42f8ac5",
+          "bytes": 18780
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "ccc941fd32e488daf53cfbb751f0b1629d8a0cd04e214f7620cf6a8e52727464",
+          "bytes": 14711
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "597d6a4108538a94952cd06b0e6918b099097bf7080a6457d20e46a8ccd4bad6",
+          "bytes": 20152
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cdcc54f3fd6e2a4c677301c8fd0e2e6985ec4b5b8748192e9698632b6d9ea7ca",
+          "bytes": 13017
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "1439a5d9753a61466228e2481b2c8bd8ba95716295cf7df8ac330039cb5401e7",
+          "bytes": 1214
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7a1f769a4c0ac288522f1435dabba7076ce27651c1e75c94b48dc09fba476f7a",
+          "bytes": 817519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "67046f4870adc940aeaaf8eb32f53487c2e19c67bc8b3edfc2334513f5939ec4",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20210123_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "5ade1b3728d1a2aeab9188a08f359bf36590b8a41dba5d465b69242fd0eedfb8",
+          "bytes": 422451
+        }
+      ],
+      "expected_T": 12294,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-01-23",
+      "specification": {
+        "family": "ndlm_main_keep",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01",
+      "cutoff": "20211112",
+      "family": "ndlm_univar_keep",
+      "model_key": "ndlm_univar",
+      "manuscript_label": "N-U-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01.yaml",
+      "config_sha256": "c014030be5ec04e7455df747538cbf336482f6ad50a228aa3a953d8351d4e1a2",
+      "previous_run_id": "multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/resolved_config.yaml",
+      "previous_config_sha256": "d106e4fa98b68ef647333539c3b7331b0eceb4a7f5fd13cd95d62735522df14c",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "f05095d0fbf2f05cad251c3b73523c8bf71dd0029f87fc6b3c813dc7f0fd16f7",
+          "bytes": 230903
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "02f975535cfeeb117de3bdc23c0ef3eccb27d20c09cac6efeb5d928d15eba270",
+          "bytes": 370748
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "63bc75ae398ed1431131b6a05b675e4e378e876c4481bd7d38a5a22b1054b642",
+          "bytes": 1883337
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "b98d97ae1b4a0a5eb014e60140974727b960a9f4b01d07aac238cec7abfb6d5f",
+          "bytes": 1517
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "010ec4bd1dcb8e84d4f19269d379e9750d09718a3c35741351b698b6ebfaf695",
+          "bytes": 2156
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "f5b658a82f055a042be382c285d71209eba6354fd383ad10301334743bd14ba3",
+          "bytes": 2230
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "bbde298e2642cf77dab96eeb961764368994b97e56e13a72970cb0dd357c4228",
+          "bytes": 17960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "b7aa2b5f778a9707cba42d167675369cc191a20237e8367df1537b5aa5222836",
+          "bytes": 14715
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "e754c0951e2b153549716c527d7db00415a58312a1ae2b47651496d49f8dc437",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "66c1a91a95283e4626eeaa9ca822e91c7a50c8a26ce4186d39e0f01d8012ebb4",
+          "bytes": 13911
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "65caecc51ffeda06124c790397020ec8bf9ae4dfd441432d064e699be149c235",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7ed09f7a9bb2e3e4e83eeba9453409f5b2d3d12d10782f95eca2f36424ecf766",
+          "bytes": 831617
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "55d0bf639b556689f9263b2947db4cfdc74144b3ff6acf7e986ba251e55652f2",
+          "bytes": 1573
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "26203af07e94bc9637d0517894128bb7449b3b9ff8d5f8b55dfe4a5d9fbc32c9",
+          "bytes": 432939
+        }
+      ],
+      "expected_T": 12587,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-11-12",
+      "specification": {
+        "family": "ndlm_univar_keep",
+        "implementation_mode": "theory_aligned_closed_form",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "n0": 20,
+          "S0": 1
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10
+        },
+        "forecast_horizon_cap": 90
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_drop_20261205_r01",
+      "cutoff": "20211112",
+      "family": "ndlm_main_drop",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T0",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01.yaml",
+      "config_sha256": "ea1f31794d628f399811f9b61beeb8ccaaa08031e7676e85cef2f62a1d6e19ed",
+      "previous_run_id": "multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/resolved_config.yaml",
+      "previous_config_sha256": "4805c02adbebdb4d286b5d01740ee87994e2db25f34eb8805db0c445ba6e6d76",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "f05095d0fbf2f05cad251c3b73523c8bf71dd0029f87fc6b3c813dc7f0fd16f7",
+          "bytes": 230903
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "02f975535cfeeb117de3bdc23c0ef3eccb27d20c09cac6efeb5d928d15eba270",
+          "bytes": 370748
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "63bc75ae398ed1431131b6a05b675e4e378e876c4481bd7d38a5a22b1054b642",
+          "bytes": 1883337
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "e61415283690edec6f4aab6119b1aad87862e30c60b8d9f2ec58edf4aa5c706e",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "eb37021f574eabdbadb5226e6536c96d8b6fa4205c46d512a28c42ae384e5972",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "4b3e35a1aaa4abdcd2ab3e4ca980d752486dbcac90e093db0b210f3191d9a4d5",
+          "bytes": 2224
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "bbde298e2642cf77dab96eeb961764368994b97e56e13a72970cb0dd357c4228",
+          "bytes": 17960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "b7aa2b5f778a9707cba42d167675369cc191a20237e8367df1537b5aa5222836",
+          "bytes": 14715
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "e754c0951e2b153549716c527d7db00415a58312a1ae2b47651496d49f8dc437",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "66c1a91a95283e4626eeaa9ca822e91c7a50c8a26ce4186d39e0f01d8012ebb4",
+          "bytes": 13911
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "65caecc51ffeda06124c790397020ec8bf9ae4dfd441432d064e699be149c235",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7ed09f7a9bb2e3e4e83eeba9453409f5b2d3d12d10782f95eca2f36424ecf766",
+          "bytes": 831617
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "557577654fc891d6de49a949318178dddbbeffb6cc721d330d5996dd75f367df",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "26203af07e94bc9637d0517894128bb7449b3b9ff8d5f8b55dfe4a5d9fbc32c9",
+          "bytes": 432939
+        }
+      ],
+      "expected_T": 12587,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-11-12",
+      "specification": {
+        "family": "ndlm_main_drop",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "drop",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_keep_20261205_r01",
+      "cutoff": "20211112",
+      "family": "ndlm_main_keep",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01.yaml",
+      "config_sha256": "5d73005f8bc4042f1e71d6f046385e9ff3221cf74e912dd24673920c4a4c4ae7",
+      "previous_run_id": "multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/resolved_config.yaml",
+      "previous_config_sha256": "e2b52e4d65b616205bfc098936f714514ce3538e1487765a6b837f0cf3fe298b",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "f05095d0fbf2f05cad251c3b73523c8bf71dd0029f87fc6b3c813dc7f0fd16f7",
+          "bytes": 230903
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "02f975535cfeeb117de3bdc23c0ef3eccb27d20c09cac6efeb5d928d15eba270",
+          "bytes": 370748
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "63bc75ae398ed1431131b6a05b675e4e378e876c4481bd7d38a5a22b1054b642",
+          "bytes": 1883337
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "c56fcff5ad7fe669b2ed5f60f84339b865fbfe20051bc9a94b07666947b9af9d",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "8b653edb14c735a8d54c8bbfc899d46c87b94cb22b3c867e86436f907467a226",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "bde8f47678eebfcb91e4bbc3ccd6205475b992ef114bca441be6d6e6396d0f38",
+          "bytes": 2224
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "bbde298e2642cf77dab96eeb961764368994b97e56e13a72970cb0dd357c4228",
+          "bytes": 17960
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "b7aa2b5f778a9707cba42d167675369cc191a20237e8367df1537b5aa5222836",
+          "bytes": 14715
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "e754c0951e2b153549716c527d7db00415a58312a1ae2b47651496d49f8dc437",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "66c1a91a95283e4626eeaa9ca822e91c7a50c8a26ce4186d39e0f01d8012ebb4",
+          "bytes": 13911
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "65caecc51ffeda06124c790397020ec8bf9ae4dfd441432d064e699be149c235",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "7ed09f7a9bb2e3e4e83eeba9453409f5b2d3d12d10782f95eca2f36424ecf766",
+          "bytes": 831617
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "cfb491a2b9beab58d8f20730d291b5bef8c760b3a058b34f5e2f1b1a7ee30983",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211112_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "26203af07e94bc9637d0517894128bb7449b3b9ff8d5f8b55dfe4a5d9fbc32c9",
+          "bytes": 432939
+        }
+      ],
+      "expected_T": 12587,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-11-12",
+      "specification": {
+        "family": "ndlm_main_keep",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01",
+      "cutoff": "20211221",
+      "family": "ndlm_univar_keep",
+      "model_key": "ndlm_univar",
+      "manuscript_label": "N-U-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01.yaml",
+      "config_sha256": "a87df1ebf8e8d7bc483b1c6b9fa39abc8ffb0786c20d948c1e0305e976997bf9",
+      "previous_run_id": "multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/resolved_config.yaml",
+      "previous_config_sha256": "7b7e68d1ec38d5bffe20d58f3a18c0a8b3b14d5a2a6c113bc6be5ac6b354c315",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "579c38bf9927870831ba525a17d681d50ac0169fb44d668eeb04ab4f291319c9",
+          "bytes": 231772
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d6c454ee7f01ceaa17ebd99ad07d0baf5b6198eff54da5029cb440a926667314",
+          "bytes": 371895
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "a5428f312be497c4ef0a714a1b00d08a5a73aaf4eb5568786affb98256cb4266",
+          "bytes": 1887484
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "4888f2ab5b9cd623b411ea9e646414c246fa3511b3fb922b5bfd229601f0b51a",
+          "bytes": 1421
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "ce95351adda8170a569806f29a90f000f7abe5d4de8bcc401433d793b7f54428",
+          "bytes": 1964
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "57c046747276b9e17d61968b2854677b7a14632b1314fc5ca208493cd613ac89",
+          "bytes": 2157
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "5eebd6c5fef64717ef3b329ba527866166247af4fc46a1e8a13b48ab2ff4da3b",
+          "bytes": 18637
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "13e56d8b78becb36d1a781b238ee5e66897916d7aa738bf8d347448ac0fb2444",
+          "bytes": 14710
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "561b87ed231d5ce29b65cbfc2cf5cec2f37893de83bd3932bc9aaecc986953f1",
+          "bytes": 20115
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "4e559d3a1bbaef2c8433f92275d6a49cf82f6905404716f0fca8e0f705ab9d91",
+          "bytes": 12307
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "9ddcbb8301abcbef9631ce8a9184c9b81f48cc0e3d0eacbf8da8edc3ca20ffa1",
+          "bytes": 1149
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "5eb973ed4ab71d6cce3b27eea3dddeaafb0731f2f39171b1929289072a735215",
+          "bytes": 827429
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "6a431d91ca814ad68ff350f46e0321d563c4cb70a5cf908ed932457d7624f3c8",
+          "bytes": 1549
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "56f85d1d6fbdce2515093cf4dfa972e506696c53932e4f9a5e4d57e90d0865fa",
+          "bytes": 434314
+        }
+      ],
+      "expected_T": 12626,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-12-21",
+      "specification": {
+        "family": "ndlm_univar_keep",
+        "implementation_mode": "theory_aligned_closed_form",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "n0": 20,
+          "S0": 1
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10
+        },
+        "forecast_horizon_cap": 90
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_drop_20261205_r01",
+      "cutoff": "20211221",
+      "family": "ndlm_main_drop",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T0",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01.yaml",
+      "config_sha256": "f805b7dfff750e86df0c2cab342da26bf1c45faf415161f6580e65900d6d3dda",
+      "previous_run_id": "multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/resolved_config.yaml",
+      "previous_config_sha256": "de9d76e9c3bcabc2c58729a2d5ec389b0019e2d5cdae72331212ed2bfdc58f37",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "579c38bf9927870831ba525a17d681d50ac0169fb44d668eeb04ab4f291319c9",
+          "bytes": 231772
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d6c454ee7f01ceaa17ebd99ad07d0baf5b6198eff54da5029cb440a926667314",
+          "bytes": 371895
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "a5428f312be497c4ef0a714a1b00d08a5a73aaf4eb5568786affb98256cb4266",
+          "bytes": 1887484
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "8b7d639720c54897fb5bfd81b957bb6347d7eff38cb7ae061cc7bafb76c2d41b",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "244ad0d87d13ef5a495b9a94c3253b5d914f959f09f230daba6ccd85365fed94",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "f9b34686dfa464001beed28b9f32da33b52be8783c06e577f4315de72214df8c",
+          "bytes": 2223
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "5eebd6c5fef64717ef3b329ba527866166247af4fc46a1e8a13b48ab2ff4da3b",
+          "bytes": 18637
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "13e56d8b78becb36d1a781b238ee5e66897916d7aa738bf8d347448ac0fb2444",
+          "bytes": 14710
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "561b87ed231d5ce29b65cbfc2cf5cec2f37893de83bd3932bc9aaecc986953f1",
+          "bytes": 20115
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "4e559d3a1bbaef2c8433f92275d6a49cf82f6905404716f0fca8e0f705ab9d91",
+          "bytes": 12307
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "9ddcbb8301abcbef9631ce8a9184c9b81f48cc0e3d0eacbf8da8edc3ca20ffa1",
+          "bytes": 1149
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "5eb973ed4ab71d6cce3b27eea3dddeaafb0731f2f39171b1929289072a735215",
+          "bytes": 827429
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "16cabb9c818327233014aeb2cc4759ca1387a297ded025e8246a3d114f531ec2",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20211221_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "56f85d1d6fbdce2515093cf4dfa972e506696c53932e4f9a5e4d57e90d0865fa",
+          "bytes": 434314
+        }
+      ],
+      "expected_T": 12626,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-12-21",
+      "specification": {
+        "family": "ndlm_main_drop",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "drop",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_keep_20261205_r01",
+      "cutoff": "20211221",
+      "family": "ndlm_main_keep",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01.yaml",
+      "config_sha256": "b4a09ae7132c1d233f0b1f76c42edda729b16a9b82de9471339387be83617771",
+      "previous_run_id": "multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/resolved_config.yaml",
+      "previous_config_sha256": "d47b3a162439ef628871fc4e42f1cf9098074982317f5ea1aafad1d038ffee43",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "579c38bf9927870831ba525a17d681d50ac0169fb44d668eeb04ab4f291319c9",
+          "bytes": 231772
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "d6c454ee7f01ceaa17ebd99ad07d0baf5b6198eff54da5029cb440a926667314",
+          "bytes": 371895
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "a5428f312be497c4ef0a714a1b00d08a5a73aaf4eb5568786affb98256cb4266",
+          "bytes": 1887484
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "601daf33ffe0cf93b2396da47c995cc968d6cf769380a72ce8fb18aa3fd06eaa",
+          "bytes": 1413
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "4409bbb2fae63b3992e19b55f0a8ee4b268e158854947e57a986eb60af53a1b1",
+          "bytes": 1948
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "312536d65654ea89edc5228f632156db8b407545ada8a55ff055df4cae3017fe",
+          "bytes": 2151
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "5eebd6c5fef64717ef3b329ba527866166247af4fc46a1e8a13b48ab2ff4da3b",
+          "bytes": 18637
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "13e56d8b78becb36d1a781b238ee5e66897916d7aa738bf8d347448ac0fb2444",
+          "bytes": 14710
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "561b87ed231d5ce29b65cbfc2cf5cec2f37893de83bd3932bc9aaecc986953f1",
+          "bytes": 20115
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "4e559d3a1bbaef2c8433f92275d6a49cf82f6905404716f0fca8e0f705ab9d91",
+          "bytes": 12307
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "9ddcbb8301abcbef9631ce8a9184c9b81f48cc0e3d0eacbf8da8edc3ca20ffa1",
+          "bytes": 1149
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "5eb973ed4ab71d6cce3b27eea3dddeaafb0731f2f39171b1929289072a735215",
+          "bytes": 827429
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "5c20bb0b27d60279ee612c38add93b646ef9ea61ecfb22d237e66aa5751113c2",
+          "bytes": 1547
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20211221_v8_he2tbl1fix20260612_ndlm_main_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "56f85d1d6fbdce2515093cf4dfa972e506696c53932e4f9a5e4d57e90d0865fa",
+          "bytes": 434314
+        }
+      ],
+      "expected_T": 12626,
+      "expected_start": "1987-05-29",
+      "expected_end": "2021-12-21",
+      "specification": {
+        "family": "ndlm_main_keep",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.99999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01",
+      "cutoff": "20220511",
+      "family": "ndlm_univar_keep",
+      "model_key": "ndlm_univar",
+      "manuscript_label": "N-U-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01.yaml",
+      "config_sha256": "24d2bc1c45910ba069e78ddb5b409d1d5d9ccee88b4806d329695968ec96d14f",
+      "previous_run_id": "multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/resolved_config.yaml",
+      "previous_config_sha256": "52384b013e1d9ddf41f82572cdaa01b921fd6b4b59f3c3ed4dae760b55302421",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "dd4f7343af668946e9cc3891979c0c8e941761f796a90d137e0d5e247507eaa5",
+          "bytes": 234250
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "17550fe819939091738c2f3d0ee891c52579f2a8933701942f5ee471a7787f7f",
+          "bytes": 376033
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "88d16d4bc9298dd2a97cc10388a375a365eed673d60879cf60b3729641fa4288",
+          "bytes": 1898609
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "f0dc8b0ec1628865b7021e4951382dcb62ec4d54ba6acf78a3f11bd007eb1f97",
+          "bytes": 1517
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "f1f4468ebb3b0773744d47f87918782b08b95d82917272437259431428fbe0cc",
+          "bytes": 2156
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "6021e3f5301636c0ede15d92e612b15bac2b6c7775be51fac111cd06ac1b12dd",
+          "bytes": 2230
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "ac0c581e4c52c433bb6426da5dfeeefc724307296cae1a3bdb7d4c0e098eb461",
+          "bytes": 17918
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "64adb2c8c5a8c5c9b84bec021d54f574670becd8a9e72851efab0360cb93d6bb",
+          "bytes": 14716
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "7b641e56b6c9ce8a556060472ff0bf90ff7a5dfd0c1e191d2adfea8ed9591e7d",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cc4e74831bb8fb6c52adc085c2d85cf8f75d06ab07f7bdce1e6ac070d09ccda3",
+          "bytes": 10278
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "6a1433bec730384112a4b6ae03f082cee0c2093d0bdfc332e38da1539c01bfa8",
+          "bytes": 1145
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "a40ea8c4ab8a9dd3ab7a5a1b5d0f466fe9ab9077e72b5b28c5aaec52e11cf417",
+          "bytes": 836700
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "ec01cc12ff5b9f58cbaaa90914dbfd861d1932884ea84e904eb91c48020b8263",
+          "bytes": 1573
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_univar_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "e8d513c3fd4ef02b6627d5ca4c5bf7951d3ba4cc0528db8f3ea51a2dec266cfe",
+          "bytes": 439309
+        }
+      ],
+      "expected_T": 12767,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-05-11",
+      "specification": {
+        "family": "ndlm_univar_keep",
+        "implementation_mode": "theory_aligned_closed_form",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "n0": 20,
+          "S0": 1
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10
+        },
+        "forecast_horizon_cap": 90
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_drop_20261205_r01",
+      "cutoff": "20220511",
+      "family": "ndlm_main_drop",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T0",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01.yaml",
+      "config_sha256": "ff90645951e79b2371be6d59e14a530df30988ae2fd0992f6b895eeebc5b3492",
+      "previous_run_id": "multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/resolved_config.yaml",
+      "previous_config_sha256": "6edafc4cdfd5aef37982832a56af3f208268b5aa4d5b765da2aceba4ab5ee309",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "dd4f7343af668946e9cc3891979c0c8e941761f796a90d137e0d5e247507eaa5",
+          "bytes": 234250
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "17550fe819939091738c2f3d0ee891c52579f2a8933701942f5ee471a7787f7f",
+          "bytes": 376033
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "88d16d4bc9298dd2a97cc10388a375a365eed673d60879cf60b3729641fa4288",
+          "bytes": 1898609
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "de6ff9c7d478a1274bbcdeda9fec0c81e4cac5a59fa2cc1c99ba6f991c966983",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "6f4476c426a4867cce27fb2a88562f710fc5e4618fb8525c76dbad6a0cd6a513",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "76f833857383c4e0d327b8698d83e6505f77d9e7010c2922a04b85a403992f40",
+          "bytes": 2224
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "ac0c581e4c52c433bb6426da5dfeeefc724307296cae1a3bdb7d4c0e098eb461",
+          "bytes": 17918
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "64adb2c8c5a8c5c9b84bec021d54f574670becd8a9e72851efab0360cb93d6bb",
+          "bytes": 14716
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "7b641e56b6c9ce8a556060472ff0bf90ff7a5dfd0c1e191d2adfea8ed9591e7d",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cc4e74831bb8fb6c52adc085c2d85cf8f75d06ab07f7bdce1e6ac070d09ccda3",
+          "bytes": 10278
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "6a1433bec730384112a4b6ae03f082cee0c2093d0bdfc332e38da1539c01bfa8",
+          "bytes": 1145
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "a40ea8c4ab8a9dd3ab7a5a1b5d0f466fe9ab9077e72b5b28c5aaec52e11cf417",
+          "bytes": 836700
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "3e870fc4eefec0216cd29b2270d549f642078aab540536c4b4e3bd1953613eae",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "e8d513c3fd4ef02b6627d5ca4c5bf7951d3ba4cc0528db8f3ea51a2dec266cfe",
+          "bytes": 439309
+        }
+      ],
+      "expected_T": 12767,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-05-11",
+      "specification": {
+        "family": "ndlm_main_drop",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "drop",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_keep_20261205_r01",
+      "cutoff": "20220511",
+      "family": "ndlm_main_keep",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01.yaml",
+      "config_sha256": "3e0e3eb8c15e6fd0e2aba46a0d1fd4f747e2e96addeef427b6b4fabdd22511bf",
+      "previous_run_id": "multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/resolved_config.yaml",
+      "previous_config_sha256": "3f7811b4ba0d1ac8dd0ed1c088cb10e8707e1f88a1404870c5fc60dda09e8703",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "dd4f7343af668946e9cc3891979c0c8e941761f796a90d137e0d5e247507eaa5",
+          "bytes": 234250
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "17550fe819939091738c2f3d0ee891c52579f2a8933701942f5ee471a7787f7f",
+          "bytes": 376033
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "88d16d4bc9298dd2a97cc10388a375a365eed673d60879cf60b3729641fa4288",
+          "bytes": 1898609
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "b816ccb7641ed22e063a13fe401f2a5ecc1fdc69c57e94f0d5f9db7f00ba7e97",
+          "bytes": 1509
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "16731766833f0f9b9dc27e395aa5554842e5e8c8946a224d77e99a7f323790fc",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "18b02c3eaeb89a4136d038e3aefc9e4f60fd937db31910c603f414b5d53f9ed6",
+          "bytes": 2224
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "ac0c581e4c52c433bb6426da5dfeeefc724307296cae1a3bdb7d4c0e098eb461",
+          "bytes": 17918
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "64adb2c8c5a8c5c9b84bec021d54f574670becd8a9e72851efab0360cb93d6bb",
+          "bytes": 14716
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "7b641e56b6c9ce8a556060472ff0bf90ff7a5dfd0c1e191d2adfea8ed9591e7d",
+          "bytes": 20164
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "cc4e74831bb8fb6c52adc085c2d85cf8f75d06ab07f7bdce1e6ac070d09ccda3",
+          "bytes": 10278
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "6a1433bec730384112a4b6ae03f082cee0c2093d0bdfc332e38da1539c01bfa8",
+          "bytes": 1145
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "a40ea8c4ab8a9dd3ab7a5a1b5d0f466fe9ab9077e72b5b28c5aaec52e11cf417",
+          "bytes": 836700
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "8c54408e48aa1a68866d891e2d33b1a201f7d934586cb6de95c2177afb9958cf",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20220511_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "e8d513c3fd4ef02b6627d5ca4c5bf7951d3ba4cc0528db8f3ea51a2dec266cfe",
+          "bytes": 439309
+        }
+      ],
+      "expected_T": 12767,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-05-11",
+      "specification": {
+        "family": "ndlm_main_keep",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01",
+      "cutoff": "20221225",
+      "family": "ndlm_univar_keep",
+      "model_key": "ndlm_univar",
+      "manuscript_label": "N-U-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01.yaml",
+      "config_sha256": "2d250ba15e31a4dcc2a8dfa7e6500ee3d966ee6b0aa5cc4db45ffcfcf54e79b2",
+      "previous_run_id": "multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/resolved_config.yaml",
+      "previous_config_sha256": "95d2beef12d8c4f0bf78f44007fb4ec85948905496eda44be43b9d661bd0ec4f",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "3588c5e441a091c530e2717c5420376e5d63573475a69cdcc264f9a5d031b581",
+          "bytes": 238333
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "0b2512cb0170d77ebebae05f5918bdb05575960f3568c29d575cf5eb51432515",
+          "bytes": 382790
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "e19d87df15f434cc333b8cce562ec2428b545ae2706c035ff22bacc4636bacf2",
+          "bytes": 1917144
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "9452f8e7f4ec32b0c4ad4d0b70d4ab0e69504e0e823d7522db33830b646d7367",
+          "bytes": 1399
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "ad882e96aaf5e96f519ed921b8144fe421e82e7038f41d6c56ffe893b69f4733",
+          "bytes": 1964
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "11c86e3b24ab49573fb80da58d7b231a6720ae3a95c679802ec8271051bf6a0a",
+          "bytes": 2159
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "981590803f1b25b548fcc66656b9dacd884a70adaf342900dbcdf7f39e77b674",
+          "bytes": 18957
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "a3ccd165a4c17be6000f6a788d597c6f0bc10bec196a9f1a2177128db145c2e0",
+          "bytes": 14714
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "96d7b3535d6b1c435a7593a40928d1c8bfe79cd88a615ad71212e671634d53fd",
+          "bytes": 20188
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "81791f49d1b71a29938c88990bd44a954b48868805d88ea2e76a04702bf4bc54",
+          "bytes": 13243
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "0ec35552647bf53f71dd198a24553343f81c59eb4fc5aafe17de3e117fff56f2",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "6b9a415b3029021a609621cded2af62c34d03e662761f72674f797e7c312b6ca",
+          "bytes": 858576
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "c80056c9b0e7b55c601fccfebe5a70bc0ef974bdf857fd044b7eb18a548cc997",
+          "bytes": 1549
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_table1_targeted_repair_20260612/runs/multimodel_20221225_v8_he2tbl1fix20260612_ndlm_univar_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "8231c6da514d771b4f5ebe6622a5d7d33aa6d1a7e36ed52ad6c52102daed2c55",
+          "bytes": 447407
+        }
+      ],
+      "expected_T": 12995,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-12-25",
+      "specification": {
+        "family": "ndlm_univar_keep",
+        "implementation_mode": "theory_aligned_closed_form",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "n0": 20,
+          "S0": 1
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10
+        },
+        "forecast_horizon_cap": 90
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_drop_20261205_r01",
+      "cutoff": "20221225",
+      "family": "ndlm_main_drop",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T0",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01.yaml",
+      "config_sha256": "7ae9db9ff7c640700b409f2ce75f01986976704b0856d90e5d99078a3519af01",
+      "previous_run_id": "multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/resolved_config.yaml",
+      "previous_config_sha256": "d4d81c83a1d01a9b778cd32c4d0063261c2b8cfd5a9d3f2ed804423b669ffabc",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "3588c5e441a091c530e2717c5420376e5d63573475a69cdcc264f9a5d031b581",
+          "bytes": 238333
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "0b2512cb0170d77ebebae05f5918bdb05575960f3568c29d575cf5eb51432515",
+          "bytes": 382790
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "e19d87df15f434cc333b8cce562ec2428b545ae2706c035ff22bacc4636bacf2",
+          "bytes": 1917144
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "1eeeb3ca2d0176e0d44ea3e0a8ea32bee0d80b3c8f4548bbaedec98e43d32579",
+          "bytes": 1487
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "aa093edd4f6d92354530eaccd33a0c313be423446b28fc86f0cbc85079810b4e",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "57290e76d052f96791ce002c50c2859f29c7d57e5e1fe43a3683e4b96f2c8bdd",
+          "bytes": 2225
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "981590803f1b25b548fcc66656b9dacd884a70adaf342900dbcdf7f39e77b674",
+          "bytes": 18957
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "a3ccd165a4c17be6000f6a788d597c6f0bc10bec196a9f1a2177128db145c2e0",
+          "bytes": 14714
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "96d7b3535d6b1c435a7593a40928d1c8bfe79cd88a615ad71212e671634d53fd",
+          "bytes": 20188
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "81791f49d1b71a29938c88990bd44a954b48868805d88ea2e76a04702bf4bc54",
+          "bytes": 13243
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "0ec35552647bf53f71dd198a24553343f81c59eb4fc5aafe17de3e117fff56f2",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "6b9a415b3029021a609621cded2af62c34d03e662761f72674f797e7c312b6ca",
+          "bytes": 858576
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "14d4a917feebbf323fd03dbdfc0e5cfa7348d21f4961ff18667e1669842fc904",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_drop/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "8231c6da514d771b4f5ebe6622a5d7d33aa6d1a7e36ed52ad6c52102daed2c55",
+          "bytes": 447407
+        }
+      ],
+      "expected_T": 12995,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-12-25",
+      "specification": {
+        "family": "ndlm_main_drop",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "drop",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01",
+      "status": "prepared"
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_keep_20261205_r01",
+      "cutoff": "20221225",
+      "family": "ndlm_main_keep",
+      "model_key": "ndlm_main",
+      "manuscript_label": "N-M-T1",
+      "config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/configs/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01.yaml",
+      "config_sha256": "b480f70464455dfa815a19e00947824da95295433f6fa8abf6af04e4a307b480",
+      "previous_run_id": "multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep",
+      "previous_config_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/resolved_config.yaml",
+      "previous_config_sha256": "2efd6bcdfee21cac11e626f5aa97697f0bad853de2e89b6d3149d6ca81fef482",
+      "source_shared_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared",
+      "source_input_records": [
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_01_PPT.csv",
+          "relative": "covariates/cov_01_PPT.csv",
+          "sha256": "3588c5e441a091c530e2717c5420376e5d63573475a69cdcc264f9a5d031b581",
+          "bytes": 238333
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_02_SOIL.csv",
+          "relative": "covariates/cov_02_SOIL.csv",
+          "sha256": "0b2512cb0170d77ebebae05f5918bdb05575960f3568c29d575cf5eb51432515",
+          "bytes": 382790
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/cov_03_PCA.csv",
+          "relative": "covariates/cov_03_PCA.csv",
+          "sha256": "bf77eb613a082b03bc2279c5d7c101875ceee52bc1b173134e5d2b1c1e78f904",
+          "bytes": 405813
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features.csv",
+          "relative": "covariates/covariate_features.csv",
+          "sha256": "e19d87df15f434cc333b8cce562ec2428b545ae2706c035ff22bacc4636bacf2",
+          "bytes": 1917144
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/covariates/covariate_features_summary.txt",
+          "relative": "covariates/covariate_features_summary.txt",
+          "sha256": "e9ac4ae7ba4590c89bc9ffd62395022830ac3afba3ed1a85e34a051815e61f17",
+          "bytes": 1487
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/data_start_filter_summary.txt",
+          "relative": "data_start_filter_summary.txt",
+          "sha256": "b5258081e36112bb3960b07678d591e1f968606e3bc8754b2b2ad10afb64ffc4",
+          "bytes": 2140
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_climate_summary.txt",
+          "relative": "deterministic_climate/deterministic_climate_summary.txt",
+          "sha256": "61b41a49610dcba15464dca7edecc81d92f7ccda67901cdb490ccc671e785117",
+          "bytes": 2225
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_precip_future.csv",
+          "relative": "deterministic_climate/deterministic_precip_future.csv",
+          "sha256": "981590803f1b25b548fcc66656b9dacd884a70adaf342900dbcdf7f39e77b674",
+          "bytes": 18957
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_family_support.csv",
+          "relative": "deterministic_climate/deterministic_soil_family_support.csv",
+          "sha256": "a3ccd165a4c17be6000f6a788d597c6f0bc10bec196a9f1a2177128db145c2e0",
+          "bytes": 14714
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/deterministic_climate/deterministic_soil_future.csv",
+          "relative": "deterministic_climate/deterministic_soil_future.csv",
+          "sha256": "96d7b3535d6b1c435a7593a40928d1c8bfe79cd88a615ad71212e671634d53fd",
+          "bytes": 20188
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/glofas_forecast.csv",
+          "relative": "forecasts/glofas_forecast.csv",
+          "sha256": "81791f49d1b71a29938c88990bd44a954b48868805d88ea2e76a04702bf4bc54",
+          "bytes": 13243
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/forecasts/nws_forecast.csv",
+          "relative": "forecasts/nws_forecast.csv",
+          "sha256": "0ec35552647bf53f71dd198a24553343f81c59eb4fc5aafe17de3e117fff56f2",
+          "bytes": 1147
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/parameters/parameters.txt",
+          "relative": "parameters/parameters.txt",
+          "sha256": "053751db21f49dc031ad655d23dc66fe54d0ceb90d83fb80cecd7d0c6ef4fb95",
+          "bytes": 519
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/retros/retros.csv",
+          "relative": "retros/retros.csv",
+          "sha256": "6b9a415b3029021a609621cded2af62c34d03e662761f72674f797e7c312b6ca",
+          "bytes": 858576
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/source_map.txt",
+          "relative": "source_map.txt",
+          "sha256": "cdef65ed6410130e580b79f74067a15d0f9e49d8cf3c2ed68095ebe17576df35",
+          "bytes": 1571
+        },
+        {
+          "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_bayesian_publication_relaunch_wave_a_ndlm_promotion_20260607/runs/multimodel_20221225_v8_he2pubgdpc1r1_ndlm_main_keep/inputs/shared/usgs/usgs_daily.csv",
+          "relative": "usgs/usgs_daily.csv",
+          "sha256": "8231c6da514d771b4f5ebe6622a5d7d33aa6d1a7e36ed52ad6c52102daed2c55",
+          "bytes": 447407
+        }
+      ],
+      "expected_T": 12995,
+      "expected_start": "1987-05-29",
+      "expected_end": "2022-12-25",
+      "specification": {
+        "family": "ndlm_main_keep",
+        "implementation_mode": "theory_aligned",
+        "forecast_transfer_mode": "keep",
+        "state_evolution": {
+          "df_t": 0.99999999,
+          "df_s1": 0.99999999,
+          "df_s2": 0.99999999,
+          "df_s67": 0.99999999,
+          "df_discrep": 0.99999999,
+          "lambda": 0.97,
+          "df_trans": 0.9999999,
+          "df_covs": 0.99999999
+        },
+        "prior": {
+          "forecast_cov": {
+            "c_factor": 1.0,
+            "epsilon": null,
+            "dof_offset": 4,
+            "scale_mult": 1.0,
+            "jitter": 1e-08
+          }
+        },
+        "seasonality": {
+          "period": 363.5854,
+          "harmonics": [
+            1,
+            2,
+            0.146910847578189
+          ]
+        },
+        "stabilization": {
+          "cov_eig_floor": 1e-08,
+          "cov_eig_cap": "1.0e8",
+          "cov_diag_jitter": 1e-10,
+          "sigma_upper_cap": "1.0e12",
+          "sigma_update_damping": 1.0,
+          "latent_var_cap_mult": "1.0e4",
+          "latent_var_cap_abs": "1.0e8"
+        },
+        "forecast_horizon_cap": 1080
+      },
+      "run_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01",
+      "status": "prepared"
+    }
+  ],
+  "state": "prepared_not_launched"
+}

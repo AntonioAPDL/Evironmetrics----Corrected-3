@@ -1,0 +1,131 @@
+{
+  "time": "2026-12-06T11:27:18.845321+00:00",
+  "state": "complete",
+  "accepted": 15,
+  "exported_verified": 15,
+  "cases": [
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01.json",
+      "metadata_sha256": "919cd2c2a086bd4a3c7ef2e4876312537b3525913e810a4a5361e0aa08c1e1fd",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01.rds",
+      "portable_sha256": "8d9880e2417b9c667051894c32be88878bd0e9af8a53851fbb2ddc073a62561a",
+      "portable_bytes": 1187
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_drop_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01.json",
+      "metadata_sha256": "73a8d25b8982f0981b61956982049be1dc46d75bfa0a2e96c93bc224eb994243",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01.rds",
+      "portable_sha256": "fb3d17e0b791e6b668e4828dc69a2c8261c4fcbaf163b64e3670843b83c651d0",
+      "portable_bytes": 42735
+    },
+    {
+      "run_id": "gaussian_correctness_20210123_ndlm_main_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01.json",
+      "metadata_sha256": "0dc488e456c2eaf9a8027c9f89cf97800953f9fe02fa0ca8406fca3542783114",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01.rds",
+      "portable_sha256": "e30fd2e67dff095b005c96592ea30c30596b83dbdb4563e37712c7b8bc482dff",
+      "portable_bytes": 129615
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01.json",
+      "metadata_sha256": "b10e9cec67d04d3440a034920560251dcb5e75d4ecabfd5c0d0f4b83f74f11ba",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01.rds",
+      "portable_sha256": "6d6de9b6c3f2436463dc6d6a5c4c439a26f79c9e3590a44a84b872ea1bf378bd",
+      "portable_bytes": 1185
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_drop_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01.json",
+      "metadata_sha256": "a1a3aa9fcb0863213467914074b4cfabf33281441bd7f33e3c1ee620925f8836",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01.rds",
+      "portable_sha256": "7d978f0fa2f95998f6ac8f816630156957f15c37983f4a16153a6a1336b2364d",
+      "portable_bytes": 42756
+    },
+    {
+      "run_id": "gaussian_correctness_20211112_ndlm_main_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01.json",
+      "metadata_sha256": "e25d4915e8b7e10ee2ec3f77f2839e11c6f94b7cc6185838264eaaafcbb5e21c",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01.rds",
+      "portable_sha256": "8a43c2b975d3c7f697db6231dd8c9add108cd3d45744a2675e0d3c6c7a909118",
+      "portable_bytes": 129693
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01.json",
+      "metadata_sha256": "9f18ef827a7cab169a3c69fa1fe4373c7e5691b44101e0872405ddc2f7fcfeca",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01.rds",
+      "portable_sha256": "93bc538ec2b35c2f5bf5a7ec7f8a3ac0e1fec926fba5b654a0bb5e4c00422f36",
+      "portable_bytes": 1188
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_drop_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01.json",
+      "metadata_sha256": "7b3a90be6e3e0f88cd79c07440d6b0df6a786f68938dcbc44ffe9ff8f641ede9",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01.rds",
+      "portable_sha256": "3351f98ac46bf569cf28150510c88b6734f9d06103c2867d7a681e1ea40cc52f",
+      "portable_bytes": 42728
+    },
+    {
+      "run_id": "gaussian_correctness_20211221_ndlm_main_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01.json",
+      "metadata_sha256": "caac8094e92b2da522f9db609d95116f9445eef33e5d08702d6886b2f8fdb2aa",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01.rds",
+      "portable_sha256": "67fd43b637184f9fbcdecf2ce794a2a0334baefaa2d113ff279ee329c7b81d57",
+      "portable_bytes": 129747
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01.json",
+      "metadata_sha256": "b9d40aeb5bc66457671fbe24cedc4f4bfdb9aab1446d9bfe519932c5c2be7faf",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01.rds",
+      "portable_sha256": "30d8d279003b2cbcdec8fa3246cec9fe6a0a188c0446baed5ca7f7d4ad93ec75",
+      "portable_bytes": 1172
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_drop_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01.json",
+      "metadata_sha256": "71cea51db8d61eb6e5e69e958913a87d97a24a1aa408165794739527290c537e",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01.rds",
+      "portable_sha256": "73769d57675adaf8045078a838f09c882955653f9295b93aadb0993c4adeb0e9",
+      "portable_bytes": 42689
+    },
+    {
+      "run_id": "gaussian_correctness_20220511_ndlm_main_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01.json",
+      "metadata_sha256": "3a1a50220e8849a387b38c5bc371861f72b50b7ff8d78fc3cff52beb999358b7",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01.rds",
+      "portable_sha256": "1188999a57d5f8f717a1b0c6000627d19abdf73d791839cec6319bbf2ad19cae",
+      "portable_bytes": 129706
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01.json",
+      "metadata_sha256": "ad9f9c7f565730de4cb07727a94eb029a50e2151b18dbcd07bb8a92cfd08cd41",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01.rds",
+      "portable_sha256": "6cc6026682538799a3f7ff096426b40c2262f1e9edcc79ec4859b18556380708",
+      "portable_bytes": 1191
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_drop_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01.json",
+      "metadata_sha256": "dfe1a0510b3e5e95c72a55f8f27f4a466ff7868e48c7a4faa80db5a37a545c43",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01.rds",
+      "portable_sha256": "71faa45165aa0873f0c153bd35f6a4fe5011ebdad493c9fd7b0c19ae699bb6db",
+      "portable_bytes": 42725
+    },
+    {
+      "run_id": "gaussian_correctness_20221225_ndlm_main_keep_20261205_r01",
+      "metadata_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01.json",
+      "metadata_sha256": "1fe8709c0d4f4794e430231f5913b953e8074896c1f6ba86591c4c1df53876a1",
+      "portable_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/control/portable_forecasts/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01.rds",
+      "portable_sha256": "4d5687db53365c8a9c83ed087d2ee19392bbc79163d7709158ea2a3268c5f380",
+      "portable_bytes": 129707
+    }
+  ],
+  "sample_dependence": "marginal_per_lead",
+  "historical_arrays_included": false,
+  "all_exact_regeneration_without_full_fit": true
+}

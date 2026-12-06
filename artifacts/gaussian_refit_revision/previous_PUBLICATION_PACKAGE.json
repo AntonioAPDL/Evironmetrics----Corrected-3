@@ -1,0 +1,467 @@
+{
+  "schema_version": "publication_package_v2",
+  "inventory_role": "Authoritative inventory of the single submitted article and its integrated appendices; MANUSCRIPT_ASSET_MANIFEST.json retains original scientific lineage.",
+  "documents": {
+    "main": {
+      "entry": "wileyNJD-APA.tex",
+      "bibliography": "wileyNJD-APA.bib"
+    }
+  },
+  "submitted_assets": [
+    {
+      "id": "main_aggregate",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:external_benchmarks",
+      "path": "tables/compact_publication/main_aggregate.tex",
+      "sources": [
+        "artifacts/comment2_revision/external_baselines/aggregate.csv"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "main_quantile_loss",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:quantile_check_loss_pooled",
+      "path": "tables/compact_publication/main_quantile_loss.tex",
+      "sources": [
+        "artifacts/he4_quantile_check_loss_current_publication/he4_quantile_check_loss_per_day.csv"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "main_calibration",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:no_refit_calibration",
+      "path": "tables/compact_publication/main_calibration.tex",
+      "sources": [
+        "artifacts/no_refit_revision/results/interval_summary.csv"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "si_origin_crps",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:crps_all_origins",
+      "path": "tables/compact_publication/si_origin_crps.tex",
+      "sources": [
+        "artifacts/comment2_revision/external_baselines/by_origin_horizon.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_component_comparison",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:component_comparison",
+      "path": "tables/compact_publication/si_component_comparison.tex",
+      "sources": [
+        "tables/generated_tex/he3_ablation_crps_horizon_summary.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_quantile_loss",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:quantile_check_loss",
+      "path": "tables/compact_publication/si_quantile_loss.tex",
+      "sources": [
+        "artifacts/he4_quantile_check_loss_current_publication/he4_quantile_check_loss_per_day.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_exact_score_sensitivity",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:exact_score_sensitivity",
+      "path": "tables/compact_publication/si_exact_score_sensitivity.tex",
+      "sources": [
+        "artifacts/no_refit_revision/results/summary_pooled.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_discharge_score",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:discharge_scale_scores",
+      "path": "tables/compact_publication/si_discharge_score.tex",
+      "sources": [
+        "artifacts/no_refit_revision/results/summary_pooled.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_origin_coverage",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:origin_interval_coverage",
+      "path": "tables/compact_publication/si_origin_coverage.tex",
+      "sources": [
+        "artifacts/no_refit_revision/results/interval_summary.csv"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_coefficient_effects",
+      "document": "main",
+      "kind": "table",
+      "label": "tab:components_23_31",
+      "path": "tables/editorial_revision/representative_covariate_effects_table.tex",
+      "scope": "appendix"
+    },
+    {
+      "id": "main_history",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:sanlorenzo",
+      "path": "Figures/manuscript/site_context_usgs.png",
+      "sources": [
+        "artifacts/five_cutoff_setup_support/20221225_exal_m_t1/figures/usgs.png"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "main_synthesis",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:synth1",
+      "path": "Figures/manuscript/predictive_synthesis_2022_12_25.pdf",
+      "sources": [
+        "artifacts/predictive_synthesis_figures/manifest.json",
+        "artifacts/predictive_synthesis_figures/inputs_manifest.json",
+        "config/predictive_synthesis_figures.yaml",
+        "artifacts/five_cutoff_main_model_synthesis/20221225_exal_m_t1/source_metadata.json",
+        "artifacts/five_cutoff_main_model_synthesis/20221225_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20221225_exal_m_t1/exdqlm_multivar_synth_keep_cutoff_window_sample_subset.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20221225/glofas_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20221225/nws_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20221225/retros_post_adapter.csv"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "main_reliability",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:no_refit_reliability",
+      "path": "Figures/manuscript/no_refit_quantile_reliability.png",
+      "sources": [
+        "artifacts/no_refit_revision/results/no_refit_quantile_reliability.png"
+      ],
+      "scope": "main"
+    },
+    {
+      "id": "si_covariates",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:covariates",
+      "path": "Figures/manuscript/covariate_context_precip_soil_gdpc.png",
+      "sources": [
+        "artifacts/five_cutoff_setup_support/20221225_exal_m_t1/figures/precip_soilmoisture_climatePC1_faceted_labeled.png"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_retrospectives",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:retrospectives",
+      "path": "Figures/manuscript/retrospective_products_context.png",
+      "sources": [
+        "artifacts/five_cutoff_setup_support/20221225_exal_m_t1/figures/retrospective_log_discharge_plot_faceted.png"
+      ],
+      "scope": "appendix"
+    },
+    {
+      "id": "si_forecasts_2021_early",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:forecast_origins_2021_early",
+      "path": "Figures/manuscript/compact_forecasts_2021_early.pdf",
+      "scope": "appendix",
+      "sources": [
+        "artifacts/predictive_synthesis_figures/manifest.json",
+        "artifacts/predictive_synthesis_figures/inputs_manifest.json",
+        "config/predictive_synthesis_figures.yaml",
+        "artifacts/five_cutoff_main_model_synthesis/20210123_exal_m_t1/source_metadata.json",
+        "artifacts/five_cutoff_main_model_synthesis/20210123_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20210123_exal_m_t1/exdqlm_multivar_synth_keep_cutoff_window_sample_subset.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20210123/glofas_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20210123/nws_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20210123/retros_post_adapter.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20211112_exal_m_t1/source_metadata.json",
+        "artifacts/five_cutoff_main_model_synthesis/20211112_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20211112_exal_m_t1/exdqlm_multivar_synth_keep_cutoff_window_sample_subset.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211112/glofas_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211112/nws_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211112/retros_post_adapter.csv"
+      ]
+    },
+    {
+      "id": "si_forecasts_2021_2022",
+      "document": "main",
+      "kind": "figure",
+      "label": "fig:forecast_origins_2021_2022",
+      "path": "Figures/manuscript/compact_forecasts_2021_2022.pdf",
+      "scope": "appendix",
+      "sources": [
+        "artifacts/predictive_synthesis_figures/manifest.json",
+        "artifacts/predictive_synthesis_figures/inputs_manifest.json",
+        "config/predictive_synthesis_figures.yaml",
+        "artifacts/five_cutoff_main_model_synthesis/20211221_exal_m_t1/source_metadata.json",
+        "artifacts/five_cutoff_main_model_synthesis/20211221_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20211221_exal_m_t1/exdqlm_multivar_synth_keep_cutoff_window_sample_subset.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211221/glofas_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211221/nws_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20211221/retros_post_adapter.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20220511_exal_m_t1/source_metadata.json",
+        "artifacts/five_cutoff_main_model_synthesis/20220511_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv",
+        "artifacts/five_cutoff_main_model_synthesis/20220511_exal_m_t1/exdqlm_multivar_synth_keep_cutoff_window_sample_subset.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20220511/glofas_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20220511/nws_post_adapter.csv",
+        "artifacts/predictive_synthesis_figures/inputs/20220511/retros_post_adapter.csv"
+      ]
+    }
+  ],
+  "retained_evidence": [
+    {
+      "id": "table:tab:benchmark_crps_models",
+      "path": "tables/editorial_revision/benchmark_crps_main_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_aggregate",
+        "si_origin_crps"
+      ]
+    },
+    {
+      "id": "table:tab:benchmark_crps_models_nws_horizon",
+      "path": "tables/editorial_revision/benchmark_crps_nws_horizon_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_aggregate",
+        "si_origin_crps"
+      ]
+    },
+    {
+      "id": "table:tab:he4_quantile_check_loss",
+      "path": "tables/editorial_revision/he4_quantile_check_loss_main_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_quantile_loss",
+        "si_quantile_loss"
+      ]
+    },
+    {
+      "id": "table:tab:components_23_31",
+      "path": "tables/editorial_revision/representative_covariate_effects_table.tex",
+      "disposition": "appendix",
+      "publication_assets": [
+        "si_coefficient_effects"
+      ]
+    },
+    {
+      "id": "table:tab:gamma_sigma_intervals1",
+      "path": "tables/editorial_revision/appendix_gamma_summary_table.tex",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "table:tab:gamma_sigma_intervals2",
+      "path": "tables/editorial_revision/appendix_sigma_summary_table.tex",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "table:tab:he3_ablation_crps",
+      "path": "tables/editorial_revision/he3_ablation_crps_main_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_component_comparison"
+      ]
+    },
+    {
+      "id": "table:tab:he3_ablation_crps_nws_horizon",
+      "path": "tables/editorial_revision/he3_ablation_crps_nws_horizon_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_component_comparison"
+      ]
+    },
+    {
+      "id": "table:tab:comment2_external_comparison",
+      "path": "tables/editorial_revision/comment2_external_comparison_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_aggregate"
+      ]
+    },
+    {
+      "id": "table:tab:comment2_external_by_origin",
+      "path": "tables/editorial_revision/comment2_external_by_origin_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_origin_crps"
+      ]
+    },
+    {
+      "id": "table:tab:comment2_fit_diagnostics",
+      "path": "tables/editorial_revision/comment2_fit_diagnostic_table.tex",
+      "disposition": "repository"
+    },
+    {
+      "id": "table:tab:no_refit_scores",
+      "path": "tables/editorial_revision/no_refit_score_comparison_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_exact_score_sensitivity"
+      ]
+    },
+    {
+      "id": "table:tab:no_refit_calibration",
+      "path": "tables/editorial_revision/no_refit_calibration_summary_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_calibration"
+      ]
+    },
+    {
+      "id": "table:tab:no_refit_sensitivity",
+      "path": "tables/editorial_revision/no_refit_score_sensitivity_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_exact_score_sensitivity"
+      ]
+    },
+    {
+      "id": "table:tab:no_refit_original_scale",
+      "path": "tables/editorial_revision/no_refit_origin_diagnostics_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_discharge_score"
+      ]
+    },
+    {
+      "id": "table:tab:no_refit_origin_coverage",
+      "path": "tables/editorial_revision/no_refit_origin_diagnostics_table.tex",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_origin_coverage"
+      ]
+    },
+    {
+      "id": "figure:fig:sanlorenzo",
+      "path": "Figures/manuscript/site_context_usgs.png",
+      "disposition": "main",
+      "publication_assets": [
+        "main_history"
+      ]
+    },
+    {
+      "id": "figure:fig:covariates",
+      "path": "Figures/manuscript/covariate_context_precip_soil_gdpc.png",
+      "disposition": "appendix",
+      "publication_assets": [
+        "si_covariates"
+      ]
+    },
+    {
+      "id": "figure:fig:retrospectives",
+      "path": "Figures/manuscript/retrospective_products_context.png",
+      "disposition": "appendix",
+      "publication_assets": [
+        "si_retrospectives"
+      ]
+    },
+    {
+      "id": "figure:fig:ensembles",
+      "path": "Figures/manuscript/forecast_products_context.png",
+      "disposition": "merged",
+      "publication_assets": [
+        "main_synthesis"
+      ]
+    },
+    {
+      "id": "figure:fig:dry_quantile",
+      "path": "Figures/manuscript/historical_summary_dry_period.png",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "figure:fig:rainy_quantile",
+      "path": "Figures/manuscript/historical_summary_wet_period.png",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "figure:fig:synth1",
+      "path": "Figures/multivariate_synthesis_by_cutoff/cutoff_2022_12_25_multivariate_synthesis_with_reference_ensembles.png",
+      "disposition": "main",
+      "publication_assets": [
+        "main_synthesis"
+      ]
+    },
+    {
+      "id": "figure:fig:80_components",
+      "path": "Figures/manuscript/editorial_long_cycle_component.png",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "figure:fig:synth2",
+      "path": "Figures/manuscript/reference_synthesis_univariate.png",
+      "disposition": "repository",
+      "publication_assets": []
+    },
+    {
+      "id": "figure:fig:no_refit_reliability",
+      "path": "Figures/manuscript/no_refit_quantile_reliability.png",
+      "disposition": "main",
+      "publication_assets": [
+        "main_reliability"
+      ]
+    }
+  ],
+  "additional_retained_evidence": [
+    {
+      "path": "Figures/multivariate_synthesis_by_cutoff/cutoff_2021_01_23_multivariate_synthesis_with_reference_ensembles.png",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_forecasts_2021_early"
+      ]
+    },
+    {
+      "path": "Figures/multivariate_synthesis_by_cutoff/cutoff_2021_11_12_multivariate_synthesis_with_reference_ensembles.png",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_forecasts_2021_early"
+      ]
+    },
+    {
+      "path": "Figures/multivariate_synthesis_by_cutoff/cutoff_2021_12_21_multivariate_synthesis_with_reference_ensembles.png",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_forecasts_2021_2022"
+      ]
+    },
+    {
+      "path": "Figures/multivariate_synthesis_by_cutoff/cutoff_2022_05_11_multivariate_synthesis_with_reference_ensembles.png",
+      "disposition": "merged",
+      "publication_assets": [
+        "si_forecasts_2021_2022"
+      ]
+    },
+    {
+      "id": "table:archived_compact_fitting_status",
+      "path": "tables/compact_publication/si_fitting_status.tex",
+      "disposition": "repository",
+      "note": "Retained historical table; excluded from the submitted article."
+    }
+  ],
+  "presentation_contract": "artifacts/compact_publication/manifest.json"
+}

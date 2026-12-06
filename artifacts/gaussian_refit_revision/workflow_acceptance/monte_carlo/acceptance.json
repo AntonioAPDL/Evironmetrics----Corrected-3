@@ -1,0 +1,74 @@
+{
+  "all_primary_stability_checks_passed": true,
+  "descriptive_near_ties": [
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0008794494596139069,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 8,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": 0.0007145570526262968,
+      "method": "empirical_distribution",
+      "score_scale": "log1p_cms"
+    },
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0008325306610073718,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 8,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": 0.0007146751946242869,
+      "method": "production_quantile_grid",
+      "score_scale": "log1p_cms"
+    },
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0013568553797127264,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 8,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": -5.360459559472508e-05,
+      "method": "seven_quantile_grid",
+      "score_scale": "raw_cms"
+    },
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0008149486511171842,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 28,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": -0.000325187297396598,
+      "method": "empirical_distribution",
+      "score_scale": "log1p_cms"
+    },
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0008151851639912719,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 28,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": -0.00032506987391052455,
+      "method": "production_quantile_grid",
+      "score_scale": "log1p_cms"
+    },
+    {
+      "cutoff": "20220511",
+      "descriptive_near_tie_threshold": 0.0007908192747104218,
+      "family_a": "ndlm_main_drop",
+      "family_b": "ndlm_main_keep",
+      "horizon_days": 28,
+      "interpretation": "Score difference is small relative to the observed Monte Carlo change or one percent; no forced ranking.",
+      "mean_score_difference_a_minus_b": -0.000645800639164959,
+      "method": "seven_quantile_grid",
+      "score_scale": "log1p_cms"
+    }
+  ],
+  "exact_actual_cache_regeneration": true,
+  "passed": true,
+  "verified_cases": 15
+}

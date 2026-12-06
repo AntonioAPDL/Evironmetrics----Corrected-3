@@ -1,0 +1,3688 @@
+{
+  "completed": true,
+  "cases": {
+    "gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_univar_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "49ee22ff90a49dfbdeebaacc75bb422ef45c9fa3bfde6f173f7740997c60d7f6",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "cb375ad7e6f877b64cc4e62d43035740670c73127b0ca6e5c6f126821932c7df",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.22851177754374621,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.1652115953497528,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.22848138308306618,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.16518100965586638,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.22446845302818635,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.16091270361523097,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 2.9055392165841445,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.0866329481469954,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 2.9052892182098713,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 1.0865042326165284,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 2.8480354939374326,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.0620547531538886,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22851177754374621,
+            "mean_crps_larger": 0.22867910629506946,
+            "absolute_difference": 0.00016732875132324798,
+            "relative_difference": 0.00073171858170260722
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.1652115953497528,
+            "mean_crps_larger": 0.16590044438438944,
+            "absolute_difference": 0.00068884903463664604,
+            "relative_difference": 0.0041521831794530378
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22848138308306618,
+            "mean_crps_larger": 0.22866381523010404,
+            "absolute_difference": 0.00018243214703786426,
+            "relative_difference": 0.0007978181718619672
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.16518100965586638,
+            "mean_crps_larger": 0.16588508794901763,
+            "absolute_difference": 0.00070407829315125015,
+            "relative_difference": 0.0042443736315083266
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22446845302818635,
+            "mean_crps_larger": 0.22453394564743642,
+            "absolute_difference": 6.5492619250068218e-05,
+            "relative_difference": 0.00029168248507468368
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.16091270361523097,
+            "mean_crps_larger": 0.16174116406542757,
+            "absolute_difference": 0.0008284604501966053,
+            "relative_difference": 0.0051221373048946049
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.9055392165841445,
+            "mean_crps_larger": 2.9089863613322069,
+            "absolute_difference": 0.0034471447480624029,
+            "relative_difference": 0.0011849985939720047
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0866329481469954,
+            "mean_crps_larger": 1.08979882657675,
+            "absolute_difference": 0.0031658784297545761,
+            "relative_difference": 0.0029050117806597
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.9052892182098713,
+            "mean_crps_larger": 2.9088589729301084,
+            "absolute_difference": 0.0035697547202371283,
+            "relative_difference": 0.0012272010274328618
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0865042326165284,
+            "mean_crps_larger": 1.0897336768247461,
+            "absolute_difference": 0.0032294442082176911,
+            "relative_difference": 0.0029635169371177092
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.8480354939374326,
+            "mean_crps_larger": 2.8504424183978272,
+            "absolute_difference": 0.0024069244603945883,
+            "relative_difference": 0.00084440381775804094
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0620547531538886,
+            "mean_crps_larger": 1.065270884827388,
+            "absolute_difference": 0.0032161316734993228,
+            "relative_difference": 0.0030190740395767517
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20210123_ndlm_main_drop_20261205_r01": {
+      "completed": true,
+      "actual_seed": 20210123,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_main_drop_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "3da7f48cf7c694c978acd0d5748d7ad67c68a2a1ac0362ab9d410f8ba3e2e821",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "692a766206ebffc061d951438cd5ac61145efd42091cf4ad3163dcd5e3b20da4",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.81050305130420919,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.77574218245516369,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.81047488536564083,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.77571393967066782,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.80202385272684218,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.76818241066412518,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 5.4672286601796127,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 3.4373193557925958,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 5.4670763843896504,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 3.4371625285797962,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 5.4232027759223698,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 3.3986085199940397,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20210123
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.81050305130420919,
+            "mean_crps_larger": 0.80938420042433346,
+            "absolute_difference": 0.0011188508798757324,
+            "relative_difference": 0.0013823483078730173
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.77574218245516369,
+            "mean_crps_larger": 0.77450302372040902,
+            "absolute_difference": 0.001239158734754664,
+            "relative_difference": 0.0015999404738308587
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.81047488536564083,
+            "mean_crps_larger": 0.8093700465414948,
+            "absolute_difference": 0.0011048388241460261,
+            "relative_difference": 0.0013650601833698861
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.77571393967066782,
+            "mean_crps_larger": 0.77448885369177611,
+            "absolute_difference": 0.0012250859788917046,
+            "relative_difference": 0.0015817993674822504
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.80202385272684218,
+            "mean_crps_larger": 0.80069470208965798,
+            "absolute_difference": 0.0013291506371841955,
+            "relative_difference": 0.0016599967924295863
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.76818241066412518,
+            "mean_crps_larger": 0.76660718713770559,
+            "absolute_difference": 0.0015752235264195891,
+            "relative_difference": 0.0020547987976750233
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 5.4672286601796127,
+            "mean_crps_larger": 5.4611432310879309,
+            "absolute_difference": 0.0060854290916818599,
+            "relative_difference": 0.0011143141342713993
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.4373193557925958,
+            "mean_crps_larger": 3.4311637236513564,
+            "absolute_difference": 0.0061556321412394865,
+            "relative_difference": 0.0017940362620437187
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 5.4670763843896504,
+            "mean_crps_larger": 5.461066747780464,
+            "absolute_difference": 0.0060096366091864084,
+            "relative_difference": 0.0011004510449591006
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.4371625285797962,
+            "mean_crps_larger": 3.4310850984948655,
+            "absolute_difference": 0.0060774300849306684,
+            "relative_difference": 0.0017712851504606197
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 5.4232027759223698,
+            "mean_crps_larger": 5.4148049257670454,
+            "absolute_difference": 0.008397850155324349,
+            "relative_difference": 0.0015509053918751716
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.3986085199940397,
+            "mean_crps_larger": 3.3907171370577807,
+            "absolute_difference": 0.0078913829362590171,
+            "relative_difference": 0.002327349235361635
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20210123_ndlm_main_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20210123_ndlm_main_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "06e104e8d031dbb39a4f56090ae42b1131504fdc60088a060f63aa3efabb404c",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "67067da8db45da812130d634c2e1558f742c488c300359ade744f50341609889",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.44542101377723869,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.58679719023764887,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.44539223590083832,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.5867683889403722,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.43853592250905876,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.57938044859364402,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 4.0877899540652969,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 2.7855939971271964,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 4.0874920573726294,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 2.7854012961129651,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 4.0098265991019684,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 2.7379902648123173,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.44542101377723869,
+            "mean_crps_larger": 0.44411887817535295,
+            "absolute_difference": 0.0013021356018857455,
+            "relative_difference": 0.002931952830367231
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.58679719023764887,
+            "mean_crps_larger": 0.58643303294900684,
+            "absolute_difference": 0.00036415728864203079,
+            "relative_difference": 0.0006209699457255779
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.44539223590083832,
+            "mean_crps_larger": 0.44410444854270631,
+            "absolute_difference": 0.0012877873581320087,
+            "relative_difference": 0.0028997398300282316
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.5867683889403722,
+            "mean_crps_larger": 0.58641862582708404,
+            "absolute_difference": 0.00034976311328815957,
+            "relative_difference": 0.00059643929760050537
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.43853592250905876,
+            "mean_crps_larger": 0.43667140943670413,
+            "absolute_difference": 0.0018645130723546344,
+            "relative_difference": 0.0042698308889968601
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.57938044859364402,
+            "mean_crps_larger": 0.57866205449304164,
+            "absolute_difference": 0.00071839410060237086,
+            "relative_difference": 0.0012414743545466217
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.0877899540652969,
+            "mean_crps_larger": 4.0805331075728919,
+            "absolute_difference": 0.0072568464924049891,
+            "relative_difference": 0.0017784064731486454
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.7855939971271964,
+            "mean_crps_larger": 2.7834515505167738,
+            "absolute_difference": 0.0021424466104225104,
+            "relative_difference": 0.00076970860513981111
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.0874920573726294,
+            "mean_crps_larger": 4.080384042746612,
+            "absolute_difference": 0.0071080146260174004,
+            "relative_difference": 0.0017419964766926233
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.7854012961129651,
+            "mean_crps_larger": 2.7833550916482559,
+            "absolute_difference": 0.002046204464709156,
+            "relative_difference": 0.00073515753374371942
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.0098265991019684,
+            "mean_crps_larger": 3.9955441800527942,
+            "absolute_difference": 0.014282419049174155,
+            "relative_difference": 0.0035745866909636919
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 2.7379902648123173,
+            "mean_crps_larger": 2.7330167917915018,
+            "absolute_difference": 0.004973473020815522,
+            "relative_difference": 0.0018197740444746385
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_univar_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "80a58081299103b6eb4d73aff35d263a1836abc3384f74371ad6d3dc9b4478ac",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "1c5213f8d75b761a236a336a7f4a803343d1ae8f816907ecb71a1f4ceafa1a75",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.070744607387945191,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.072369462347622343,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.070714501615975048,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.072339298684322581,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.068625167635707973,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.070346628747334952,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.11527334709024872,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.11564175067826395,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.11522464302645381,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.11559426490339064,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.11173081225049949,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.11236495151366722,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.070744607387945191,
+            "mean_crps_larger": 0.071354243156753053,
+            "absolute_difference": 0.00060963576880786186,
+            "relative_difference": 0.0085437913968002786
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.072369462347622343,
+            "mean_crps_larger": 0.072147765090701935,
+            "absolute_difference": 0.00022169725692040843,
+            "relative_difference": 0.003072822236997882
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.070714501615975048,
+            "mean_crps_larger": 0.071339096979633865,
+            "absolute_difference": 0.00062459536365881696,
+            "relative_difference": 0.0087553023531700813
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.072339298684322581,
+            "mean_crps_larger": 0.072132620390217506,
+            "absolute_difference": 0.00020667829410507543,
+            "relative_difference": 0.0028652542079714155
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.068625167635707973,
+            "mean_crps_larger": 0.068784016260501846,
+            "absolute_difference": 0.00015884862479387252,
+            "relative_difference": 0.002309382810568578
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.070346628747334952,
+            "mean_crps_larger": 0.070015798124850911,
+            "absolute_difference": 0.00033083062248404072,
+            "relative_difference": 0.0047250853570805478
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11527334709024872,
+            "mean_crps_larger": 0.11625398797611529,
+            "absolute_difference": 0.0009806408858665655,
+            "relative_difference": 0.0084353311481068591
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11564175067826395,
+            "mean_crps_larger": 0.11506158618945489,
+            "absolute_difference": 0.0005801644888090568,
+            "relative_difference": 0.0050422083340115418
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11522464302645381,
+            "mean_crps_larger": 0.11622948504211522,
+            "absolute_difference": 0.0010048420156614085,
+            "relative_difference": 0.0086453279501092911
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11559426490339064,
+            "mean_crps_larger": 0.11503772067962249,
+            "absolute_difference": 0.00055654422376814894,
+            "relative_difference": 0.004837928120273804
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11173081225049949,
+            "mean_crps_larger": 0.1119568913476616,
+            "absolute_difference": 0.00022607909716210184,
+            "relative_difference": 0.0020193406090568793
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11236495151366722,
+            "mean_crps_larger": 0.11160925033214499,
+            "absolute_difference": 0.0007557011815222392,
+            "relative_difference": 0.0067709547306634577
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211112_ndlm_main_drop_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_main_drop_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "80de06d42df2627468e3e7c9ccb4b0f492cb8456dd6afb42b6f06169e23a3cca",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "16da561a4d88a402017956143d4bc75e3a97ff4b79dc1c00d39777829297dc49",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.081682285754741818,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.12154914478624511,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.081637920549654741,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.12150457474126605,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.080028823352634407,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.11710870857225628,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.1499237092469114,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.22564280733218936,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.14983937102092379,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.22555315775874929,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.14721368143693042,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.2180819938136806,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081682285754741818,
+            "mean_crps_larger": 0.081989422601580153,
+            "absolute_difference": 0.00030713684683833509,
+            "relative_difference": 0.0037460545164568061
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12154914478624511,
+            "mean_crps_larger": 0.1216236699333796,
+            "absolute_difference": 7.4525147134490988e-05,
+            "relative_difference": 0.00061275200111386848
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081637920549654741,
+            "mean_crps_larger": 0.081967132661341438,
+            "absolute_difference": 0.00032921211168669695,
+            "relative_difference": 0.0040163917047932171
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12150457474126605,
+            "mean_crps_larger": 0.12160136064599035,
+            "absolute_difference": 9.6785904724297489e-05,
+            "relative_difference": 0.00079592781043021066
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.080028823352634407,
+            "mean_crps_larger": 0.080310295139444654,
+            "absolute_difference": 0.00028147178681024732,
+            "relative_difference": 0.0035048032922992156
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11710870857225628,
+            "mean_crps_larger": 0.11724287408823995,
+            "absolute_difference": 0.00013416551598367799,
+            "relative_difference": 0.0011443383406201865
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.1499237092469114,
+            "mean_crps_larger": 0.15048123588503748,
+            "absolute_difference": 0.00055752663812608239,
+            "relative_difference": 0.0037049578629990364
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22564280733218936,
+            "mean_crps_larger": 0.22572959780628543,
+            "absolute_difference": 8.6790474096071213e-05,
+            "relative_difference": 0.00038448867556372589
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.14983937102092379,
+            "mean_crps_larger": 0.15043891041421009,
+            "absolute_difference": 0.00059953939328630246,
+            "relative_difference": 0.0039852681173744488
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22555315775874929,
+            "mean_crps_larger": 0.22568475012979294,
+            "absolute_difference": 0.00013159237104365396,
+            "relative_difference": 0.0005830804738378389
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.14721368143693042,
+            "mean_crps_larger": 0.14766903599874304,
+            "absolute_difference": 0.00045535456181261535,
+            "relative_difference": 0.0030836157271080943
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.2180819938136806,
+            "mean_crps_larger": 0.21827790420990154,
+            "absolute_difference": 0.00019591039622093853,
+            "relative_difference": 0.00089752738340636695
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211112_ndlm_main_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211112_ndlm_main_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "5b3d455394920044dffaa805c13304e5ac3326a85baa06b4b514c52d64d4e39f",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "9294a1795270b20558667ecb5a71ee06001723a15eb87eb9787ba8b74c63444f",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.086274558499810791,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.12509866650483822,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.086229799017727773,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.12505370081179856,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.084438340021136135,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.12170031284663602,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.16628228381468077,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.23492587377872345,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.16619261079918013,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.23483447546279393,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.1629961391476259,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.22883038821815918,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.086274558499810791,
+            "mean_crps_larger": 0.086567109193652264,
+            "absolute_difference": 0.00029255069384147292,
+            "relative_difference": 0.0033794670581760041
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12509866650483822,
+            "mean_crps_larger": 0.12529014229023605,
+            "absolute_difference": 0.00019147578539782661,
+            "relative_difference": 0.0015282589826921161
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.086229799017727773,
+            "mean_crps_larger": 0.086544622331068521,
+            "absolute_difference": 0.00031482331334074798,
+            "relative_difference": 0.0036376993146543554
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12505370081179856,
+            "mean_crps_larger": 0.12526763536646948,
+            "absolute_difference": 0.00021393455467091926,
+            "relative_difference": 0.0017078198534286643
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.084438340021136135,
+            "mean_crps_larger": 0.084799783475927856,
+            "absolute_difference": 0.00036144345479172113,
+            "relative_difference": 0.0042623157745953939
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12170031284663602,
+            "mean_crps_larger": 0.12199871353494007,
+            "absolute_difference": 0.00029840068830405686,
+            "relative_difference": 0.0024459330730450348
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.16628228381468077,
+            "mean_crps_larger": 0.16685693918870342,
+            "absolute_difference": 0.00057465537402265343,
+            "relative_difference": 0.003444000452224278
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.23492587377872345,
+            "mean_crps_larger": 0.23516175027947242,
+            "absolute_difference": 0.00023587650074896604,
+            "relative_difference": 0.0010030393993438313
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.16619261079918013,
+            "mean_crps_larger": 0.16681195576070953,
+            "absolute_difference": 0.00061934496152940555,
+            "relative_difference": 0.0037128331641759008
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.23483447546279393,
+            "mean_crps_larger": 0.2351160407751873,
+            "absolute_difference": 0.00028156531239337257,
+            "relative_difference": 0.0011975589222455434
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.1629961391476259,
+            "mean_crps_larger": 0.16366133264108673,
+            "absolute_difference": 0.00066519349346083612,
+            "relative_difference": 0.0040644511609814488
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.22883038821815918,
+            "mean_crps_larger": 0.22927349724903123,
+            "absolute_difference": 0.000443109030872052,
+            "relative_difference": 0.0019326657297452827
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 20211221,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_univar_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "47824501382dee62d2f4666f9dc02784e0bda70d174be553f937e85ced4dc798",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "f84f1664dbee441f74fa362c8cbfd97bdae4fb1fd2b73d6d7c4a6ee5b8b2c17f",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.46618303727167798,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.2624116613095937,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.46615263188552103,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.26238107339911498,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.45788964817661432,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.25719893847340713,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 8.3813341496021145,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 3.503298681679726,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 8.3809211533239143,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 3.5030459059795103,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 8.2656565197221035,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 3.4487159171790571,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.46618303727167798,
+            "mean_crps_larger": 0.46487210032839099,
+            "absolute_difference": 0.0013109369432869888,
+            "relative_difference": 0.0028199948810886432
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.2624116613095937,
+            "mean_crps_larger": 0.26232940681850586,
+            "absolute_difference": 8.2254491087840886e-05,
+            "relative_difference": 0.00031355421447184205
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.46615263188552103,
+            "mean_crps_larger": 0.46485679324962298,
+            "absolute_difference": 0.00129583863589805,
+            "relative_difference": 0.0027876082585335028
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.26238107339911498,
+            "mean_crps_larger": 0.26231407998028922,
+            "absolute_difference": 6.6993418825767037e-05,
+            "relative_difference": 0.00025539391111144722
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.45788964817661432,
+            "mean_crps_larger": 0.45716867875477191,
+            "absolute_difference": 0.00072096942184241009,
+            "relative_difference": 0.0015770315320073414
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.25719893847340713,
+            "mean_crps_larger": 0.25766895394298284,
+            "absolute_difference": 0.00047001546957570195,
+            "relative_difference": 0.0018241059405228435
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 8.3813341496021145,
+            "mean_crps_larger": 8.3636949777679384,
+            "absolute_difference": 0.017639171834176182,
+            "relative_difference": 0.002109016634521461
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.503298681679726,
+            "mean_crps_larger": 3.5010709116370253,
+            "absolute_difference": 0.0022277700427006941,
+            "relative_difference": 0.00063631103137497919
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 8.3809211533239143,
+            "mean_crps_larger": 8.3634872711730619,
+            "absolute_difference": 0.017433882150852398,
+            "relative_difference": 0.0020845230686178974
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.5030459059795103,
+            "mean_crps_larger": 3.5009441465400464,
+            "absolute_difference": 0.0021017594394638905,
+            "relative_difference": 0.00060034075137732255
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 8.2656565197221035,
+            "mean_crps_larger": 8.2600047861204189,
+            "absolute_difference": 0.0056517336016845832,
+            "relative_difference": 0.00068422885313352275
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 3.4487159171790571,
+            "mean_crps_larger": 3.4535513612003808,
+            "absolute_difference": 0.0048354440213236316,
+            "relative_difference": 0.0014001367043931655
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211221_ndlm_main_drop_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_main_drop_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "016cac751ee2c43ca7f8feece6d9e7f24d5f271830c8c877f8096b082d752e10",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "516bcd474b6afd9098e59e70fa8c61d06bd12b3203f385348bb66d3398183ab3",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 1.090608519867369,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.50633997569511269,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 1.0905763198582956,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.50630763319950256,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 1.0827488641585787,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.49810989206715928,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 16.177095050545208,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 6.0691891327645173,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 16.176884939943136,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 6.0689788213229958,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 16.127037601073688,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 6.0180883844556092,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.090608519867369,
+            "mean_crps_larger": 1.089983949860279,
+            "absolute_difference": 0.00062457000708993071,
+            "relative_difference": 0.00057300844399588819
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.50633997569511269,
+            "mean_crps_larger": 0.50608883583058661,
+            "absolute_difference": 0.00025113986452607318,
+            "relative_difference": 0.00049623672119521384
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0905763198582956,
+            "mean_crps_larger": 1.0899677784221469,
+            "absolute_difference": 0.00060854143614874623,
+            "relative_difference": 0.0005583113998375985
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.50630763319950256,
+            "mean_crps_larger": 0.5060726490666636,
+            "absolute_difference": 0.00023498413283895569,
+            "relative_difference": 0.00046432885332240483
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0827488641585787,
+            "mean_crps_larger": 1.0819895416152412,
+            "absolute_difference": 0.00075932254333754834,
+            "relative_difference": 0.00070178362556443802
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.49810989206715928,
+            "mean_crps_larger": 0.49760369257740339,
+            "absolute_difference": 0.00050619948975588747,
+            "relative_difference": 0.001017274383825331
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 16.177095050545208,
+            "mean_crps_larger": 16.171369662313772,
+            "absolute_difference": 0.0057253882314363125,
+            "relative_difference": 0.00035404473158380165
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 6.0691891327645173,
+            "mean_crps_larger": 6.0665216949788165,
+            "absolute_difference": 0.0026674377857007769,
+            "relative_difference": 0.00043969805430821778
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 16.176884939943136,
+            "mean_crps_larger": 16.1712642427267,
+            "absolute_difference": 0.0056206972164360991,
+            "relative_difference": 0.00034757314778058264
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 6.0689788213229958,
+            "mean_crps_larger": 6.0664164722260843,
+            "absolute_difference": 0.0025623490969115537,
+            "relative_difference": 0.00042238265517093558
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 16.127037601073688,
+            "mean_crps_larger": 16.120400940386475,
+            "absolute_difference": 0.0066366606872136913,
+            "relative_difference": 0.00041169327684566773
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 6.0180883844556092,
+            "mean_crps_larger": 6.0141892013031262,
+            "absolute_difference": 0.0038991831524830545,
+            "relative_difference": 0.00064833064307956889
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20211221_ndlm_main_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 20211221,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20211221_ndlm_main_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "829de20bbdf8fde97db64616010c416a202b888c045e2b6b1a99e28e97b7124d",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "ac3b23d811f2ba64191ae8809da84c1f7c62851f323c8231bd6dc2ed348a17bd",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.80960489772684441,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.33780013066985165,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.8095680327562601,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.33776333562520833,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.79999398730628513,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.33216510496231511,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 13.520228716098991,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 4.756798922303747,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 13.519908947654718,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 4.7565451837763488,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 13.44315869124071,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 4.7136157222462245,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20211221
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.80960489772684441,
+            "mean_crps_larger": 0.81034239343283665,
+            "absolute_difference": 0.00073749570599224157,
+            "relative_difference": 0.00091010381780472303
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.33780013066985165,
+            "mean_crps_larger": 0.33935675730073916,
+            "absolute_difference": 0.0015566266308875143,
+            "relative_difference": 0.0045869917053339426
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.8095680327562601,
+            "mean_crps_larger": 0.81032397930020761,
+            "absolute_difference": 0.00075594654394750549,
+            "relative_difference": 0.00093289420436544132
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.33776333562520833,
+            "mean_crps_larger": 0.33933833207290631,
+            "absolute_difference": 0.001574996447697985,
+            "relative_difference": 0.0046413749901959185
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.79999398730628513,
+            "mean_crps_larger": 0.79999052900913725,
+            "absolute_difference": 3.4582971478736013e-06,
+            "relative_difference": 4.3229226127927093e-06
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.33216510496231511,
+            "mean_crps_larger": 0.33330944782852689,
+            "absolute_difference": 0.0011443428662117894,
+            "relative_difference": 0.0034332746151273324
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 13.520228716098991,
+            "mean_crps_larger": 13.532006702262803,
+            "absolute_difference": 0.011777986163812315,
+            "relative_difference": 0.00087037986478700287
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.756798922303747,
+            "mean_crps_larger": 4.7699446121176159,
+            "absolute_difference": 0.013145689813868877,
+            "relative_difference": 0.0027559418154402531
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 13.519908947654718,
+            "mean_crps_larger": 13.531847334463968,
+            "absolute_difference": 0.01193838680925019,
+            "relative_difference": 0.00088224368145541901
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.7565451837763488,
+            "mean_crps_larger": 4.7698176066937457,
+            "absolute_difference": 0.013272422917396831,
+            "relative_difference": 0.0027825849983804233
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 13.44315869124071,
+            "mean_crps_larger": 13.444833602338772,
+            "absolute_difference": 0.0016749110980622817,
+            "relative_difference": 0.00012457655837190321
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 4.7136157222462245,
+            "mean_crps_larger": 4.7230130863108686,
+            "absolute_difference": 0.009397364064644087,
+            "relative_difference": 0.0019896968085651315
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_univar_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "cd51e3dba17041c43f1472eaa087635476af965499c48d34bda8121c623cfb34",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "7e7cb48251d59ab78f3a7a5ede176c3f554e8be6b9558b867925932f721b165d",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.063276437949576589,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.075334096066113881,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.063246570931880131,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.075304206012025254,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.061390298481960308,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.073458504323947696,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.10292859917479993,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.12156263278756348,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.10287954388654541,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.12151459534211088,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.099888757900203837,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.11850119252111335,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.063276437949576589,
+            "mean_crps_larger": 0.063773993506089643,
+            "absolute_difference": 0.00049755555651305461,
+            "relative_difference": 0.0078018566685108736
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.075334096066113881,
+            "mean_crps_larger": 0.075524535609756152,
+            "absolute_difference": 0.00019043954364227067,
+            "relative_difference": 0.002521558618066762
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.063246570931880131,
+            "mean_crps_larger": 0.063758967452537341,
+            "absolute_difference": 0.00051239652065721009,
+            "relative_difference": 0.0080364620245558707
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.075304206012025254,
+            "mean_crps_larger": 0.075509528005282586,
+            "absolute_difference": 0.00020532199325733191,
+            "relative_difference": 0.0027191534456812889
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.061390298481960308,
+            "mean_crps_larger": 0.061497345935950853,
+            "absolute_difference": 0.00010704745399054555,
+            "relative_difference": 0.0017406841280928592
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.073458504323947696,
+            "mean_crps_larger": 0.073633185164995923,
+            "absolute_difference": 0.00017468084104822756,
+            "relative_difference": 0.0023723113519645506
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.10292859917479993,
+            "mean_crps_larger": 0.10372306335973554,
+            "absolute_difference": 0.00079446418493560322,
+            "relative_difference": 0.0076594747513406732
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12156263278756348,
+            "mean_crps_larger": 0.12189426721016085,
+            "absolute_difference": 0.00033163442259737108,
+            "relative_difference": 0.0027206728436669804
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.10287954388654541,
+            "mean_crps_larger": 0.10369838210985949,
+            "absolute_difference": 0.00081883822331407785,
+            "relative_difference": 0.0078963452143987114
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12151459534211088,
+            "mean_crps_larger": 0.12187014332193342,
+            "absolute_difference": 0.00035554797982254027,
+            "relative_difference": 0.0029174330162501003
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.099888757900203837,
+            "mean_crps_larger": 0.10000517140750211,
+            "absolute_difference": 0.0001164135072982686,
+            "relative_difference": 0.0011640748739273257
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.11850119252111335,
+            "mean_crps_larger": 0.11880959432735916,
+            "absolute_difference": 0.00030840180624580604,
+            "relative_difference": 0.0025957651651941386
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20220511_ndlm_main_drop_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_main_drop_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "22cf1586fdcc45861edd2578e9fce67fb6b66e15e5c6eb7204d279eae3660431",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "93fcb56e4e756a3668f604f0a738aaa16fe653d261027eafe6e9a250f5fcb73e",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.080666438249562072,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.081099181508455312,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.080619172333753375,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.081051696682151259,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.078485807996866511,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.078553772106911224,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.13889517474511009,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.13198939886024333,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.1388108974020214,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.13190938522273846,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.13549583438430629,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.12815128044293739,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.080666438249562072,
+            "mean_crps_larger": 0.081031099419101124,
+            "absolute_difference": 0.0003646611695390517,
+            "relative_difference": 0.0045002619013347813
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081099181508455312,
+            "mean_crps_larger": 0.081193446525216664,
+            "absolute_difference": 9.4265016761352349e-05,
+            "relative_difference": 0.001160992922403854
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.080619172333753375,
+            "mean_crps_larger": 0.081007350808423209,
+            "absolute_difference": 0.00038817847466983413,
+            "relative_difference": 0.0047918919801222658
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081051696682151259,
+            "mean_crps_larger": 0.081169677814321814,
+            "absolute_difference": 0.00011798113217055539,
+            "relative_difference": 0.0014535123872296369
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.078485807996866511,
+            "mean_crps_larger": 0.078597313629859264,
+            "absolute_difference": 0.00011150563299275329,
+            "relative_difference": 0.0014186952179799704
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.078553772106911224,
+            "mean_crps_larger": 0.078436126831877229,
+            "absolute_difference": 0.00011764527503399513,
+            "relative_difference": 0.0014998863379136528
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13889517474511009,
+            "mean_crps_larger": 0.13950335033411587,
+            "absolute_difference": 0.00060817558900577717,
+            "relative_difference": 0.0043595769388274424
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13198939886024333,
+            "mean_crps_larger": 0.13215068999584201,
+            "absolute_difference": 0.00016129113559867903,
+            "relative_difference": 0.0012205092202224135
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.1388108974020214,
+            "mean_crps_larger": 0.13946105925023947,
+            "absolute_difference": 0.00065016184821806156,
+            "relative_difference": 0.0046619597736702635
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13190938522273846,
+            "mean_crps_larger": 0.1321106498443694,
+            "absolute_difference": 0.00020126462163094772,
+            "relative_difference": 0.0015234549362072166
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13549583438430629,
+            "mean_crps_larger": 0.13563193337567792,
+            "absolute_difference": 0.00013609899137162484,
+            "relative_difference": 0.0010034435695512299
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.12815128044293739,
+            "mean_crps_larger": 0.12795775259069339,
+            "absolute_difference": 0.00019352785224399649,
+            "relative_difference": 0.0015124355369310553
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20220511_ndlm_main_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20220511_ndlm_main_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "4c9726fd3327c8c22d46032d789df637b1340e033b5a9903bf2bb554237c6008",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "7fc98ec4846f5ecf020e4032dce9c39e69553aee7ba34539e9c6d0e9b1a4bf0b",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.079848554733008517,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.081476511231655974,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.07980152277085284,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.081429260368789003,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.076200429592184815,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.079071591835837618,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.1408221333776262,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.13640262363512154,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.14073626818872265,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.13632068490709628,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.13474251077213761,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.13257151701979408,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.079848554733008517,
+            "mean_crps_larger": 0.080316424224476837,
+            "absolute_difference": 0.00046786949146832013,
+            "relative_difference": 0.0058253277083236297
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081476511231655974,
+            "mean_crps_larger": 0.081518516399127189,
+            "absolute_difference": 4.2005167471215188e-05,
+            "relative_difference": 0.00051528375793238716
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.07980152277085284,
+            "mean_crps_larger": 0.080292793755796912,
+            "absolute_difference": 0.00049127098494407273,
+            "relative_difference": 0.0061184941009554093
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.081429260368789003,
+            "mean_crps_larger": 0.081494865111718412,
+            "absolute_difference": 6.5604742929409321e-05,
+            "relative_difference": 0.00080501689081237339
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.076200429592184815,
+            "mean_crps_larger": 0.076778688041121701,
+            "absolute_difference": 0.00057825844893688583,
+            "relative_difference": 0.0075314968735487884
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.079071591835837618,
+            "mean_crps_larger": 0.079081927471042188,
+            "absolute_difference": 1.0335635204569704e-05,
+            "relative_difference": 0.00013069528696495612
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.1408221333776262,
+            "mean_crps_larger": 0.1416168579190912,
+            "absolute_difference": 0.00079472454146500837,
+            "relative_difference": 0.0056117933496240384
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13640262363512154,
+            "mean_crps_larger": 0.13648699678201701,
+            "absolute_difference": 8.4373146895466711e-05,
+            "relative_difference": 0.00061817718086521324
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.14073626818872265,
+            "mean_crps_larger": 0.14157377031228452,
+            "absolute_difference": 0.00083750212356187292,
+            "relative_difference": 0.0059156588237673138
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13632068490709628,
+            "mean_crps_larger": 0.13644599456476295,
+            "absolute_difference": 0.00012530965766666124,
+            "relative_difference": 0.00091838282293573716
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13474251077213761,
+            "mean_crps_larger": 0.13568553797127264,
+            "absolute_difference": 0.00094302719913502697,
+            "relative_difference": 0.006950093674203398
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.13257151701979408,
+            "mean_crps_larger": 0.13261885063429663,
+            "absolute_difference": 4.7333614502542698e-05,
+            "relative_difference": 0.00035691467899286503
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 20221225,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_univar_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "10bdb81ad1c00ea367ae965ffb4a1e16ea98bc63cab6639c5f1d11bc0169d913",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "ce51017b5509194038d0f3cfc9579cd9d5010be80af3f80262f5d5db24438add",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.4519253828003239,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.92971895237662594,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.45189521962637175,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 0.92968818597073755,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.44436041481666361,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 0.92176301732194033,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 23.368184219711633,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 36.17009662712811,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 23.367759589725598,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 36.169671790701358,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 23.218165188334606,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 36.048597169579189,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 20221225
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.4519253828003239,
+            "mean_crps_larger": 0.45227170554821416,
+            "absolute_difference": 0.00034632274789025974,
+            "relative_difference": 0.00076574046892999856
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.92971895237662594,
+            "mean_crps_larger": 0.92860996817009067,
+            "absolute_difference": 0.0011089842065352684,
+            "relative_difference": 0.001194241117958944
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.45189521962637175,
+            "mean_crps_larger": 0.45225649587620781,
+            "absolute_difference": 0.00036127624983606221,
+            "relative_difference": 0.00079883042726919989
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.92968818597073755,
+            "mean_crps_larger": 0.92859457467883644,
+            "absolute_difference": 0.0010936112919011087,
+            "relative_difference": 0.0011777058812553853
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.44436041481666361,
+            "mean_crps_larger": 0.44515861729087441,
+            "absolute_difference": 0.00079820247421080737,
+            "relative_difference": 0.0017930742957835363
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.92176301732194033,
+            "mean_crps_larger": 0.92092434537195289,
+            "absolute_difference": 0.00083867194998743511,
+            "relative_difference": 0.00091068495930434238
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 23.368184219711633,
+            "mean_crps_larger": 23.378974176944869,
+            "absolute_difference": 0.010789957233235725,
+            "relative_difference": 0.00046152398097416185
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 36.17009662712811,
+            "mean_crps_larger": 36.162630340713811,
+            "absolute_difference": 0.0074662864142993612,
+            "relative_difference": 0.00020646414113006099
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 23.367759589725598,
+            "mean_crps_larger": 23.378760779899057,
+            "absolute_difference": 0.011001190173459463,
+            "relative_difference": 0.00047056344333349916
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 36.169671790701358,
+            "mean_crps_larger": 36.162418074059168,
+            "absolute_difference": 0.0072537166421895449,
+            "relative_difference": 0.00020058715728948841
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 23.218165188334606,
+            "mean_crps_larger": 23.235890708178655,
+            "absolute_difference": 0.017725519844049131,
+            "relative_difference": 0.00076285088730470045
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 36.048597169579189,
+            "mean_crps_larger": 36.045153171141763,
+            "absolute_difference": 0.0034439984374259325,
+            "relative_difference": 9.5546783254710761e-05
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20221225_ndlm_main_drop_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_main_drop_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "da632c1ce0a77106b05ca18800996c0a0782e5e64afd2d6da5b2661399982c3a",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "86bac85f855f2d65a3ed37625530c35334075aa6f5b8ad23246eaa3847997b41",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 1.0194941905743287,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.2443952477280864,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 1.0194644496839422,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 1.2443653776924797,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 1.0122141966956761,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.2365998063609136,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 30.976768097853586,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 41.100760899303388,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 30.976497157991307,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 41.100464748281773,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 30.914738786806709,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 41.023647545499244,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0194941905743287,
+            "mean_crps_larger": 1.0185289548014127,
+            "absolute_difference": 0.00096523577291596219,
+            "relative_difference": 0.0009476763211941861
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.2443952477280864,
+            "mean_crps_larger": 1.244169761546158,
+            "absolute_difference": 0.00022548618192841374,
+            "relative_difference": 0.0001812342566887311
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0194644496839422,
+            "mean_crps_larger": 1.0185140211381778,
+            "absolute_difference": 0.00095042854576443681,
+            "relative_difference": 0.00093315214718629378
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.2443653776924797,
+            "mean_crps_larger": 1.2441548130874798,
+            "absolute_difference": 0.0002105646049999077,
+            "relative_difference": 0.00016924308999566789
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0122141966956761,
+            "mean_crps_larger": 1.0107325898796673,
+            "absolute_difference": 0.0014816068160088403,
+            "relative_difference": 0.0014658741895175586
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.2365998063609136,
+            "mean_crps_larger": 1.2359637060581166,
+            "absolute_difference": 0.000636100302797038,
+            "relative_difference": 0.00051465937039993294
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 30.976768097853586,
+            "mean_crps_larger": 30.968971912209241,
+            "absolute_difference": 0.0077961856443451438,
+            "relative_difference": 0.00025174182941706139
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 41.100760899303388,
+            "mean_crps_larger": 41.099692181606883,
+            "absolute_difference": 0.0010687176965049616,
+            "relative_difference": 2.6003058411791193e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 30.976497157991307,
+            "mean_crps_larger": 30.968835981398385,
+            "absolute_difference": 0.0076611765929222031,
+            "relative_difference": 0.00024738342111159536
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 41.100464748281773,
+            "mean_crps_larger": 41.099544053032005,
+            "absolute_difference": 0.00092069524976778894,
+            "relative_difference": 2.240159279090268e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 30.914738786806709,
+            "mean_crps_larger": 30.901716032421103,
+            "absolute_difference": 0.01302275438560585,
+            "relative_difference": 0.00042142495814610385
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 41.023647545499244,
+            "mean_crps_larger": 41.017056090850218,
+            "absolute_difference": 0.0065914546490262182,
+            "relative_difference": 0.00016070033486622145
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    },
+    "gaussian_correctness_20221225_ndlm_main_keep_20261205_r01": {
+      "completed": true,
+      "actual_seed": 777,
+      "actual_cache_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/multimodel_v8_he2_gaussian_correctness_refit_20261205_r01/runs/gaussian_correctness_20221225_ndlm_main_keep_20261205_r01/post/cache/y_reps_ndlm_log1p.rds",
+      "actual_cache_sha256": "8ee77eb0acbcf7d86ecd72adce9f73ec96cd647ef7569081727342f1f948f179",
+      "exact_regeneration_identical": true,
+      "fit_sha256": "3aa2f4173708218dd1af04190b67ceea4e793873c03511de99fdfe23871bde47",
+      "actual_summary": [
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.92129089862608537,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.0338689537634576,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 0.92125336425437721,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 1.0338312706556709,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 0.91124270305167065,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 1.0241189673800994,
+          "score_scale": "log1p_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 29.917346414553361,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "production_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 38.123457295364247,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 8,
+          "mean_crps": 29.917058146204027,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "empirical_distribution",
+          "horizon_days": 28,
+          "mean_crps": 38.123018324857199,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 8,
+          "mean_crps": 29.832311300785936,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        },
+        {
+          "method": "seven_quantile_grid",
+          "horizon_days": 28,
+          "mean_crps": 38.009821789435222,
+          "score_scale": "raw_cms",
+          "n_draws": 4096,
+          "seed": 777
+        }
+      ],
+      "comparisons": {
+        "actual4096_vs_8192": [
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.92129089862608537,
+            "mean_crps_larger": 0.92034109630635952,
+            "absolute_difference": 0.00094980231972585649,
+            "relative_difference": 0.001032011200562199
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0338689537634576,
+            "mean_crps_larger": 1.033603514341529,
+            "absolute_difference": 0.00026543942192858161,
+            "relative_difference": 0.00025680971305296242
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.92125336425437721,
+            "mean_crps_larger": 0.92032224908793747,
+            "absolute_difference": 0.00093111516643973324,
+            "relative_difference": 0.0010117273241655213
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0338312706556709,
+            "mean_crps_larger": 1.0335846555984258,
+            "absolute_difference": 0.00024661505724510313,
+            "relative_difference": 0.00023860170128233736
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 0.91124270305167065,
+            "mean_crps_larger": 0.91032630022136429,
+            "absolute_difference": 0.00091640283030636205,
+            "relative_difference": 0.0010066751120818109
+          },
+          {
+            "score_scale": "log1p_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 1.0241189673800994,
+            "mean_crps_larger": 1.0234460451720224,
+            "absolute_difference": 0.0006729222080770203,
+            "relative_difference": 0.0006575062859946999
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 29.917346414553361,
+            "mean_crps_larger": 29.918833176178389,
+            "absolute_difference": 0.0014867616250278104,
+            "relative_difference": 4.9693168723290378e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "production_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 38.123457295364247,
+            "mean_crps_larger": 38.121869384306791,
+            "absolute_difference": 0.0015879110574559263,
+            "relative_difference": 4.1653546457761171e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 29.917058146204027,
+            "mean_crps_larger": 29.918688309124715,
+            "absolute_difference": 0.0016301629206871837,
+            "relative_difference": 5.4486443517980378e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "empirical_distribution",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 38.123018324857199,
+            "mean_crps_larger": 38.12164962432454,
+            "absolute_difference": 0.0013687005326588064,
+            "relative_difference": 3.5903496993096286e-05
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 8,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 29.832311300785936,
+            "mean_crps_larger": 29.837841688476562,
+            "absolute_difference": 0.0055303876906265259,
+            "relative_difference": 0.00018534811426264701
+          },
+          {
+            "score_scale": "raw_cms",
+            "method": "seven_quantile_grid",
+            "horizon_days": 28,
+            "smaller_draws": 4096,
+            "larger_draws": 8192,
+            "mean_crps_smaller": 38.009821789435222,
+            "mean_crps_larger": 37.999572602485344,
+            "absolute_difference": 0.010249186949877753,
+            "relative_difference": 0.00026971847965488461
+          }
+        ]
+      },
+      "additional_samples": null,
+      "actual_primary_change_at_most_one_percent": true,
+      "interpretation": "Stability of the actual retained predictive cache against independent larger samples; descriptive, conditional on the fitted model."
+    }
+  },
+  "checked_utc": "2026-12-06 11:29:45 UTC",
+  "campaign_sha256": "943f850ea3cf3ffbbe682c45b5ea8f3a5994f82d7b9d00bbb7294191c11e438c",
+  "source_mc_sha256": "e25775be3e3050c33c7c800d395e4ae99c09fed62d3119c896ed9f6cbe79a266",
+  "verification_truth_sha256": "46c554b7cd0d70da547824a0f36e3e2afd8395c753117a50aaf1ce7dd802111b",
+  "core_helper_sha256": "df178c1edee407b4ede1b0d10052cd4aedbbb855079c73023cd6568625eab56f",
+  "runtime_script_sha256": "1a6f965993d42d59bc025f156121d71154ba6af656b540b7125781ef6aeb33db",
+  "raw_cms_transform": "expm1 without truncation, matching the article score convention",
+  "publication_changed": false
+}
