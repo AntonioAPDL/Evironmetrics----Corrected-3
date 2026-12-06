@@ -2,7 +2,7 @@
   "check_command": "python3 scripts/compact_publication.py --check",
   "command": "python3 scripts/compact_publication.py",
   "generator": "scripts/compact_publication.py",
-  "generator_sha256": "e6ceadd11c2bc4d55b451ba2237b59ac64d8ce9647559c443627465007bedd36",
+  "generator_sha256": "85b63c38d8744ef75e8a13917e6f56d02e2800971d6870f8476c62dd023be4d3",
   "key_counts": {
     "aggregate_method_horizon": 27,
     "component_origin_horizon": 75,

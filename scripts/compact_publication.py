@@ -119,9 +119,32 @@ def validate_fit_groups(fits, runs):
             "Fitting group classifications changed")
 
 
-def load(root: Path):
+def effective_inputs(root: Path):
+    """Resolve an explicitly validated replacement without altering old bundles."""
+    result = dict(INPUTS)
+    pointer = root / "config/publication_authority.json"
+    if pointer.is_file():
+        active = json.loads(pointer.read_text())
+        require(active.get("schema") == 1 and active.get("kind") == "gaussian_correctness_refit", "Unknown current publication authority")
+        bundle = root / active["bundle"]
+        require(bundle.resolve().is_relative_to(root.resolve()), "Publication authority escapes article")
+        require(digest((bundle / "manifest.json").read_bytes()) == active["manifest_sha256"], "Current authority manifest changed")
+        manifest = json.loads((bundle / "manifest.json").read_text())
+        require(manifest.get("status") == "validated", "Current publication inputs are not validated")
+        require(set(active["compact_inputs"]) == {"aggregate", "origin_scores", "pooled_scores", "intervals", "interval_cases"}, "Unexpected replacement scope")
+        for name, rel in active["compact_inputs"].items():
+            path = root / rel
+            require(path.resolve().is_relative_to(bundle.resolve()), "Replacement input escapes validated bundle")
+            key = str(path.relative_to(bundle))
+            require(key in manifest["files"] and digest(path.read_bytes()) == manifest["files"][key], "Replacement input hash mismatch")
+            result[name] = rel
+    return result
+
+
+def load(root: Path, refresh_sources=False):
     """Load and validate every required scientific key before rendering outputs."""
-    raw = {name: (root / rel).read_bytes() for name, rel in INPUTS.items()}
+    inputs = effective_inputs(root)
+    raw = {name: (root / rel).read_bytes() for name, rel in inputs.items()}
     data = {name: list(csv.DictReader(io.StringIO(blob.decode("utf-8-sig"))))
             for name, blob in raw.items()}
     mh = model_horizon_keys()
@@ -221,12 +244,21 @@ def load(root: Path):
     # Once the presentation is materialized, even scientifically compatible
     # source edits require an explicit new review rather than silent adoption.
     manifest_path = root / ARTIFACT_DIR / "manifest.json"
-    if manifest_path.is_file():
+    if manifest_path.is_file() and not refresh_sources:
         frozen = json.loads(manifest_path.read_text())["source_files"]
-        require(set(frozen) == set(INPUTS.values()), "Compact source inventory changed")
-        for name, rel in INPUTS.items():
+        require(set(frozen) == set(inputs.values()), "Compact source inventory changed")
+        for name, rel in inputs.items():
             require(digest(raw[name]) == frozen[rel]["sha256"], f"Archived compact source changed: {rel}")
-    return dict(raw=raw, aggregate=aggregate, origins=origins, components=components,
+    draw_counts = {"N-U-T1": "64", "N-M-T0": "48", "N-M-T1": "48"}
+    pointer = root / "config/publication_authority.json"
+    if pointer.is_file():
+        entries = json.loads(pointer.read_text())["draw_counts"]
+        require({(r["cutoff"], r["model_id"]) for r in entries} == {(o, m) for o in ORIGINS for m in draw_counts}, "Incomplete replacement draw-count registry")
+        for m in draw_counts:
+            counts = sorted({int(r["n_values_nominal"]) for r in entries if r["model_id"] == m})
+            require(counts and min(counts) > 1, "Invalid replacement draw count")
+            draw_counts[m] = str(counts[0]) if len(counts) == 1 else (str(min(counts)) + "--" + str(max(counts)))
+    return dict(raw=raw, inputs=inputs, draw_counts=draw_counts, aggregate=aggregate, origins=origins, components=components,
                 pooled_losses=pooled_losses, origin_losses=origin_losses, scores=scores,
                 intervals=intervals, fits=fits, runs=runs, forecasts=forecasts)
 
@@ -385,8 +417,10 @@ def render_tables(data):
             body += row(display(m), *(best_cell(r[field], best[field]) for field, _ in fields))
         if h == 28:
             body += "\\hline\n"
+    counts = data.get("draw_counts", {"N-U-T1": "64", "N-M-T0": "48", "N-M-T1": "48"})
+    gaussian_counts = (counts["N-U-T1"] + " for N-U-T1, " + counts["N-M-T0"] + " for N-M-T0/T1") if counts["N-M-T0"] == counts["N-M-T1"] else ", ".join(counts[m] + " for " + m for m in counts)
     result["si_exact_score_sensitivity.tex"] = table("Exact empirical-distribution scores and independent-draw sensitivity.", "tab:exact_score_sensitivity", "lrrr", body,
-        SCALE_NOTE + " Exact CRPS gives equal weight to each predictive sample or grid value; CRPSS uses the matching exact climatology score. Bold marks the lowest score or highest CRPSS in each horizon among applicable entries. Means pool 140 or 40 cases. Adjusted CRPS applies the pairwise correction for independent, identically distributed predictive draws. Independence of physical ensemble members is a sensitivity assumption. Counts are 2,000 for AL/exAL, 64 for N-U-T1, 48 for N-M-T0/T1, 51 for GloFAS and seven for NWS. The adjustment is inapplicable to deterministic climatology and EMOS grids and to persistence; dashes denote this inapplicability. Adjusted skill is not reported. " + MODEL_NOTE)
+        SCALE_NOTE + " Exact CRPS gives equal weight to each predictive sample or grid value; CRPSS uses the matching exact climatology score. Bold marks the lowest score or highest CRPSS in each horizon among applicable entries. Means pool 140 or 40 cases. Adjusted CRPS applies the pairwise correction for independent, identically distributed predictive draws. Independence of physical ensemble members is a sensitivity assumption. Counts are 2,000 for AL/exAL, " + gaussian_counts + ", 51 for GloFAS and seven for NWS. The adjustment is inapplicable to deterministic climatology and EMOS grids and to persistence; dashes denote this inapplicability. Adjusted skill is not reported. " + MODEL_NOTE)
     body = row("Method", "28-day CRPS", "28-day CRPSS", "8-day CRPS", "8-day CRPSS") + "\\hline\n"
     best = {(h, field): best_value((data["scores"]["discharge_cms", m, h][field] for m in METHODS
                                     if ("discharge_cms", m, h) in data["scores"]), direction)
@@ -421,8 +455,8 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
 
 
-def generate(root: Path):
-    data = load(root)
+def generate(root: Path, refresh_sources=False):
+    data = load(root, refresh_sources=refresh_sources)
     outputs = render_tables(data)
     records = {
         "main_aggregate": [{"method": m, "horizon_days": h, **r} for (m, h), r in sorted(data["aggregate"].items())],
@@ -439,7 +473,7 @@ def generate(root: Path):
         "command": "python3 scripts/compact_publication.py",
         "check_command": "python3 scripts/compact_publication.py --check",
         "scope": "Presentation of archived summaries; no fits, predictive-cache reads, new draws or forecast scoring.",
-        "source_files": {rel: {"sha256": digest(data["raw"][name]), "rows": len(list(csv.DictReader(io.StringIO(data["raw"][name].decode("utf-8-sig")))))} for name, rel in INPUTS.items()},
+        "source_files": {rel: {"sha256": digest(data["raw"][name]), "rows": len(list(csv.DictReader(io.StringIO(data["raw"][name].decode("utf-8-sig")))))} for name, rel in data["inputs"].items()},
         "outputs": {rel: {"sha256": digest(blob)} for rel, blob in outputs.items()},
         "key_counts": {"aggregate_method_horizon": 27, "origin_method_horizon": 135, "component_origin_horizon": 75,
                        "daily_check_loss": 3920, "pooled_quantile_loss": 28, "origin_quantile_loss": 140,
@@ -456,8 +490,9 @@ def generate(root: Path):
     return outputs
 
 
-def run(root: Path, check=False):
-    outputs = generate(root)
+def run(root: Path, check=False, refresh_sources=False):
+    require(not (check and refresh_sources), "A read-only check cannot accept changed sources")
+    outputs = generate(root, refresh_sources=refresh_sources)
     changed = [rel for rel, blob in outputs.items() if not (root/rel).is_file() or (root/rel).read_bytes() != blob]
     if check:
         require(not changed, "Stale compact publication outputs: " + ", ".join(changed))
@@ -484,8 +519,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true", help="Validate and compare without writing")
+    parser.add_argument("--refresh-sources", action="store_true", help="Explicitly accept validated scientific source replacement before regenerating")
     args = parser.parse_args()
-    changed = run(args.root.resolve(), args.check)
+    changed = run(args.root.resolve(), args.check, args.refresh_sources)
     print("Compact publication outputs verified." if args.check else f"Rendered {len(changed)} changed compact publication outputs.")
 
 

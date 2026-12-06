@@ -25,11 +25,20 @@ class CompactPublicationTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         manifest_path = compact.ARTIFACT_DIR + "/manifest.json"
-        self.manifest = json.loads((ARTICLE / manifest_path).read_text())
-        for relative in [*compact.INPUTS.values(), manifest_path]:
+        self.production_manifest = json.loads((ARTICLE / manifest_path).read_text())
+        # These failure-mode fixtures deliberately retain the frozen historical
+        # values. Current production is checked separately against its explicitly
+        # selected authority, so a valid refit may change the winning method.
+        for relative in compact.INPUTS.values():
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ARTICLE / relative, target)
+        historical = compact.generate(self.root)
+        self.expected_scientific_records = historical[compact.ARTIFACT_DIR + "/scientific_records.json"]
+        target = self.root / manifest_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(historical[manifest_path])
+        self.manifest = json.loads(historical[manifest_path])
 
     def mutate(self, name, operation):
         path = self.root / compact.INPUTS[name]
@@ -50,7 +59,7 @@ class CompactPublicationTests(unittest.TestCase):
         return [cell.strip().removesuffix(r"\\").strip() for cell in line.split("&")[1:]]
 
     def test_production_outputs_reproduce_without_writes(self):
-        paths = [ARTICLE / rel for rel in self.manifest["outputs"]]
+        paths = [ARTICLE / rel for rel in self.production_manifest["outputs"]]
         before = {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths}
         self.assertEqual(compact.run(ARTICLE, check=True), [])
         self.assertEqual(before, {p: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in paths})
@@ -234,7 +243,7 @@ class CompactPublicationTests(unittest.TestCase):
         compact.run(self.root)
         self.assertEqual(archive.read_bytes(), before)
         self.assertEqual((self.root / compact.ARTIFACT_DIR / "scientific_records.json").read_bytes(),
-                         (ARTICLE / compact.ARTIFACT_DIR / "scientific_records.json").read_bytes())
+                         self.expected_scientific_records)
 
     def test_archived_fit_group_validation_remains_active_without_its_table(self):
         def swap_statuses(rows):

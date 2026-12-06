@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Import a complete, validated 15-fit Gaussian campaign into an isolated article.
+
+Historical scientific bundles remain immutable. Current tables read a new merged
+authority only after every replacement, scoring identity and preservation check
+has succeeded. This script never fits a model, generates draws, or pushes Git.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from datetime import date, timedelta
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = Path("artifacts/gaussian_refit_revision")
+ACTIVE = Path("config/publication_authority.json")
+CUTOFFS = ("20210123", "20211112", "20211221", "20220511", "20221225")
+FAMILIES = {"ndlm_univar_keep": "N-U-T1", "ndlm_main_drop": "N-M-T0", "ndlm_main_keep": "N-M-T1"}
+GAUSSIAN = set(FAMILIES.values())
+REDIRECTS = {"aggregate": "comparisons/aggregate.csv", "origin_scores": "comparisons/by_origin_horizon.csv",
+             "pooled_scores": "diagnostics/results/summary_pooled.csv", "intervals": "diagnostics/results/interval_summary.csv",
+             "interval_cases": "diagnostics/results/intervals_per_case.csv"}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read(path):
+    with Path(path).open(newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def write(path, rows):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    require(bool(rows), "Cannot write empty scientific table")
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader(); w.writerows(rows)
+
+
+def dump(path, value):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+def model(row):
+    return row.get("model_id", row.get("model", row.get("manuscript_label", "")))
+
+
+def nong(rows):
+    return [r for r in rows if model(r) not in GAUSSIAN]
+
+
+def preserved(old, new, label):
+    require(nong(old) == nong(new), "Non-Gaussian scientific rows changed: " + label)
+
+
+def key(r):
+    return (r["cutoff_date"].replace("-", ""), r["model"], int(r["lead_day"]))
+
+
+def command(args, cwd):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    subprocess.run([str(a) for a in args], cwd=cwd, env=env, check=True)
+
+
+def load_yaml(path):
+    import yaml
+    with Path(path).open() as f:
+        return yaml.safe_load(f)
+
+
+def discover(campaign):
+    result = []
+    plan_path = campaign / "control/campaign.json"
+    plan = json.loads(plan_path.read_text()) if plan_path.is_file() else None
+    require(plan is not None, "An explicit source-frozen campaign plan is required")
+    planned = {r["run_id"]: r for r in plan["cases"]} if plan else {}
+    if plan:
+        control = campaign / "control"
+        frozen = json.loads((control / "source_freeze.json").read_text())
+        require(sha(plan_path) == frozen["campaign_sha256"], "Campaign changed after source freeze")
+        equivalence_path = Path(frozen["input_equivalence_gate"])
+        equivalence = json.loads(equivalence_path.read_text())
+        require(equivalence.get("passed") is True and sha(equivalence_path) == frozen["input_equivalence_sha256"], "Unverified common-input equivalence")
+        require(set(equivalence["cutoffs"]) == set(CUTOFFS) and all(set(v["comparisons"]) == set(FAMILIES) for v in equivalence["cutoffs"].values()), "Incomplete input-equivalence cases")
+        preflight_path = Path(frozen["config_preflight_path"])
+        require(sha(preflight_path) == frozen["config_preflight_sha256"] and json.loads(preflight_path.read_text()).get("passed") is True, "Unverified configuration/verification-truth preflight")
+        state = json.loads((control / "status.json").read_text())
+        require(state.get("state") == "complete" and state.get("accepted") == 15 and all(state["cases"].get(rid, {}).get("status") == "accepted" for rid in planned), "Campaign has not completed all fifteen accepted fits")
+    for path in sorted((campaign / "runs").glob("*/run_manifest.yaml")):
+        run = path.parent
+        planned_row = planned.get(run.name, {})
+        family = planned_row.get("family") or next((f for f in FAMILIES if run.name.endswith("_" + f)), None)
+        if family is None:
+            continue
+        cfg = load_yaml(run / "resolved_config.yaml")
+        cutoff = str(planned_row.get("cutoff") or cfg.get("dates", {}).get("cutoff_date", cfg.get("dates", {}).get("cutoff", ""))).replace("-", "")
+        if cutoff not in CUTOFFS:
+            cutoff = next((c for c in CUTOFFS if "_" + c + "_" in run.name), "")
+        require(cutoff in CUTOFFS, "Unrecognized cutoff: " + run.name)
+        manifest = load_yaml(path)
+        require(all(manifest.get("stages", {}).get(s, {}).get("status") == "pass" for s in ("data_prep_shared", "fit", "post", "validate", "report")),
+                "Incomplete campaign row: " + run.name)
+        prediction = run / "post/cache/y_reps_ndlm_log1p.rds"
+        score = run / "post/outputs" / run.name / "tables/crps_forecast_per_time.csv"
+        require(prediction.is_file() and score.is_file(), "Missing corrected predictions or scores: " + run.name)
+        origin = date(int(cutoff[:4]), int(cutoff[4:6]), int(cutoff[6:]))
+        extra = {}
+        if plan:
+            acceptance_path = campaign / "control/acceptance" / (run.name + ".json")
+            metadata_path = campaign / "control/predictions" / (run.name + ".json")
+            acceptance = json.loads(acceptance_path.read_text())
+            metadata = json.loads(metadata_path.read_text())
+            require(acceptance.get("passed") is True and acceptance.get("numerical_complete") is True and acceptance.get("input_equivalence_verified") is True and all(acceptance["checks"].values()), "Gaussian numerical acceptance failed: " + run.name)
+            require(metadata.get("status") == "passed" and metadata.get("internal_scale") == "log1p_cms" and metadata["source_commit"] == frozen["source"]["commit"], "Unverified corrected prediction units/source: " + run.name)
+            require(metadata["family"] == family and metadata["cutoff"] == cutoff and metadata["run_id"] == run.name and metadata["config_sha256"] == planned_row["config_sha256"], "Prediction/configuration identity mismatch: " + run.name)
+            require(sha(planned_row["config_path"]) == planned_row["config_sha256"], "Source configuration changed after fitting: " + run.name)
+            require(metadata["prediction_sha256"] == sha(prediction) and Path(metadata["prediction_path"]).resolve() == prediction.resolve(), "Prediction hash/path mismatch: " + run.name)
+            require(metadata["horizon_days"] == 28 and metadata["target_dates"] == [(origin + timedelta(days=k)).isoformat() for k in range(1,29)], "Prediction target dates differ: " + run.name)
+            require(metadata["sample_dependence"] == "marginal_per_lead" and metadata["predictive_method"] == ("integrated_student_t" if family == "ndlm_univar_keep" else "gaussian_variational_scale_mixture"), "Unexpected corrected predictive distribution: " + run.name)
+            extra = dict(acceptance_path=str(acceptance_path), acceptance_sha256=sha(acceptance_path),
+                         prediction_metadata_path=str(metadata_path), prediction_metadata_sha256=sha(metadata_path),
+                         predictive_method=metadata["predictive_method"], source_commit=metadata["source_commit"],
+                         expected_draws=metadata["draws"], source_config_sha256=metadata["config_sha256"])
+        result.append(dict(cutoff=cutoff, origin_date=origin.isoformat(),
+                           model_id=FAMILIES[family], family=family, run_id=run.name, run_root=str(run),
+                           prediction_path=str(prediction), score_path=str(score),
+                           prediction_sha256=sha(prediction), config_sha256=sha(run / "resolved_config.yaml"),
+                           run_manifest_sha256=sha(path), **extra))
+    require(len(result) == 15 and {(r["cutoff"], r["family"]) for r in result} == {(c, f) for c in CUTOFFS for f in FAMILIES},
+            "A complete campaign requires exactly five cutoffs times three Gaussian variants")
+    return sorted(result, key=lambda r: (r["cutoff"], r["model_id"]))
+
+
+def prepare_bundle(root, stage, sources):
+    old = root / "artifacts/no_refit_revision"
+    frozen = stage / "frozen"
+    shutil.copytree(old / "inputs", frozen / "inputs")
+    shutil.copytree(old / "reproduce", frozen / "reproduce")
+    for p in frozen.rglob("*"):
+        if p.is_file():
+            p.chmod(0o644)
+    dims = {(r["cutoff"], r["model_id"]): r for r in read(stage / "export/gaussian_prediction_dimensions.csv")}
+    registry = read(frozen / "inputs/representations.csv")
+    lookup = {(r["cutoff"], r["model_id"]): r for r in sources}
+    for k, s in lookup.items():
+        if "expected_draws" in s:
+            require(int(dims[k]["n_values_nominal"]) == int(s["expected_draws"]), "Stored prediction count differs from accepted metadata")
+    for r in registry:
+        k = (r["origin_date"].replace("-", ""), r["model_id"])
+        if k not in lookup:
+            continue
+        s = lookup[k]; dest = frozen / r["input_snapshot_relpath"]
+        shutil.copyfile(s["prediction_path"], dest)
+        r.update(source_run_id=s["run_id"], original_source_path=s["prediction_path"], source_sha256=sha(dest),
+                 n_values_nominal=dims[k]["n_values_nominal"], n_random_draws=dims[k]["n_values_nominal"],
+                 generator_evidence_id="corrected_gaussian_refit_20261205")
+    write(frozen / "inputs/representations.csv", registry)
+    daily = read(frozen / "inputs/legacy_scores.csv")
+    newdaily = {key(r): r for r in read(stage / "export/gaussian_daily_scores.csv")}
+    require(len(newdaily) == 420, "Expected 420 corrected Gaussian forecast cases")
+    for r in daily:
+        if r["model"] not in GAUSSIAN:
+            continue
+        s = newdaily[key(r)]
+        # Cross-check the campaign's post score independently against stored values.
+        source = lookup[key(r)[:2]]
+        post = [v for v in read(source["score_path"]) if int(v["lead_day"]) == int(r["lead_day"]) and
+                v.get("model_variant", source["family"]) == source["family"]]
+        require(len(post) == 1 and math.isclose(float(post[0]["crps"]), float(s["crps"]), rel_tol=1e-11, abs_tol=1e-12),
+                "Stored prediction and production score disagree: " + repr(key(r)))
+        r.update(s)
+    write(frozen / "inputs/legacy_scores.csv", daily)
+    m = json.loads((frozen / "inputs/manifest.json").read_text())
+    for entry in m["files"]:
+        p = frozen / entry["input_snapshot_relpath"]
+        entry.update(sha256=sha(p), bytes=p.stat().st_size)
+    m["gaussian_refit_sources"] = sources
+    m["historical_bundle_role"] = "Non-Gaussian predictions and pure scoring source remain frozen; Gaussian predictions are replaced."
+    dump(frozen / "inputs/manifest.json", m)
+    command(["Rscript", "--vanilla", frozen / "reproduce/scripts/build_no_refit_review_diagnostics.R",
+             "--inputs-manifest", frozen / "inputs/manifest.json", "--output-dir", stage / "diagnostics"], root)
+    # The pure replay uses the same computation for all 70 representations.
+    # Retain old non-Gaussian cells exactly, including their archived precision.
+    for p in (stage / "diagnostics/results").glob("*.csv"):
+        prior = old / "results" / p.name
+        if prior.is_file():
+            original, corrected = read(prior), read(p)
+            preserved(original, corrected, p.name)
+    shutil.copytree(frozen / "inputs", stage / "diagnostics/inputs")
+    # Only one portable copy of the input/source bundle is retained.
+    shutil.rmtree(frozen)
+    return daily, dims
+
+
+def comparison_tables(root, stage, daily):
+    base = root / "artifacts/comment2_revision/external_baselines"
+    original = read(base / "per_time.csv")
+    preserved(original, daily, "daily distribution scores")
+    write(stage / "comparisons/per_time.csv", daily)
+    data = {key(r): r for r in daily}
+    origins = read(base / "by_origin_horizon.csv")
+    for r in origins:
+        if r["model"] in GAUSSIAN:
+            c, h = r["cutoff_date"].replace("-", ""), int(r["horizon_days"])
+            score = math.fsum(float(data[c, r["model"], k]["crps"]) for k in range(1, h + 1)) / h
+            ref = float(r["mean_climatology_crps"])
+            r.update(mean_crps=format(score, ".17g"), crpss=format(1 - score / ref, ".17g"))
+    preserved(read(base / "by_origin_horizon.csv"), origins, "origin summaries")
+    write(stage / "comparisons/by_origin_horizon.csv", origins)
+    aggregate = read(base / "aggregate.csv")
+    for r in aggregate:
+        if r["model"] in GAUSSIAN:
+            score = math.fsum(float(v["mean_crps"]) for v in origins if v["model"] == r["model"] and v["horizon_days"] == r["horizon_days"]) / 5
+            r.update(mean_crps=format(score, ".17g"), crpss=format(1 - score / float(r["mean_climatology_crps"]), ".17g"))
+    preserved(read(base / "aggregate.csv"), aggregate, "aggregate summaries")
+    write(stage / "comparisons/aggregate.csv", aggregate)
+    return origins, aggregate
+
+
+def authority_rows(root, stage, sources, origins):
+    rows = read(root / "artifacts/he2_publication_freeze/he2_bayesian_publication_manifest.csv")
+    look = {(r["cutoff"], r["model_id"]): r for r in sources}
+    for r in rows:
+        if r["manuscript_label"] not in GAUSSIAN:
+            continue
+        s = look[r["cutoff"], r["manuscript_label"]]
+        score = next(v for v in origins if v["cutoff_date"].replace("-", "") == r["cutoff"] and v["model"] == r["manuscript_label"] and v["horizon_days"] == "28")
+        old_run = r["run_id"]
+        for field in ("run_id", "artifact_run_id"):
+            r[field] = s["run_id"]
+        for field in ("run_root", "artifact_run_root"):
+            r[field] = s["run_root"]
+        for field in ("resolved_config_path", "artifact_resolved_config_path"):
+            r[field] = str(Path(s["run_root"]) / "resolved_config.yaml")
+        cfg = load_yaml(Path(s["run_root"]) / "resolved_config.yaml")
+        model_cfg = cfg["models"]["ndlm_univar" if s["family"] == "ndlm_univar_keep" else "ndlm_main"]
+        r["implementation_mode"] = model_cfg["implementation_mode"]
+        for column, name in (("state_evolution_json", "state_evolution"), ("prior_json", "prior"), ("seasonality_json", "seasonality")):
+            r[column] = json.dumps(model_cfg.get(name, {}), sort_keys=True, separators=(",", ":"))
+        r.update(compare_dir="", reused_external_pass="False", campaign_lineage="gaussian_correctness_refit_20261205:full_history",
+                 replaced_source_run_id=old_run, replacement_reason="verified_gaussian_implementation_corrections",
+                 publication_note="Full-history corrected Gaussian fit on matching per-origin article inputs.",
+                 crps_exact=score["mean_crps"], crps_display4=format(float(score["mean_crps"]), ".4f"),
+                 score_source=s["score_path"])
+    preserved(read(root / "artifacts/he2_publication_freeze/he2_bayesian_publication_manifest.csv"), rows, "45-row publication authority")
+    write(stage / "publication_manifest.csv", rows)
+
+
+def revised_claims(root, origins, dims):
+    """Derive Gaussian-dependent comparisons from the same table inputs."""
+    import re
+    text = (root / "wileyNJD-APA.tex").read_text()
+    lookup = {(r["cutoff_date"].replace("-", ""), r["model"], int(r["horizon_days"])): float(r["mean_crps"]) for r in origins}
+    candidates = tuple(FAMILIES.values()) + ("AL-U-T1", "AL-M-T0", "AL-M-T1", "exAL-U-T1", "exAL-M-T0", "exAL-M-T1", "RAW-GLOFAS", "RAW-NWS")
+    months = dict(zip(CUTOFFS, ("January 2021", "November 2021", "December 2021", "May 2022", "December 2022")))
+    def wins(method, h):
+        return sum(lookup[c, method, h] <= min(lookup[c, m, h] for m in candidates if (c,m,h) in lookup) for c in CUTOFFS)
+    n28, n8 = (sum(lookup[c,"N-M-T1",h] < lookup[c,"N-M-T0",h] for c in CUTOFFS) for h in (28,8))
+    groups = {}
+    for c in CUTOFFS:
+        best = min(lookup[c,m,8] for m in candidates)
+        for m in candidates:
+            if lookup[c,m,8] == best:
+                groups.setdefault(m, []).append(months[c])
+    eight = "; ".join(m.replace("RAW-NWS", "raw NWS").replace("RAW-GLOFAS", "raw GloFAS") + " in " + ", ".join(v) for m,v in groups.items())
+    paragraph = ("Within AL and exAL, source inclusion and retention of forecast transfer improve 28-day CRPS at every origin. "
+        f"The exAL-M-T1 model has the lowest score among the nine Bayesian variants and raw products at {wins('exAL-M-T1',28)} of five origins over 28 days. "
+        f"For the Gaussian likelihood, N-M-T1 improves on N-M-T0 at {n28} origins over 28 days and {n8} origins over eight days. "
+        f"Eight-day minima among the Bayesian variants and raw products occur for {eight}. "
+        "Source inclusion improves exAL at four origins and AL at three over eight days; exAL-M-T1 improves on AL-M-T1 at four.")
+    text, n = re.subn(r"^Within AL and exAL,.*$", lambda _: paragraph, text, flags=re.MULTILINE)
+    require(n == 1, "The scientific comparison paragraph needs manual reconciliation")
+    text = text.replace("Exact empirical-distribution scores retain the principal aggregate transformed-scale ordering", "Exact empirical-distribution scores provide a complementary comparison on the same predictive values")
+    text = text.replace("The independent-draw adjustment is small for 2,000-draw syntheses and larger for smaller Gaussian and raw ensembles.",
+                        "The independent-draw adjustment depends on representation size and predictive dispersion.")
+    text = text.replace("Large discharge-scale scores for N-M-T1 and exAL-M-T0 reveal extreme-tail sensitivity.",
+                        "Discharge-scale scores also reflect the influence of predictive tail values.")
+    text = text.replace("It outperforms the other Bayesian variants at every origin and EMOS at four of five origins;",
+                        f"It has the lowest 28-day CRPS among the nine Bayesian variants at {wins('exAL-M-T1',28)} of five origins and improves on EMOS at four;" )
+    counts = {m: sorted({int(v["n_values_nominal"]) for (c,mm),v in dims.items() if mm == m}) for m in GAUSSIAN}
+    def count_text(m):
+        v = counts[m]
+        return f"{v[0]:,}" if len(v) == 1 else f"{min(v):,}--{max(v):,}"
+    replacement = ", ".join(m + " " + count_text(m) for m in ("N-U-T1", "N-M-T0", "N-M-T1"))
+    text, n = re.subn(r"Gaussian U models 64, Gaussian M models 48", lambda _: replacement, text)
+    require(n == 1, "The Gaussian draw-count sentence needs manual reconciliation")
+    text = text.replace("The AL and exAL fits use mean-field VB; Gaussian variants use Gaussian filtering and smoothing.",
+        "The AL and exAL fits use mean-field VB. The Gaussian univariate model uses conjugate filtering and Student-$t$ observation prediction; the multivariate Gaussian variants alternate Gaussian state filtering and smoothing with variational variance updates.")
+    appendix = (root / "appendices.tex").read_text().replace(
+        "AL and exAL fits use mean-field variational Bayes (VB); Gaussian variants use Gaussian filtering and smoothing.",
+        "AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates.")
+    evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28), gaussian_transfer_28day_improvement_origins=n28,
+                    gaussian_transfer_8day_improvement_origins=n8, eight_day_minimum_methods=groups, draw_counts=counts)
+    return text, appendix, evidence
+
+
+def import_campaign(root, campaign):
+    require(not (root / BASE).exists(), "This article already has a Gaussian replacement bundle; use --check or a new worktree")
+    sources = discover(campaign)
+    # All imports are built away from active article paths until validation ends.
+    with tempfile.TemporaryDirectory(prefix="gaussian-article-", dir=root / "artifacts") as tmp:
+        stage = Path(tmp)
+        write(stage / "sources.csv", sources)
+        for name in ("campaign.json", "source_freeze.json", "input_equivalence.json", "config_preflight.json", "status.json"):
+            source = campaign / "control" / name
+            target = stage / "workflow_acceptance" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        for s in sources:
+            for field in ("acceptance_path", "prediction_metadata_path"):
+                source = Path(s[field])
+                target = stage / "workflow_acceptance" / source.parent.name / source.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+        command(["Rscript", "--vanilla", root / "scripts/export_gaussian_refit_predictions.R", root,
+                 stage / "sources.csv", stage / "export"], root)
+        daily, dims = prepare_bundle(root, stage, sources)
+        origins, aggregate = comparison_tables(root, stage, daily)
+        authority_rows(root, stage, sources, origins)
+        for name in ("promote_gaussian_refits.py", "export_gaussian_refit_predictions.R", "compact_publication.py"):
+            target = stage / "reproduce/article" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / "scripts" / name, target)
+        main, appendix, claims = revised_claims(root, origins, dims)
+        dump(stage / "claims.json", claims)
+        (stage / "previous_wileyNJD-APA.tex").write_bytes((root / "wileyNJD-APA.tex").read_bytes())
+        (stage / "previous_appendices.tex").write_bytes((root / "appendices.tex").read_bytes())
+        (stage / "revised_wileyNJD-APA.tex").write_text(main)
+        (stage / "revised_appendices.tex").write_text(appendix)
+        for s in sources:
+            for path_field, hash_field in (("prediction_path", "prediction_sha256"), ("acceptance_path", "acceptance_sha256"),
+                                          ("prediction_metadata_path", "prediction_metadata_sha256")):
+                require(sha(s[path_field]) == s[hash_field], "Accepted campaign source changed during import: " + s[path_field])
+        dump(stage / "source_manifest.json", {"schema": 1, "campaign_root": str(campaign), "sources": sources,
+             "draw_counts": [{"cutoff": c, "model_id": m, "n_values_nominal": int(v["n_values_nominal"])} for (c,m),v in sorted(dims.items())],
+             "historical_article_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+             "preserved_non_gaussian_rows": True, "source_predictions_unchanged": all(sha(s["prediction_path"]) == s["prediction_sha256"] for s in sources)})
+        inventory = {str(p.relative_to(stage)): sha(p) for p in stage.rglob("*") if p.is_file()}
+        dump(stage / "manifest.json", {"schema": 1, "status": "validated", "files": inventory})
+        shutil.copytree(stage, root / BASE)
+    redirects = {name: str(BASE / rel) for name, rel in REDIRECTS.items()}
+    active = {"schema": 1, "kind": "gaussian_correctness_refit", "bundle": str(BASE), "manifest_sha256": sha(root / BASE / "manifest.json"),
+              "publication_manifest": str(BASE / "publication_manifest.csv"), "compact_inputs": redirects,
+              "draw_counts": json.loads((root / BASE / "source_manifest.json").read_text())["draw_counts"]}
+    dump(root / ACTIVE, active)
+    (root / "wileyNJD-APA.tex").write_bytes((root / BASE / "revised_wileyNJD-APA.tex").read_bytes())
+    (root / "appendices.tex").write_bytes((root / BASE / "revised_appendices.tex").read_bytes())
+    command([sys.executable, "scripts/compact_publication.py", "--root", root, "--refresh-sources"], root)
+    check(root)
+
+
+def check(root):
+    active = json.loads((root / ACTIVE).read_text())
+    require(active["kind"] == "gaussian_correctness_refit" and active["schema"] == 1, "Unknown active scientific authority")
+    base = root / active["bundle"]
+    require(sha(base / "manifest.json") == active["manifest_sha256"], "Replacement manifest changed")
+    manifest = json.loads((base / "manifest.json").read_text())
+    require(manifest["status"] == "validated", "Replacement has not passed validation")
+    for rel, expected in manifest["files"].items():
+        require(sha(base / rel) == expected, "Replacement file changed: " + rel)
+    for rel in ("aggregate.csv", "by_origin_horizon.csv", "per_time.csv"):
+        preserved(read(root / "artifacts/comment2_revision/external_baselines" / rel), read(base / "comparisons" / rel), rel)
+    for p in (base / "diagnostics/results").glob("*.csv"):
+        old = root / "artifacts/no_refit_revision/results" / p.name
+        if old.exists():
+            preserved(read(old), read(p), p.name)
+    command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
+    print("Gaussian article replacement verified: 15 runs; unchanged non-Gaussian scientific rows; portable scoring evidence; current tables.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--article-root", type=Path, default=ROOT)
+    p.add_argument("--campaign-root", type=Path)
+    p.add_argument("--check", action="store_true")
+    a = p.parse_args()
+    if a.check:
+        check(a.article_root.resolve())
+    else:
+        require(a.campaign_root is not None, "--campaign-root is required for import")
+        import_campaign(a.article_root.resolve(), a.campaign_root.resolve())
+
+
+if __name__ == "__main__":
+    main()
