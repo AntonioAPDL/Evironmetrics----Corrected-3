@@ -386,9 +386,15 @@ def revised_claims(root, origins, dims):
         "The AL and exAL fits use mean-field VB. The Gaussian univariate model uses conjugate normal--inverse-gamma filtering and Student-$t$ observation prediction; the multivariate Gaussian variants alternate Gaussian state filtering and smoothing with variational variance updates.")
     text = text.replace("The approximation separates the joint Gaussian state trajectory,",
                         "For the AL and exAL models, the approximation separates the joint Gaussian state trajectory,")
+    definition = "U denotes gauge-only observations and M includes external-product channels: univariate and multivariate refer to information sources, while every model predicts one gauge."
+    require(text.count(definition) == 1, "The historical observation-source definition needs manual reconciliation")
+    text = text.replace(definition,
+        "U denotes gauge-only historical observations and M also includes retrospective-product channels: univariate and multivariate refer to historical information sources, while every model predicts one gauge. U forecasts propagate the gauge state using the supplied covariate paths; M forecasts also condition on available product members.")
     appendix = (root / "appendices.tex").read_text().replace(
         "AL and exAL fits use mean-field variational Bayes (VB); Gaussian variants use Gaussian filtering and smoothing.",
         "AL and exAL fits use mean-field variational Bayes (VB). Gaussian U-T1 uses conjugate normal--inverse-gamma filtering and Student-$t$ prediction; Gaussian multivariate variants use Gaussian state recursions within VB variance updates.")
+    appendix = appendix.replace("with gauge-only (U) or source-inclusive (M) observations",
+                                "with gauge-only (U) or source-inclusive (M) historical observations")
     evidence = dict(exAL_M_T1_28day_minimum_origins=wins("exAL-M-T1",28),
                     exAL_M_T1_28day_bayesian_minimum_origins=wins("exAL-M-T1",28,bayesian_candidates),
                     raw_nws_8day_improvement_over_exAL_M_T1_origins=raw_nws_better, gaussian_transfer_28day_improvement_origins=n28,

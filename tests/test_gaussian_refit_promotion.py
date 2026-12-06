@@ -118,6 +118,9 @@ class GaussianPromotionTests(unittest.TestCase):
         self.assertEqual(evidence["gaussian_transfer_28day_improvement_origins"], 5)
         self.assertIn("Student-$t$", appendix)
         self.assertIn("For the AL and exAL models, the approximation separates", main)
+        self.assertIn("U denotes gauge-only historical observations", main)
+        self.assertIn("U forecasts propagate the gauge state using the supplied covariate paths; M forecasts also condition on available product members.", main)
+        self.assertIn("source-inclusive (M) historical observations", appendix)
         self.assertNotIn("N-M-T1 is worse than N-M-T0 at every origin", main)
 
     def test_read_only_checks_cannot_refresh_sources(self):
