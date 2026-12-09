@@ -104,7 +104,8 @@
     "tests/test_article_a1_and_table_contracts.py": "0d4cbae6806dddef339fc863164715625fc8ad2ca4a006ca1a8b80afe05e3981",
     "tests/test_no_refit_revision.py": "634f7f4f8905c9d20de3fe0a67776215b96284a45dd85d833fa4fde3acc9fe30",
     "tests/test_emos_comparison_promotion.py": "7265dbb2f60b8efa19a4481026c5aa980f49d3e99e02d1228b6c5d33cf7f3a2b",
-    "tests/test_gaussian_refit_promotion.py": "dd8436f94cc26acfb2c7a5c1fa4dd0991f449373ad00a154d92901108d2941f8"
+    "tests/test_gaussian_refit_promotion.py": "dd8436f94cc26acfb2c7a5c1fa4dd0991f449373ad00a154d92901108d2941f8",
+    ".gitattributes": "b82b1a35e539b40487437f9f27771d6daab7990adcd4c4a7add8d64a53e5db2f"
   },
   "tests": {
     "article_unittest_count": 195,
@@ -279,5 +280,6 @@
     "workflow_PR_21": "could_not_complete_due_to_account_usage_limit",
     "independent_statistical_review": "completed",
     "local_regression_suite": "passed"
-  }
+  },
+  "byte_preservation": "The new frozen EMOS bundle disables Git text conversion and whitespace rewriting; captured CRLF CSV/source bytes remain exact."
 }
