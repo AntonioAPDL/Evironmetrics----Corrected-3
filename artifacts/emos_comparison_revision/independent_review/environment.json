@@ -1,0 +1,18 @@
+{
+  "python_executable": "/home/jaguir26/python39/bin/python3",
+  "python": "3.9.9",
+  "numpy": "2.0.2",
+  "pandas": "2.2.3",
+  "scipy": "1.13.1",
+  "Rscript_version": "Rscript (R) version 4.5.3 (2026-03-11)",
+  "replay_command": "/home/jaguir26/python39/bin/python3 /data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/independent_emos_review.py --source-export PATH_TO_EXPORTED_EMOS_DIRECTORY --output NEW_JSON_PATH",
+  "working_directory": "Any directory; pass --source-export explicitly. No original external paths are required for portable verification.",
+  "requirements": "Python standard library plus NumPy, pandas and SciPy (scipy.special.ndtri_exp required); Rscript on PATH with base stats. No fitting, network requests or raw provider credentials. Original external paths are checked only with the optional --verify-original-sources flag.",
+  "script_sha256": "d7fab9c1fdf5139ec8839ea44f3e6ca1f79d9cd882c6e4f65cc9d937883d01f5",
+  "review_json_sha256": "5273c4f3b0797e0e4ab747eef06dd19b8b53bc0fa0aa46ba971331fa99941131",
+  "original_source_verification": "Optional --verify-original-sources additionally checks every original external path; portable default checks source_manifest.csv against its local snapshots only.",
+  "relocation_test_passed": true,
+  "relocation_test_receipt": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/independent_emos_review_relocation_r02.json",
+  "preserved_v1_directory": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/independent_review_executed_v1",
+  "clarification": "Portable invocation wording clarified in the article bundle; environment_as_provided.json preserves the supplied environment record. Dependency versions, script and review hashes are unchanged."
+}

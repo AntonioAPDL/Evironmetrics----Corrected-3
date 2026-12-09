@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "kind": "EMOS_comparison_publication_release",
+  "reviewed_utc": "2026-12-09T02:02:09.958205+00:00",
+  "workflow_PR": "https://github.com/AntonioAPDL/Project1/pull/21",
+  "workflow_commit": "396cad4625061c16a36991a3989b278138f1f614",
+  "workflow_merge_commit": "3e5f1235a1f7f2362791681517d73980dd589791",
+  "authority_manifest_sha256": "d6d6e56c2d87ccb446b581cd70ab5e14e7576fbcfef7474328bdb25ab427b51c",
+  "current_authority": {
+    "bundle": "artifacts/emos_comparison_revision",
+    "compact_inputs": {
+      "aggregate": "artifacts/emos_comparison_revision/comparisons/aggregate.csv",
+      "calibration": "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv",
+      "interval_cases": "artifacts/emos_comparison_revision/diagnostics/results/intervals_per_case.csv",
+      "intervals": "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv",
+      "origin_scores": "artifacts/emos_comparison_revision/comparisons/by_origin_horizon.csv",
+      "pooled_scores": "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv"
+    },
+    "draw_counts": [
+      {
+        "cutoff": "20210123",
+        "model_id": "N-M-T0",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20210123",
+        "model_id": "N-M-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20210123",
+        "model_id": "N-U-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211112",
+        "model_id": "N-M-T0",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211112",
+        "model_id": "N-M-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211112",
+        "model_id": "N-U-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211221",
+        "model_id": "N-M-T0",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211221",
+        "model_id": "N-M-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20211221",
+        "model_id": "N-U-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20220511",
+        "model_id": "N-M-T0",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20220511",
+        "model_id": "N-M-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20220511",
+        "model_id": "N-U-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20221225",
+        "model_id": "N-M-T0",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20221225",
+        "model_id": "N-M-T1",
+        "n_values_nominal": 4096
+      },
+      {
+        "cutoff": "20221225",
+        "model_id": "N-U-T1",
+        "n_values_nominal": 4096
+      }
+    ],
+    "kind": "emos_nwm_multimodel_extension",
+    "manifest_sha256": "d6d6e56c2d87ccb446b581cd70ab5e14e7576fbcfef7474328bdb25ab427b51c",
+    "parent_authority": "artifacts/emos_comparison_revision/parent_authority.json",
+    "schema": 1
+  },
+  "additional_validator_source_hashes": {
+    "scripts/manuscript_text_contract.py": "43ca2cecd56f0310c95835b0e01b9fc20aa6c2f07794f047bb13a07af3346580",
+    "tests/test_manuscript_text_contract.py": "38bedad5fa89446d2ceb0c585aeb628c84b155c712c68ed3f88a98f40cf93131",
+    "tests/test_article_a1_and_table_contracts.py": "0d4cbae6806dddef339fc863164715625fc8ad2ca4a006ca1a8b80afe05e3981",
+    "tests/test_no_refit_revision.py": "634f7f4f8905c9d20de3fe0a67776215b96284a45dd85d833fa4fde3acc9fe30",
+    "tests/test_emos_comparison_promotion.py": "7265dbb2f60b8efa19a4481026c5aa980f49d3e99e02d1228b6c5d33cf7f3a2b",
+    "tests/test_gaussian_refit_promotion.py": "dd8436f94cc26acfb2c7a5c1fa4dd0991f449373ad00a154d92901108d2941f8",
+    ".gitattributes": "b82b1a35e539b40487437f9f27771d6daab7990adcd4c4a7add8d64a53e5db2f"
+  },
+  "tests": {
+    "article_unittest_count": 195,
+    "article_unittest_status": "passed",
+    "log_sha256": "7d1c1e98feb24187081c1594cc98635934279bc4dcd389a29a16c6c93f93eeef",
+    "input_Python_test_count": 46,
+    "new_R_expectations": 81,
+    "existing_R_expectations": 39
+  },
+  "reviewed_build": {
+    "article_root": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/emos_article_20261208",
+    "entry": "wileyNJD-APA.tex",
+    "output_directory": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+    "pdf": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01/manuscript_review.pdf",
+    "pdf_sha256": "e08906aaeee208b8a1d7ef30b664c1a9cb0d1644f6cfa2a0a0e3d27f9e8b0793",
+    "text_sha256": "960f6a40a5ea7b96cdc4afd2e1561ac845dffbfc7d7103770da3cdbf3032deab",
+    "pages": 34,
+    "latex_passes": 3,
+    "auxiliary_labels_stable": true,
+    "unresolved_citations_or_references": [],
+    "bibtex_warnings": [],
+    "overfull_horizontal_boxes": 1,
+    "overfull_vertical_boxes": 1,
+    "sources_unchanged_during_build": true,
+    "source_hashes": {
+      "Figures/manuscript/compact_forecasts_2021_2022.pdf": "cd67a050c647cb204d59fc10a25214430d6befe801491fe7932fdb5dd54e870d",
+      "Figures/manuscript/compact_forecasts_2021_early.pdf": "e3b3794865990125124be1b5b84a80a6d0ba3b52c0ac97672e653a172429bb29",
+      "Figures/manuscript/covariate_context_precip_soil_gdpc.png": "a450b7fa331403f61ea0af951dc1bdf65fab1e4d471c8f89b26cc72d89b9ad03",
+      "Figures/manuscript/no_refit_quantile_reliability.png": "e2212d2b8af496dc3952d5a365d96418d6b1abb96a8db5704f159b74dc1adac1",
+      "Figures/manuscript/predictive_synthesis_2022_12_25.pdf": "48fc5c19a82454783826f1750676c4461ec6e648f1d11fd44774dd8a76dba9eb",
+      "Figures/manuscript/retrospective_products_context.png": "a670b1de369c4a576c9d9221eec27f83e78bbdf00db88419a714efa2bf5de16e",
+      "Figures/manuscript/site_context_usgs.png": "eeef68672852e4a5362455147b84212ca5bd28d02f9774bb40bdc2a495dc8d8c",
+      "NJDapacite.sty": "7617cfbb3a1c1fc084c9d4612d9544cff74316d12a452bc42abac6d2df755dde",
+      "WileyNJD-APA.bst": "237c3b81013630af8236b7a4ea8d6c4e22b2c15fba1ccb30c26d3a2f581962c5",
+      "WileyNJD-v2.cls": "5d8faf972becd3cf1d9b0b28397e9f22b23d583673e58a74bb90cc7af1e94f3e",
+      "appendices.tex": "964022f013cdba26acc8909535dc4c2e47943d3f6cd238854310c39f773a9789",
+      "tables/compact_publication/main_aggregate.tex": "f162f6612f4ff2a1d73ba14694b587880bd5baec0e2b04b90299489fa2bfb15d",
+      "tables/compact_publication/main_calibration.tex": "d9297d2f3a21f0a37d190e119ed3f165d3d9e179da90444745c8cf79608d102e",
+      "tables/compact_publication/main_quantile_loss.tex": "7c1a3c228a745a4c1770eac7f3aa70b7333395b6ef750b2c4deacfbdd667a5b7",
+      "tables/compact_publication/si_component_comparison.tex": "e30b9dd76cfe68320f8128a4d9bd746747a8c4addd43b1db4e86f9494351e266",
+      "tables/compact_publication/si_discharge_score.tex": "64a4acd98cfd267d3a91e8a723b2efb9dfe7edf8e1f1b0bea5b43066305699c8",
+      "tables/compact_publication/si_eight_day_quantile_loss.tex": "817b01bd8611399c55756caaf447801134ef54c4e3aa14f16ff274ed46740a51",
+      "tables/compact_publication/si_exact_score_sensitivity.tex": "4260e2b42584ff882f92ebfa4732b13ebe99f595e7eb12cd56005bd5f3c04bf4",
+      "tables/compact_publication/si_origin_coverage.tex": "f8380bc50d35c2bf0749f3804369d580492b964ec6fc93e9dd654fd1e9858828",
+      "tables/compact_publication/si_origin_crps.tex": "e35597cce7dd5fd884bfb9423a6d5cc96a6a4fc1ac1f195cf1a867e3ac9b3382",
+      "tables/compact_publication/si_quantile_loss.tex": "ce21351a8de288d20e3df4c769bda7ec5379bb7b2674d69b853dd680865c289d",
+      "tables/editorial_revision/representative_covariate_effects_table.tex": "66e0bc3a113e8df763e7b5eab49f0a9e07d3ae4cc2b526a82380c830849c66e9",
+      "wileyNJD-APA.bib": "4147ba426b68a73ec6908a93963410e16281df8f5684cac182c1664f20b8691f",
+      "wileyNJD-APA.tex": "072eab25d1c534de927c07a78a582d8fe45a3dab4c14bc837f15c065f958bf23"
+    },
+    "commands": [
+      {
+        "argv": [
+          "pdflatex",
+          "-interaction=nonstopmode",
+          "-halt-on-error",
+          "-recorder",
+          "-jobname=manuscript_review",
+          "-output-directory=/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+          "wileyNJD-APA.tex"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/emos_article_20261208",
+        "log": "latex-pass-1.stdout.txt"
+      },
+      {
+        "argv": [
+          "bibtex",
+          "manuscript_review"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+        "log": "bibtex.stdout.txt"
+      },
+      {
+        "argv": [
+          "pdflatex",
+          "-interaction=nonstopmode",
+          "-halt-on-error",
+          "-recorder",
+          "-jobname=manuscript_review",
+          "-output-directory=/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+          "wileyNJD-APA.tex"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/emos_article_20261208",
+        "log": "latex-pass-2.stdout.txt"
+      },
+      {
+        "argv": [
+          "pdflatex",
+          "-interaction=nonstopmode",
+          "-halt-on-error",
+          "-recorder",
+          "-jobname=manuscript_review",
+          "-output-directory=/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+          "wileyNJD-APA.tex"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_worktrees/emos_article_20261208",
+        "log": "latex-pass-3.stdout.txt"
+      },
+      {
+        "argv": [
+          "pdfinfo",
+          "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01/manuscript_review.pdf"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+        "log": "pdfinfo.txt"
+      },
+      {
+        "argv": [
+          "pdftotext",
+          "-layout",
+          "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01/manuscript_review.pdf",
+          "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01/manuscript_review.txt"
+        ],
+        "cwd": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/article_review_r01",
+        "log": "pdftotext.stdout.txt"
+      }
+    ],
+    "recorder_local_inputs": [
+      "Figures/manuscript/compact_forecasts_2021_2022.pdf",
+      "Figures/manuscript/compact_forecasts_2021_early.pdf",
+      "Figures/manuscript/covariate_context_precip_soil_gdpc.png",
+      "Figures/manuscript/no_refit_quantile_reliability.png",
+      "Figures/manuscript/predictive_synthesis_2022_12_25.pdf",
+      "Figures/manuscript/retrospective_products_context.png",
+      "Figures/manuscript/site_context_usgs.png",
+      "NJDapacite.sty",
+      "WileyNJD-v2.cls",
+      "appendices.tex",
+      "tables/compact_publication/main_aggregate.tex",
+      "tables/compact_publication/main_calibration.tex",
+      "tables/compact_publication/main_quantile_loss.tex",
+      "tables/compact_publication/si_component_comparison.tex",
+      "tables/compact_publication/si_discharge_score.tex",
+      "tables/compact_publication/si_eight_day_quantile_loss.tex",
+      "tables/compact_publication/si_exact_score_sensitivity.tex",
+      "tables/compact_publication/si_origin_coverage.tex",
+      "tables/compact_publication/si_origin_crps.tex",
+      "tables/compact_publication/si_quantile_loss.tex",
+      "tables/editorial_revision/representative_covariate_effects_table.tex",
+      "wileyNJD-APA.tex"
+    ],
+    "untracked_local_inputs": [],
+    "duplicate_labels": [],
+    "passed": true
+  },
+  "parent_build": {
+    "pages": 31,
+    "pdf_sha256": "766696610ec4c2d4c082b93bea21f430f43164d80b61bd0c199c522425554287",
+    "overfull_horizontal_boxes": 1,
+    "overfull_vertical_boxes": 1
+  },
+  "visual_review": {
+    "pages": [
+      1,
+      9,
+      11,
+      17,
+      20
+    ],
+    "passed": true,
+    "notes": "Readability, bold minima, horizon availability and source labels verified. Title-page warnings match the parent and render correctly."
+  },
+  "scope": {
+    "new_EMOS_fits": 80,
+    "Bayesian_refits": 0,
+    "original_GloFAS_EMOS_refits": 0,
+    "preprocessing_decision": "match_current_article_inputs_and_document_preprocessing",
+    "old_scientific_bundles_preserved": true,
+    "new_28_day_NWM_claims": false
+  },
+  "automated_GitHub_review": {
+    "workflow_PR_21": "could_not_complete_due_to_account_usage_limit",
+    "independent_statistical_review": "completed",
+    "local_regression_suite": "passed"
+  },
+  "byte_preservation": "The new frozen EMOS bundle disables Git text conversion and whitespace rewriting; captured CRLF CSV/source bytes remain exact."
+}

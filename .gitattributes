@@ -2,3 +2,4 @@
 # Authored manuscript and live helper code use the standard whitespace checks.
 artifacts/comment2_revision/** -whitespace
 artifacts/no_refit_revision/** -whitespace
+artifacts/emos_comparison_revision/** -text -whitespace

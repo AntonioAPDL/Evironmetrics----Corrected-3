@@ -2,16 +2,16 @@
   "check_command": "python3 scripts/compact_publication.py --check",
   "command": "python3 scripts/compact_publication.py",
   "generator": "scripts/compact_publication.py",
-  "generator_sha256": "85b63c38d8744ef75e8a13917e6f56d02e2800971d6870f8476c62dd023be4d3",
+  "generator_sha256": "850cea2db82ab05fb4e7cbcd1e45e7d0184029a8a98a5fdae67d1ce370f97dc4",
   "key_counts": {
-    "aggregate_method_horizon": 27,
+    "aggregate_method_horizon": 29,
     "component_origin_horizon": 75,
     "daily_check_loss": 3920,
-    "exact_score_scale_method_horizon": 54,
+    "exact_score_scale_method_horizon": 58,
     "fits": 400,
     "forecast_rows_per_origin": 47,
-    "interval_scale_origin_method_horizon": 324,
-    "origin_method_horizon": 135,
+    "interval_scale_origin_method_horizon": 348,
+    "origin_method_horizon": 145,
     "origin_quantile_loss": 140,
     "pooled_quantile_loss": 28,
     "runs": 70
@@ -19,13 +19,13 @@
   "output_ownership": "Compact tables and scientific_records.json only; no figure outputs.",
   "outputs": {
     "artifacts/compact_publication/scientific_records.json": {
-      "sha256": "9691be83634c10def11edf83638d9045ebf2e491e03c78ffc1aa29582b93c400"
+      "sha256": "9fee086f44710c2b9f4e60ddd77676a1dd5111595c808d1f4afa5f7b5197b0e5"
     },
     "tables/compact_publication/main_aggregate.tex": {
-      "sha256": "86560130c24ef88ea7705a5cba2c6ff8401ba775c8469f42b15cb5c9d971385a"
+      "sha256": "f162f6612f4ff2a1d73ba14694b587880bd5baec0e2b04b90299489fa2bfb15d"
     },
     "tables/compact_publication/main_calibration.tex": {
-      "sha256": "104f62fbed21cd05724a87d7d1b73943a66469d3df8b0ded001e2d5f9da95838"
+      "sha256": "d9297d2f3a21f0a37d190e119ed3f165d3d9e179da90444745c8cf79608d102e"
     },
     "tables/compact_publication/main_quantile_loss.tex": {
       "sha256": "7c1a3c228a745a4c1770eac7f3aa70b7333395b6ef750b2c4deacfbdd667a5b7"
@@ -34,16 +34,19 @@
       "sha256": "e30b9dd76cfe68320f8128a4d9bd746747a8c4addd43b1db4e86f9494351e266"
     },
     "tables/compact_publication/si_discharge_score.tex": {
-      "sha256": "48b9a254d11edd267b8b2718cea70bcaaf76d049a967d8061093dd0441619118"
+      "sha256": "64a4acd98cfd267d3a91e8a723b2efb9dfe7edf8e1f1b0bea5b43066305699c8"
+    },
+    "tables/compact_publication/si_eight_day_quantile_loss.tex": {
+      "sha256": "817b01bd8611399c55756caaf447801134ef54c4e3aa14f16ff274ed46740a51"
     },
     "tables/compact_publication/si_exact_score_sensitivity.tex": {
-      "sha256": "6317f16ec1ca41c04e87b8aa74166010b69523fbf99aa39ea96b5eafcf9248ea"
+      "sha256": "4260e2b42584ff882f92ebfa4732b13ebe99f595e7eb12cd56005bd5f3c04bf4"
     },
     "tables/compact_publication/si_origin_coverage.tex": {
-      "sha256": "f42873a4f7ee7b6a6459e63cbfb80cf05ae4806d54fb71958da1b3efe7812a95"
+      "sha256": "f8380bc50d35c2bf0749f3804369d580492b964ec6fc93e9dd654fd1e9858828"
     },
     "tables/compact_publication/si_origin_crps.tex": {
-      "sha256": "634e5d1426aa5792fea99b4ccb79d1fb637afe770db95c342c2ecb335dc2294e"
+      "sha256": "e35597cce7dd5fd884bfb9423a6d5cc96a6a4fc1ac1f195cf1a867e3ac9b3382"
     },
     "tables/compact_publication/si_quantile_loss.tex": {
       "sha256": "ce21351a8de288d20e3df4c769bda7ec5379bb7b2674d69b853dd680865c289d"
@@ -65,6 +68,30 @@
       "rows": 70,
       "sha256": "c0bb9dac1a04b0af37761eff14d959a199d8e81ed85f5b3659e092d986955677"
     },
+    "artifacts/emos_comparison_revision/comparisons/aggregate.csv": {
+      "rows": 29,
+      "sha256": "b63a8ac320926f85e1cbe1413cb112bea88c2693fb3ad3b15b9682578b65044f"
+    },
+    "artifacts/emos_comparison_revision/comparisons/by_origin_horizon.csv": {
+      "rows": 145,
+      "sha256": "343a2da507a267483c8648f7a5b513588289c6eabd7fd6fc8c291bdbd1557fde"
+    },
+    "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv": {
+      "rows": 2436,
+      "sha256": "48a6cda25de36b6c9d2f990c5a352508afc3eb7575be377723cab052ecce5f70"
+    },
+    "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv": {
+      "rows": 348,
+      "sha256": "d9572ba023aa4400a07e294054a08fc3442941f36059751ab3a7a9e4de6a3a25"
+    },
+    "artifacts/emos_comparison_revision/diagnostics/results/intervals_per_case.csv": {
+      "rows": 3880,
+      "sha256": "df0848ba995bde3310654bee32668b1611ed892e1d287ccecf98a9d14ff107c1"
+    },
+    "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv": {
+      "rows": 58,
+      "sha256": "74662e564fd21cfdc26777ab4a6a23a55e950e1a1af3c299227bf2a2b4cbf092"
+    },
     "artifacts/five_cutoff_main_model_synthesis/20210123_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv": {
       "rows": 47,
       "sha256": "9c707a73577066f814bae1e8b609c4198cd0b6cb392f5077be0cddb3178858f6"
@@ -84,26 +111,6 @@
     "artifacts/five_cutoff_main_model_synthesis/20221225_exal_m_t1/exdqlm_multivar_synth_keep_focus_render_numeric_contract.csv": {
       "rows": 47,
       "sha256": "d19e60cb3f5af7daf8da136bca68a92322059469085bffc8e7c13ce8c1790707"
-    },
-    "artifacts/gaussian_refit_revision/comparisons/aggregate.csv": {
-      "rows": 27,
-      "sha256": "7b973f8181ccb12e43b834396d235ea6c4ede808372dcaadf1662210565e34e3"
-    },
-    "artifacts/gaussian_refit_revision/comparisons/by_origin_horizon.csv": {
-      "rows": 135,
-      "sha256": "1fbdcb1cb54aefd8895fd98d6b84e6023599412d2bfc993bc77382898e2a8f91"
-    },
-    "artifacts/gaussian_refit_revision/diagnostics/results/interval_summary.csv": {
-      "rows": 324,
-      "sha256": "649b086dfbc3a04102f6a85533642340d54872427765b844e9512f3d9e6d7b4e"
-    },
-    "artifacts/gaussian_refit_revision/diagnostics/results/intervals_per_case.csv": {
-      "rows": 3720,
-      "sha256": "ee589a28ece89bf98175d59638404f0534838df7a316b7249e4cffe05881fc84"
-    },
-    "artifacts/gaussian_refit_revision/diagnostics/results/summary_pooled.csv": {
-      "rows": 54,
-      "sha256": "6921b8dd07fe61f663043a53a493c631b6ae0e8a20718a99c97b8ed6aabeaf02"
     },
     "artifacts/he4_quantile_check_loss_current_publication/he4_quantile_check_loss_per_day.csv": {
       "rows": 3920,

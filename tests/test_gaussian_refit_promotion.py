@@ -220,7 +220,7 @@ class GaussianPromotionTests(unittest.TestCase):
     def test_active_refresh_uses_current_validated_inputs_only(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d); (root / "config").mkdir()
-            (root / "config/publication_authority.json").write_text("{}")
+            (root / "config/publication_authority.json").write_text('{"kind":"gaussian_correctness_refit"}')
             with mock.patch.object(active_publication.subprocess, "run") as run:
                 self.assertTrue(active_publication.refresh_active_authority(root, check=True))
             args = [call.args[0] for call in run.call_args_list]

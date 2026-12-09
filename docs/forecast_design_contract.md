@@ -47,6 +47,10 @@ Machine-readable companion:
 
 - `artifacts/forecast_design/forecast_design_manifest.json`
 
-The source-specific latest-issue selection rule for the forecast products is
-documented separately in `docs/latest_forecast_issue_contract.md` and
-`artifacts/latest_forecast_issue/latest_forecast_issue_manifest.json`.
+The qualified source-cycle and daily-member definitions are documented in
+`docs/latest_forecast_issue_contract.md` and Appendix A. The current NWM
+comparison preserves the explicitly approved date-indexed, transformed-average
+member values, including declared partial support at the final lead. The older
+`artifacts/latest_forecast_issue/latest_forecast_issue_manifest.json` remains
+historical alias-identity evidence; the current precise preprocessing proof is
+in `artifacts/emos_comparison_revision/`.

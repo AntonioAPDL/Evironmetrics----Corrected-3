@@ -231,7 +231,7 @@ A preliminary calibration of the scalar transfer-persistence parameter used the 
 
 Five origins span low-flow conditions and winter high-flow episodes: January 23, November 12 and December 21, 2021, and May 11 and December 25, 2022. These separated cases avoid repeatedly scoring overlapping windows from one episode, but do not form a continuous daily hindcast. For each origin, the analysis aligns observations, retrospective products, issued ensembles and covariate paths. Extending this design requires a version-consistent archive with corresponding spatial extractions, members and lead times.
 
-The fitting window includes gauge and retrospective observations through $T$. Future inference uses available external members and supplied covariates; subsequent USGS measurements provide verification. GloFAS issues daily forecasts. NWS input construction retains the latest hourly issuance available for each member and target at the origin, then aggregates to daily resolution. Comparisons use 28 leads and the common eight-day horizon, with channels entering only for their available leads.
+The fitting window includes gauge and retrospective observations through $T$. Future inference uses available external members and supplied covariates; subsequent USGS measurements provide verification. GloFAS issues daily forecasts. National Water Model (NWM) forecasts use origin-date lead groups and transformed subdaily averages; Appendix~\ref{app:datahistories} specifies their time indexing and final-group temporal support. Comparisons use 28 leads and the common eight-day horizon, with channels entering only for their available leads.
 
 \subsection{Comparison Specifications}
 \label{subsec:comparisonspecifications}
@@ -245,11 +245,19 @@ These comparisons assess likelihood flexibility, source inclusion and forecast t
 
 Seasonal climatology (CLIM-SEASONAL) is the empirical transformed USGS distribution from May 29, 1987 through $T$, within $\pm15$ calendar positions of each target month and day. A circular leap-year-2000 calendar retains February 29 separately. Persistence (PERSISTENCE) is a point mass at the last transformed observation, $\log(1+x_T)$, repeated at every lead.
 
-EMOS-GLOFAS is a normal distribution truncated below zero, correcting GloFAS location and spread \citep{gneiting2005emos,thorarinsdottir2010emos,hemri2015multivariate}. Its pre-truncation parameters satisfy
+EMOS-GLOFAS and EMOS-NWM separately correct each product using a normal distribution truncated below zero on the transformed discharge scale \citep{gneiting2005emos,thorarinsdottir2010emos,hemri2015multivariate}. For product $j\in\{G,N\}$ and lead $h$, its pre-truncation parameters satisfy
 \[
-\mu=a+b\bar g,\qquad \sigma^2=c+d s_g^2,\qquad b,d\geq0,\quad c>0,
+\mu_{j,h}=a_{j,h}+b_{j,h}\bar x_{j,h},\qquad
+\sigma_{j,h}^2=c_{j,h}+d_{j,h}s_{j,h}^2.
 \]
-where $\bar g,s_g^2$ are the mean and unbiased variance of the 51 transformed members. Lead-specific parameters minimize truncated-normal CRPS using up to 365 preceding daily issuances, issued and verified before $T$, with at least 100 cases per lead. Training retains the compatible GloFAS version family, with its version-2-to-3 transition on May 26, 2021. Subsection~\ref{app:emoscomputation} gives optimization details. Raw ensembles (RAW-GLOFAS and RAW-NWS) provide uncorrected references.
+Here $G$ and $N$ denote GloFAS and NWM; $\bar x_{j,h}$ and $s_{j,h}^2$ are the mean and unbiased variance of their 51 and seven transformed members, respectively. Our multimodel extension (EMOS-MULTI) uses separate product moments:
+\[
+\mu_h=a_h+b_{G,h}\bar x_{G,h}+b_{N,h}\bar x_{N,h},\qquad
+\sigma_h^2=c_h+d_{G,h}s_{G,h}^2+d_{N,h}s_{N,h}^2.
+\]
+Location and variance slopes are nonnegative and variance intercepts positive. Separate moments allow different contributions from each product without weighting products by their member counts.
+
+For each origin and lead, parameters minimize analytic truncated-normal CRPS using the preceding 365 issue days, with issues strictly before $T$, verified targets through $T$ and at least 100 eligible cases. Training retains the evaluated product-version family; EMOS-MULTI requires matching eligible cases from both products. NWM-based references support eight days and EMOS-GLOFAS supports 28. Subsection~\ref{app:emoscomputation} gives version and optimization details. Raw ensembles (RAW-GLOFAS and RAW-NWS) provide uncorrected references.
 
 \subsection{Predictive Scoring and Calibration}
 \label{subsec:modelselection}
@@ -266,7 +274,7 @@ where $\rho_u$ is check loss. Ordered predictive values $\widetilde Y_{t,(s)}$, 
 \rho_{s/(S+1)}\{y_t-\widetilde Y_{t,(s)}\}.
 \]
 Pairing symmetric rank levels gives an equivalent weighted interval score (WIS) representation \citep{bracher2021evaluating}, with a median term only for odd representation sizes; Subsection~\ref{app:numericalprediction} gives the normalization.
-Models and raw products use available predictive values or members; the three benchmarks use 2,000 quantiles at $s/2001$. Climatology uses its empirical inverse cumulative distribution function (CDF) without interpolation, persistence repeats one value, and EMOS uses its truncated-normal inverse CDF. A point mass has CRPS $|y-x|$. This score also supplies the preliminary persistence calibration. Check loss at the seven fitted probabilities separately assesses synthesized predictive quantiles.
+Models and raw products use available predictive values or members; climatology, persistence and the three EMOS references use 2,000 quantiles at $s/2001$. Climatology uses its empirical inverse cumulative distribution function (CDF) without interpolation, persistence repeats one value, and EMOS uses its truncated-normal inverse CDF. A point mass has CRPS $|y-x|$. This score also supplies the preliminary persistence calibration. Check loss at the seven fitted probabilities separately assesses synthesized predictive quantiles.
 
 Mean scores average matching daily cases within each horizon on the transformed scale. The CRPS skill score (CRPSS; \citealp{wilks2019statistical}) is
 \[
@@ -304,27 +312,27 @@ Figure~\ref{fig:synth1} shows the December 25, 2022 exAL-M-T1 predictive synthes
 \label{subsec:benchmarkresults}
 \label{subsec:externalresults}
 
-Table~\ref{tab:external_benchmarks} compares all nine Bayesian configurations and external references. The exAL-M-T1 mean-score reductions relative to climatology are 68.6\% over 28 days and 59.0\% over eight days. Over eight days, N-U-T1 has the lowest pooled transformed-scale CRPS, 0.25613 versus 0.29926 for exAL-M-T1. EMOS-GLOFAS also improves on climatology, with skill 0.288 and 0.391; persistence has negative skill at both horizons. Raw NWS is scored only over its eight available daily leads. Table~\ref{tab:crps_all_origins} reports every origin-specific comparison.
+Table~\ref{tab:external_benchmarks} compares all nine Bayesian configurations and external references. The exAL-M-T1 mean-score reductions relative to climatology are 68.6\% over 28 days and 59.0\% over eight days. Over eight days, N-U-T1 has the lowest pooled transformed-scale CRPS, 0.25613 versus 0.29926 for exAL-M-T1. EMOS-MULTI scores 0.32718, improving on EMOS-GLOFAS (0.44450) and EMOS-NWM (0.47501); their climatology-relative skills are 0.551, 0.391 and 0.349. Persistence has negative skill at both horizons. NWM-based methods are scored only over eight leads. Table~\ref{tab:crps_all_origins} reports every origin-specific comparison.
 
 \input{tables/compact_publication/main_aggregate.tex}
 
 Within AL and exAL, source inclusion and retention of forecast transfer improve 28-day CRPS at every origin. The exAL-M-T1 model has the lowest score among the nine Bayesian variants and raw products at all five origins over 28 days. For the Gaussian likelihood, N-M-T1 improves on N-M-T0 at three of the five origins over 28 days and four of the five origins over eight days. Eight-day minima among the Bayesian variants and raw products occur for AL-U-T1 in January 2021; exAL-M-T1 in November 2021 and May 2022; raw NWS in December 2021; N-U-T1 in December 2022. Source inclusion improves exAL at four origins and AL at three over eight days; exAL-M-T1 improves on AL-M-T1 at four.
 
-EMOS-GLOFAS outperforms exAL-M-T1 in May 2022: 28-day CRPS is 0.01763 versus 0.02273, and eight-day CRPS is 0.02381 versus 0.02567. The exAL-M-T1 model improves on all three benchmarks at the other four origins. Climatology itself outperforms EMOS in November 2021 (28-day scores 0.09588 versus 0.24060). Thus aggregate skill does not imply superiority at each origin. All 140 lead-specific EMOS fits satisfy optimizer convergence, using 143--364 training cases.
+EMOS-GLOFAS outperforms exAL-M-T1 in May 2022 over 28 days, 0.01763 versus 0.02273; exAL-M-T1 improves on climatology, persistence and EMOS-GLOFAS at the other four origins. Over eight days, EMOS-MULTI has the lowest CRPS among all methods in November 2021 and May 2022, and improves on exAL-M-T1 at three origins, including December 2022. It improves on EMOS-NWM at all five origins and EMOS-GLOFAS at four. Thus pooled rankings do not imply superiority at each origin. All 140 GloFAS, 40 NWM and 40 multimodel lead-specific EMOS fits satisfy the numerical acceptance criteria, using 143--364, 198--365 and 162--364 training cases, respectively.
 
-Exact empirical-distribution scores provide a complementary comparison on the same predictive values (Table~\ref{tab:exact_score_sensitivity}). For exAL-M-T1 they are 0.20156 and 0.29919, with skill 0.68602 and 0.58965. The independent-draw adjustment depends on representation size and predictive dispersion. On the discharge scale (Table~\ref{tab:discharge_scale_scores}), exAL-M-T1 has 28-day CRPS 6.26885~m$^3$/s and skill 0.39113. Over eight days, raw NWS scores better, 6.63303 versus 7.49362~m$^3$/s, reversing their transformed-scale ordering. Discharge-scale scores also reflect the influence of predictive tail values.
+Exact empirical-distribution scores provide a complementary comparison on the same predictive values (Table~\ref{tab:exact_score_sensitivity}). For exAL-M-T1 they are 0.20156 and 0.29919, with skill 0.68602 and 0.58965. The independent-draw adjustment depends on representation size and predictive dispersion. On the discharge scale (Table~\ref{tab:discharge_scale_scores}), exAL-M-T1 has 28-day CRPS 6.26885~m$^3$/s and skill 0.39113. Over eight days, raw NWS scores better, 6.63303 versus 7.49362~m$^3$/s, reversing their transformed-scale ordering. EMOS-MULTI and EMOS-NWM have eight-day discharge-scale scores of 18.98336 and 815.60231~m$^3$/s. Broad transformed-normal tails become large discharge values after exponentiation, particularly when NWM forecast spread exceeds its training range. These scores concern the retained 2,000-point representations and are sensitive to their tail resolution.
 
 \subsection{Quantile Performance and Calibration}
 \label{subsec:quantileresults}
 \label{subsec:calibrationresults}
 
-Table~\ref{tab:quantile_check_loss_pooled} summarizes 28-day check losses for four quantile-synthesis competitors; Table~\ref{tab:quantile_check_loss} gives the origin-specific results. Pooled exAL-M-T1 losses are smallest at probabilities 0.05--0.50, whereas AL-M-T1 is best at 0.65--0.95. Multivariate syntheses improve on univariate references in most origin--quantile cells. These targeted comparisons complement the distribution-wide CRPS.
+Table~\ref{tab:quantile_check_loss_pooled} summarizes 28-day check losses for four quantile-synthesis competitors; Table~\ref{tab:quantile_check_loss} gives the origin-specific results. Pooled exAL-M-T1 losses are smallest at probabilities 0.05--0.50, whereas AL-M-T1 is best at 0.65--0.95. Multivariate syntheses improve on univariate references in most origin--quantile cells. Table~\ref{tab:eight_day_quantile_loss} extends the common eight-day comparison to all methods, including the two NWM-based EMOS references. These targeted comparisons complement the distribution-wide CRPS.
 
 \input{tables/compact_publication/main_quantile_loss.tex}
 
 Individual exAL-M-T1 predictive quantiles cross on 61 of 140 forecast dates; neither their isotonic projection nor final synthesis crosses. Its mean check loss across seven probabilities decreases from 0.10058 to 0.09803 after synthesis over 28 days, and from 0.15069 to 0.14622 over eight days. Improvement is not universal: eight-day exAL-U-T1 loss increases from 0.17257 to 0.17259. Isotonic projection resolves crossings; synthesis can additionally change scores and calibration.
 
-The exAL-M-T1 central 95\% interval covers 123/140 cases (87.86\%) over 28 days and 29/40 (72.50\%) over eight days (Table~\ref{tab:no_refit_calibration}). Eight-day coverage is 1/8 and 4/8 in December 2021 and December 2022, versus 8/8 at the other origins; the corresponding 28-day counts are 21/28 and 19/28 (Table~\ref{tab:origin_interval_coverage}). AL-M-T1 intervals are wider, cover 132/140 and 35/40 cases, and have lower mean interval scores. Favorable mean CRPS therefore coexists with undercoverage.
+The exAL-M-T1 central 95\% interval covers 123/140 cases (87.86\%) over 28 days and 29/40 (72.50\%) over eight days (Table~\ref{tab:no_refit_calibration}). Eight-day coverage is 1/8 and 4/8 in December 2021 and December 2022, versus 8/8 at the other origins; the corresponding 28-day counts are 21/28 and 19/28 (Table~\ref{tab:origin_interval_coverage}). AL-M-T1 intervals are wider, cover 132/140 and 35/40 cases, and have lower mean interval scores. EMOS-MULTI covers 33/40 cases and EMOS-NWM 27/40, with mean interval scores 3.73355 and 6.99990. Favorable mean CRPS therefore coexists with undercoverage.
 
 \input{tables/compact_publication/main_calibration.tex}
 
@@ -333,7 +341,7 @@ Figure~\ref{fig:no_refit_reliability} shows quantile reliability. Over 28 days, 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=450pt]{no_refit_quantile_reliability.png}
-\caption{Quantile reliability over eight and 28 days, pooling 40 and 140 cases across five origins. Curves give frequencies at or below predictive quantiles for exAL-M-T1, raw GloFAS/NWS, EMOS-GLOFAS and seasonal climatology; the diagonal denotes nominal probabilities. NWS is available over eight days. Strict frequencies and ties are retained in the reproducibility materials.}
+\caption{Quantile reliability over eight and 28 days, pooling 40 and 140 cases across five origins. Curves give frequencies at or below predictive quantiles for exAL-M-T1, raw GloFAS/NWS, the EMOS references and seasonal climatology; the diagonal denotes nominal probabilities. Raw NWS, EMOS-NWM and EMOS-MULTI are available over eight days. Strict frequencies and ties are retained in the reproducibility materials.}
 \label{fig:no_refit_reliability}
 \end{figure}
 
@@ -350,7 +358,7 @@ Table~\ref{tab:components_23_31} reports terminal coefficient states $\boldsymbo
 
 A shared dynamic quantile process corrects external products through source-specific discrepancies while accommodating different forecast horizons. Predictive synthesis uses the full distributions from separate quantile fits, including their tails, to construct a nondecreasing marginal quantile function. Joint scale--skewness updates through model-specific Laplace--Delta VB make the extended-likelihood analysis practical for a long daily record.
 
-The principal empirical gain is 28-day distributional prediction in the San Lorenzo comparisons. The exAL-M-T1 specification reduces mean transformed-scale CRPS by 67.4\% relative to raw GloFAS and 55.9\% relative to GloFAS EMOS. It has the lowest 28-day CRPS among the nine Bayesian variants at all five origins and improves on EMOS at four; its aggregate 28-day advantage over raw GloFAS and EMOS also persists on the discharge scale. EMOS improves on exAL-M-T1 in May 2022 over both horizons, whereas raw NWS improves on exAL-M-T1 over eight days in December 2021 and December 2022. AL-M-T1 has smaller pooled upper-quantile losses, better interval coverage and a lower aggregate eight-day discharge-scale score than exAL-M-T1. These comparisons identify the horizons and forecast characteristics for which the fuller construction is most useful.
+The principal empirical gain is 28-day distributional prediction in the San Lorenzo comparisons. The exAL-M-T1 specification reduces mean transformed-scale CRPS by 67.4\% relative to raw GloFAS and 55.9\% relative to GloFAS EMOS. It has the lowest 28-day CRPS among the nine Bayesian variants at all five origins and improves on EMOS at four; its aggregate 28-day advantage over raw GloFAS and EMOS also persists on the discharge scale. Over eight days, exAL-M-T1 improves on multimodel EMOS by 8.5\% in pooled transformed-scale CRPS, but multimodel EMOS is better at three origins and has better interval coverage. Combining product moments improves pooled EMOS CRPS by 26.4\% relative to GloFAS EMOS and 31.1\% relative to NWM EMOS. Raw NWS improves on exAL-M-T1 over eight days in December 2021 and December 2022. AL-M-T1 has smaller pooled upper-quantile losses, better interval coverage and a lower aggregate eight-day discharge-scale score than exAL-M-T1. These comparisons identify the horizons and forecast characteristics for which the fuller construction is most useful.
 
 Predictive scores and calibration provide complementary assessments. Favorable transformed-scale CRPS coexists with December undercoverage, and raw NWS also improves on the reference's aggregate eight-day discharge-scale score. The likelihood assumes independent residual member contributions given the states and shares source scales across leads. Parameter credible intervals and predictive intervals describe different uncertainties; predictive performance does not establish posterior approximation accuracy.
 
@@ -366,7 +374,7 @@ Supported in part by National Science Foundation grant MMS2050012.
 The authors declare no conflict of interest.
 
 \section*{Data Availability Statement}
-Analysis data, data-source documentation, statistical code and numerical results are available in the public reproducibility repository \citep{deleon2026sanlorenzo_reproducibility}. Public source products are described in Section~\ref{sec:data} and Appendix~\ref{app:datahistories}.
+Analysis data, data-source documentation, statistical code and numerical results are available in the public reproducibility repository \citep{deleon2026sanlorenzo_reproducibility}. Public source products are described in Section~\ref{sec:data} and Appendix~\ref{app:datahistories}. Frozen daily inputs, parameter estimates, predictive grids and code for the EMOS comparisons also accompany the article (\url{https://github.com/AntonioAPDL/Evironmetrics----Corrected-3}).
 
 \section*{Code availability}
 The R package \texttt{exdqlm}, version 1.1.0, provides estimation routines on the Comprehensive R Archive Network (CRAN; \url{https://CRAN.R-project.org/package=exdqlm}; DOI \url{https://doi.org/10.32614/CRAN.package.exdqlm}; \citealp{deleon2026exdqlm}). The reproducibility materials supply the analysis code for fits, scores, tables and figures. A new application requires corresponding observations, products and covariates; retrospective evaluation also requires a version-consistent forecast archive.

@@ -1,11 +1,12 @@
 {
-  "bundle": "artifacts/gaussian_refit_revision",
+  "bundle": "artifacts/emos_comparison_revision",
   "compact_inputs": {
-    "aggregate": "artifacts/gaussian_refit_revision/comparisons/aggregate.csv",
-    "interval_cases": "artifacts/gaussian_refit_revision/diagnostics/results/intervals_per_case.csv",
-    "intervals": "artifacts/gaussian_refit_revision/diagnostics/results/interval_summary.csv",
-    "origin_scores": "artifacts/gaussian_refit_revision/comparisons/by_origin_horizon.csv",
-    "pooled_scores": "artifacts/gaussian_refit_revision/diagnostics/results/summary_pooled.csv"
+    "aggregate": "artifacts/emos_comparison_revision/comparisons/aggregate.csv",
+    "calibration": "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv",
+    "interval_cases": "artifacts/emos_comparison_revision/diagnostics/results/intervals_per_case.csv",
+    "intervals": "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv",
+    "origin_scores": "artifacts/emos_comparison_revision/comparisons/by_origin_horizon.csv",
+    "pooled_scores": "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv"
   },
   "draw_counts": [
     {
@@ -84,8 +85,8 @@
       "n_values_nominal": 4096
     }
   ],
-  "kind": "gaussian_correctness_refit",
-  "manifest_sha256": "72cb0b0761a62106d4bb7d4bd1ec8f660e03736fd0cfc53f519f926bf4122428",
-  "publication_manifest": "artifacts/gaussian_refit_revision/publication_manifest.csv",
+  "kind": "emos_nwm_multimodel_extension",
+  "manifest_sha256": "d6d6e56c2d87ccb446b581cd70ab5e14e7576fbcfef7474328bdb25ab427b51c",
+  "parent_authority": "artifacts/emos_comparison_revision/parent_authority.json",
   "schema": 1
 }

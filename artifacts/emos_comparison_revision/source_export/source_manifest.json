@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "role": "configuration",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/fit_sources_r01/config/emos_nwm_multimodel_20261208.json",
+      "sha256": "999ada8deb1bea7af6eb11884ea84dc3211056d79fb2a1405dae49d460645361",
+      "bytes": 1868,
+      "snapshot_relpath": "inputs/configuration__emos_nwm_multimodel_20261208.json"
+    },
+    {
+      "role": "nwm_features",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01/nwm_features.csv",
+      "sha256": "a7cc6c65b6d8d8c44533d3cb83ed89b980a3d1dcdff549128552073e4420e399",
+      "bytes": 875939,
+      "snapshot_relpath": "inputs/nwm_features__nwm_features.csv"
+    },
+    {
+      "role": "input_decision",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/input_alignment_decision.r01.json",
+      "sha256": "6245b0dc8a5bc7af3165c6a2b81e3caa2651c9bec42a1713761da3aad47974a4",
+      "bytes": 1098,
+      "snapshot_relpath": "inputs/input_decision__input_alignment_decision.r01.json"
+    },
+    {
+      "role": "nwm_qualification",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/nwm_input_parity.json",
+      "sha256": "443fc8c1fb7df32f9b6c63eb3227d5879d366c63040f91b3540b4afaaafc73e6",
+      "bytes": 3908,
+      "snapshot_relpath": "inputs/nwm_qualification__nwm_input_parity.json"
+    },
+    {
+      "role": "glofas_features",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/inputs/forecast_features.csv.gz",
+      "sha256": "c6d191a4dbda71ce920075eb78adf69855e0da11829c14fb72aef82129d07649",
+      "bytes": 735190,
+      "snapshot_relpath": "inputs/glofas_features__forecast_features.csv.gz"
+    },
+    {
+      "role": "gauge_history",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/inputs/usgs_history.csv.gz",
+      "sha256": "eeca4251bcb85f00b09675dd48a9e7fbe6398d9dfccfcec71ca496ed571d05ee",
+      "bytes": 140672,
+      "snapshot_relpath": "inputs/gauge_history__usgs_history.csv.gz"
+    },
+    {
+      "role": "gauge_verification",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/inputs/usgs_verification.csv",
+      "sha256": "acab96303293f2e6b396fcb49270b549df07b8290134de8bec55ff687612465c",
+      "bytes": 7789,
+      "snapshot_relpath": "inputs/gauge_verification__usgs_verification.csv"
+    },
+    {
+      "role": "retained_glofas_parameters",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/parameters.csv",
+      "sha256": "b3b898953ffb287973aa46558b089ca89e3f6bcd0c3fc39cf5b05d5ab653754a",
+      "bytes": 34821,
+      "snapshot_relpath": "inputs/retained_glofas_parameters__parameters.csv"
+    },
+    {
+      "role": "climatology_20210123",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/predictions/20210123.rds",
+      "sha256": "ea6dcec9c4a637e416bca30ee2a82766badf0c3a791e3011cec88f36e8a3d316",
+      "bytes": 388892,
+      "snapshot_relpath": "inputs/climatology_20210123__20210123.rds"
+    },
+    {
+      "role": "climatology_20211112",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/predictions/20211112.rds",
+      "sha256": "d9ad339ce364b3d996543c41696fb276623192db9972032a46c45985d0471b68",
+      "bytes": 340256,
+      "snapshot_relpath": "inputs/climatology_20211112__20211112.rds"
+    },
+    {
+      "role": "climatology_20211221",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/predictions/20211221.rds",
+      "sha256": "6494b6d66b99826fe3d5b63e26cf1684e91a7e5799288fe5f80cfcebef035652",
+      "bytes": 375636,
+      "snapshot_relpath": "inputs/climatology_20211221__20211221.rds"
+    },
+    {
+      "role": "climatology_20220511",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/predictions/20220511.rds",
+      "sha256": "2ecbfba89eac79df4ba75c4eeedfe0a64d16f3edb56aacc77e0e08bb779bc475",
+      "bytes": 348868,
+      "snapshot_relpath": "inputs/climatology_20220511__20220511.rds"
+    },
+    {
+      "role": "climatology_20221225",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd/Evironmetrics----Corrected-3/artifacts/comment2_revision/external_baselines/predictions/20221225.rds",
+      "sha256": "cb0c4c4a8a178430d8abde16a654a311aee31e02d2f7a3ee16734f0e03d601ad",
+      "bytes": 356164,
+      "snapshot_relpath": "inputs/climatology_20221225__20221225.rds"
+    },
+    {
+      "role": "builder",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/fit_sources_r01/scripts/build_emos_nwm_multimodel.R",
+      "sha256": "40d9d63d814387b3ac3b62d1ab181ed22159e1505d1f58f11447824dfceb5dc3",
+      "bytes": 21771,
+      "snapshot_relpath": "reproduce/builder__build_emos_nwm_multimodel.R"
+    },
+    {
+      "role": "helpers",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/fit_sources_r01/R/environmetrics/emos_comparison_helpers.R",
+      "sha256": "d7fcc9d0542ebddca31b99b5dbc15cac2279be7e9dddc3fd0e940fe512bbd5f9",
+      "bytes": 12608,
+      "snapshot_relpath": "reproduce/helpers__emos_comparison_helpers.R"
+    },
+    {
+      "role": "original_TN_helpers",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/fit_sources_r01/scripts/build_comment2_external_baselines.R",
+      "sha256": "b8630dd9e553db17795bb5cb95655b593dfce2287a668476678f0ab2555cb483",
+      "bytes": 32006,
+      "snapshot_relpath": "reproduce/original_TN_helpers__build_comment2_external_baselines.R"
+    },
+    {
+      "role": "original_scoring_helpers",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/fit_sources_r01/R/environmetrics/no_refit_review_helpers.R",
+      "sha256": "cea8250b537127692a05f9d79cb992e486396bc44e5aafc40581f4952441a900",
+      "bytes": 7893,
+      "snapshot_relpath": "reproduce/original_scoring_helpers__no_refit_review_helpers.R"
+    },
+    {
+      "role": "nwm_inputs_manifest",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01/manifest.json",
+      "sha256": "212249256ddc6e167b6e468bad2ac3b6aacaa81a3f1fdec97e01993c2497bcf7",
+      "bytes": 3543,
+      "snapshot_relpath": "inputs/nwm_inputs_manifest__manifest.json"
+    },
+    {
+      "role": "nwm_preparation_config",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/nwm_preparation_sources_r01/preparation_config.json",
+      "sha256": "8aa51a183bfdde95b675bd4fdecc8c95c6c954d760bd2d81966c5737c3205cb0",
+      "bytes": 1270,
+      "snapshot_relpath": "inputs/nwm_preparation_config__preparation_config.json"
+    },
+    {
+      "role": "nwm_alignment_preflight",
+      "source_path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_comparison_20261208_r01/nwm_preflight/alignment_preflight.json",
+      "sha256": "636f2fccb09fed46f4557de42bdbdbe8baf2b057e64d485b2e2e82e268ea8326",
+      "bytes": 258659,
+      "snapshot_relpath": "inputs/nwm_alignment_preflight__alignment_preflight.json"
+    }
+  ],
+  "source_alignment_decision": {
+    "aggregation_scale": "reference_log_log1p_cms",
+    "alignment_preflight": {
+      "bytes": 258659,
+      "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_comparison_20261208_r01/nwm_preflight/alignment_preflight.json",
+      "sha256": "636f2fccb09fed46f4557de42bdbdbe8baf2b057e64d485b2e2e82e268ea8326"
+    },
+    "at_utc": "2026-12-09T01:40:14.953724+00:00",
+    "authorized_by": "explicit_user_reply",
+    "case_scope": "five_current_article_origins; new EMOS-NWM and EMOS-MULTI leads1to8",
+    "decision": "match_current_article_inputs_and_document_preprocessing",
+    "existing_Bayesian_and_GloFAS_EMOS_results_preserved": true,
+    "future_actual_UTC_input_study_unchanged": true,
+    "kind": "emos_input_alignment_decision",
+    "new_full_Bayesian_refits_authorized": false,
+    "new_small_EMOS_fits_authorized": 80,
+    "partial_last_day_bins": "explicit_reference_policy_only; retain actual counts; no complete_UTC_daily_claim",
+    "schema": 1,
+    "source_issue_hour_utc": 12,
+    "source_time_policy": "reference_date_only",
+    "user_reply": "Match current article inputs and document preprocessing"
+  },
+  "feature_rows_received": 8536,
+  "feature_rows_eligible": 8453,
+  "feature_rows_excluded_for_declared_missing_support": 83
+}

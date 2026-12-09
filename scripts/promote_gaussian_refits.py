@@ -660,8 +660,15 @@ def import_campaign(root, campaign):
         raise
 
 
-def check(root, check_tables=True):
-    active = json.loads((root / ACTIVE).read_text())
+def check(root, check_tables=True, *, authority=None, presentation_root=None):
+    """Validate a release, optionally against its bound historical presentation.
+
+    A successor can supply an explicit predecessor pointer and snapshots. The
+    scientific and Monte Carlo checks still use every original Gaussian file.
+    Without those arguments the current presentation must match this release.
+    """
+    active = authority if authority is not None else json.loads((root / ACTIVE).read_text())
+    presentation = root if presentation_root is None else Path(presentation_root)
     require(active["kind"] == "gaussian_correctness_refit" and active["schema"] == 1, "Unknown active scientific authority")
     base = root / active["bundle"]
     require(sha(base / "manifest.json") == active["manifest_sha256"], "Replacement manifest changed")
@@ -672,16 +679,16 @@ def check(root, check_tables=True):
     source = json.loads((base / "source_manifest.json").read_text())
     check_monte_carlo_bundle(base, source)
     for rel, expected in source["submitted_figure_sha256"].items():
-        require(sha(root / rel) == expected, "An unchanged submitted figure was altered: " + rel)
+        require(sha(presentation / rel) == expected, "An unchanged submitted figure was altered: " + rel)
     for rel in ("aggregate.csv", "by_origin_horizon.csv", "per_time.csv"):
         preserved(read(root / "artifacts/comment2_revision/external_baselines" / rel), read(base / "comparisons" / rel), rel)
     for p in (base / "diagnostics/results").glob("*.csv"):
         old = root / "artifacts/no_refit_revision/results" / p.name
         if old.exists():
             preserved(read(old), read(p), p.name)
-    require((root / "wileyNJD-APA.tex").read_bytes() == (base / "revised_wileyNJD-APA.tex").read_bytes(), "Current text differs from reviewed data-derived comparisons")
-    require((root / "appendices.tex").read_bytes() == (base / "revised_appendices.tex").read_bytes(), "Current appendix differs from reviewed Gaussian computation description")
-    require((root / "PUBLICATION_PACKAGE.json").read_bytes() == (base / "revised_PUBLICATION_PACKAGE.json").read_bytes(), "Publication display lineage is stale")
+    require((presentation / "wileyNJD-APA.tex").read_bytes() == (base / "revised_wileyNJD-APA.tex").read_bytes(), "Current text differs from reviewed data-derived comparisons")
+    require((presentation / "appendices.tex").read_bytes() == (base / "revised_appendices.tex").read_bytes(), "Current appendix differs from reviewed Gaussian computation description")
+    require((presentation / "PUBLICATION_PACKAGE.json").read_bytes() == (base / "revised_PUBLICATION_PACKAGE.json").read_bytes(), "Publication display lineage is stale")
     if check_tables:
         command([sys.executable, "scripts/compact_publication.py", "--root", root, "--check"], root)
     print("Gaussian article replacement verified: 15 runs; unchanged non-Gaussian scientific rows; portable scoring evidence; current tables.")

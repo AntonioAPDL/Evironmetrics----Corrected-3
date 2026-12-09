@@ -1,0 +1,488 @@
+{
+  "generator": "scripts/promote_emos_comparisons.py",
+  "generator_sha256": "f11ba7e21596c2bc1719357969df23b26a480eb7343f0d6022d245e72a76ed9c",
+  "input_sha256": "48a6cda25de36b6c9d2f990c5a352508afc3eb7575be377723cab052ecce5f70",
+  "methods_by_horizon": {
+    "28": [
+      "exAL-M-T1",
+      "RAW-GLOFAS",
+      "EMOS-GLOFAS",
+      "CLIM-SEASONAL"
+    ],
+    "8": [
+      "exAL-M-T1",
+      "RAW-GLOFAS",
+      "RAW-NWS",
+      "EMOS-GLOFAS",
+      "CLIM-SEASONAL",
+      "EMOS-NWM",
+      "EMOS-MULTI"
+    ]
+  },
+  "output_sha256": "e2212d2b8af496dc3952d5a365d96418d6b1abb96a8db5704f159b74dc1adac1",
+  "rates": [
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.29999999999999999",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.32500000000000001",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.45000000000000001",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.57499999999999996",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.90000000000000002",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.042857142857142858",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.43571428571428572",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.50714285714285712",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.6071428571428571",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.69999999999999996",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "CLIM-SEASONAL",
+      "rate_weak": "0.88571428571428568",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.14999999999999999",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.27500000000000002",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.52500000000000002",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.625",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.11428571428571428",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.25",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.45714285714285713",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.59999999999999998",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "EMOS-GLOFAS",
+      "rate_weak": "0.72857142857142854",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.050000000000000003",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.29999999999999999",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.5",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.67500000000000004",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-MULTI",
+      "rate_weak": "0.875",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.29999999999999999",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.375",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.47499999999999998",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.65000000000000002",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.69999999999999996",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "EMOS-NWM",
+      "rate_weak": "0.82499999999999996",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.17499999999999999",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.20000000000000001",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.20000000000000001",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.07857142857142857",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.10000000000000001",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.12142857142857143",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.18571428571428572",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.19285714285714287",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.29285714285714287",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "RAW-GLOFAS",
+      "rate_weak": "0.38571428571428573",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.5",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.59999999999999998",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.625",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.69999999999999996",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.72499999999999998",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.72499999999999998",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "RAW-NWS",
+      "rate_weak": "0.80000000000000004",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.074999999999999997",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.125",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.32500000000000001",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.375",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.55000000000000004",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.65000000000000002",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 8,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.80000000000000004",
+      "tau": 0.95
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.042857142857142858",
+      "tau": 0.05
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.085714285714285715",
+      "tau": 0.2
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.27142857142857141",
+      "tau": 0.35
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.47857142857142859",
+      "tau": 0.5
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.69999999999999996",
+      "tau": 0.65
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.82857142857142863",
+      "tau": 0.8
+    },
+    {
+      "horizon_days": 28,
+      "model_id": "exAL-M-T1",
+      "rate_weak": "0.91428571428571426",
+      "tau": 0.95
+    }
+  ],
+  "statistic": "rate_weak"
+}

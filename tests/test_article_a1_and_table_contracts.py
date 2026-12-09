@@ -214,8 +214,17 @@ class ArticleA1AndTableContractTests(unittest.TestCase):
 
         self.assertTrue((ROOT / "docs" / "latest_forecast_issue_contract.md").exists())
         article = (ROOT / "wileyNJD-APA.tex").read_text(encoding="utf-8")
-        self.assertScientificChecks(article, ['latest_issue', 'verification'])
-        self.assertConcepts(article, r'GloFAS issues daily forecasts|GloFAS.{0,30}daily', r'hourly NWS|NWS.{0,80}hourly', r'latest (?:available |hourly )?issuance', r'(?:target time and member|member and target)', r'aggregat')
+        authority = json.loads((ROOT / 'config/publication_authority.json').read_text())
+        if authority.get('kind') == 'emos_nwm_multimodel_extension':
+            # The archived issue-selection manifest remains historical evidence;
+            # it does not override the subsequently qualified native extraction.
+            self.assertScientificChecks(article, ['forecast_issuance', 'verification'])
+            self.assertConcepts(article, r'GloFAS issues daily forecasts|GloFAS.{0,30}daily', r'origin.date lead groups', r'transformed subdaily averages')
+            appendix = (ROOT / 'appendices.tex').read_text(encoding='utf-8')
+            self.assertConcepts(appendix, r'12\s*UTC', r'geometric average', r'origin date', r'eighth group', r'192', r'204', r'five three.hourly', r'13 hourly', r'rather than a complete daily group')
+        else:
+            self.assertScientificChecks(article, ['latest_issue', 'verification'])
+            self.assertConcepts(article, r'GloFAS issues daily forecasts|GloFAS.{0,30}daily', r'hourly NWS|NWS.{0,80}hourly', r'latest (?:available |hourly )?issuance', r'(?:target time and member|member and target)', r'aggregat')
         self.assertNotIn("weighted combination of prior forecasts", article)
 
     def test_reviewer1_overview_forecasting_emphasis_is_wired(self) -> None:

@@ -1,0 +1,91 @@
+{
+  "bundle": "artifacts/gaussian_refit_revision",
+  "compact_inputs": {
+    "aggregate": "artifacts/gaussian_refit_revision/comparisons/aggregate.csv",
+    "interval_cases": "artifacts/gaussian_refit_revision/diagnostics/results/intervals_per_case.csv",
+    "intervals": "artifacts/gaussian_refit_revision/diagnostics/results/interval_summary.csv",
+    "origin_scores": "artifacts/gaussian_refit_revision/comparisons/by_origin_horizon.csv",
+    "pooled_scores": "artifacts/gaussian_refit_revision/diagnostics/results/summary_pooled.csv"
+  },
+  "draw_counts": [
+    {
+      "cutoff": "20210123",
+      "model_id": "N-M-T0",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20210123",
+      "model_id": "N-M-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20210123",
+      "model_id": "N-U-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211112",
+      "model_id": "N-M-T0",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211112",
+      "model_id": "N-M-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211112",
+      "model_id": "N-U-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211221",
+      "model_id": "N-M-T0",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211221",
+      "model_id": "N-M-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20211221",
+      "model_id": "N-U-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20220511",
+      "model_id": "N-M-T0",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20220511",
+      "model_id": "N-M-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20220511",
+      "model_id": "N-U-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20221225",
+      "model_id": "N-M-T0",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20221225",
+      "model_id": "N-M-T1",
+      "n_values_nominal": 4096
+    },
+    {
+      "cutoff": "20221225",
+      "model_id": "N-U-T1",
+      "n_values_nominal": 4096
+    }
+  ],
+  "kind": "gaussian_correctness_refit",
+  "manifest_sha256": "72cb0b0761a62106d4bb7d4bd1ec8f660e03736fd0cfc53f519f926bf4122428",
+  "publication_manifest": "artifacts/gaussian_refit_revision/publication_manifest.csv",
+  "schema": 1
+}

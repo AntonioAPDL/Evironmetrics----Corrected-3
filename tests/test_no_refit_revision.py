@@ -34,6 +34,16 @@ class RevisionTests(unittest.TestCase):
                 if exc.errno != errno.EXDEV:
                     raise
                 shutil.copy2(ROOT/rel,dest)
+        # This fixture validates the historical release's complete presentation.
+        # The active article now has two additional EMOS reliability curves;
+        # reconstruct the historical global alias from its own retained image.
+        relative='Figures/manuscript/no_refit_quantile_reliability.png'
+        archived=ROOT/nrf.BASE/'results/no_refit_quantile_reliability.png'
+        if nrf.digest(archived) != release['files'][relative]:
+            raise ValueError('Retained historical reliability image does not match its release')
+        destination=cls.root/relative
+        destination.unlink()
+        shutil.copy2(archived,destination)
 
     @classmethod
     def tearDownClass(cls):
@@ -69,6 +79,10 @@ class RevisionTests(unittest.TestCase):
 
     def test_input_hash_tamper_rejected(self):
         self.mutation(nrf.BASE+'/results/scores_per_case.csv',lambda b:b+b'\n',
+                      'Revision hash changed',True)
+
+    def test_historical_reliability_image_tamper_rejected(self):
+        self.mutation('Figures/manuscript/no_refit_quantile_reliability.png',lambda b:b+b'changed',
                       'Revision hash changed',True)
 
     def test_dropped_case_rejected_without_hash_gate(self):

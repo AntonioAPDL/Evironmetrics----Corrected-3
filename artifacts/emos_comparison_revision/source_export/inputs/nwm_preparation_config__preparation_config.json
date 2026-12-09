@@ -1,0 +1,26 @@
+{
+  "cutoffs": [
+    "2021-01-23",
+    "2021-11-12",
+    "2021-12-21",
+    "2022-05-11",
+    "2022-12-25"
+  ],
+  "training_days": 365,
+  "time_policy": "reference_date_only",
+  "aggregation_scale": "reference_log_log1p_cms",
+  "allow_reference_partial_day8": true,
+  "source_archive": "/data/muscat_data/jaguir26/project1_ucsc_phd/data/recovery_bootstrap/muscat_backup_20260406/results.pkl",
+  "source_archive_sha256": "34bf8c085190afcde6afd71a70f2644eb904f923a42d48f624cf86b94159b947",
+  "output": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01",
+  "selection_authorization": "User explicitly selected matching current article inputs with documented preprocessing; actual12UTC retained inmetadata.",
+  "source_bindings": {
+    "prepare_emos_nwm_features.py": "a845dc2ff651b740cce90571cae2015e5b234ac59805a8b8e628485f342adc1b",
+    "origin_bundle_nwm.py": "603e72cca0e5a5edbdccfded2ae6724c07e0fdaa075af6d65ed5668937549d41"
+  },
+  "fitting_executed": false,
+  "preflight_evidence": {
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_comparison_20261208_r01/nwm_preflight/alignment_preflight.json",
+    "sha256": "636f2fccb09fed46f4557de42bdbdbe8baf2b057e64d485b2e2e82e268ea8326"
+  }
+}

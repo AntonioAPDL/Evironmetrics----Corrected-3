@@ -5,6 +5,7 @@ writing quality or require a particular sentence; that requires a reading pass.
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -182,6 +183,9 @@ SCIENTIFIC_CONCEPTS = {
     'data_roles': (r'USGS', r'target', r'retrospective', r'discrepanc', r'forecast product', r'covariate'),
     'transfer_inputs': (r'precipitation', r'soil moisture|soil.moisture', r'climate.index', r'transfer'),
     'latest_issue': (r'latest|most recent', r'issu', r'daily', r'member', r'GloFAS', r'NWS'),
+    'forecast_issuance': (r'GloFAS', r'issues daily|daily forecast', r'NWM|National Water Model',
+                          r'origin.date lead groups', r'transformed subdaily averages|subdaily.{0,30}transform',
+                          r'indexing', r'temporal support'),
     'historical_interpretation': (r'historical', r'interpret', r'quantile', r'contrasting|dry|wet'),
     'table_estimands': (r'posterior means', r'posterior medians', r'credible intervals', r'skewness', r'scale parameters'),
     'uncertainty_estimands': (r'fitted quantile|quantile.location', r'credible', r'predictive distribution', r'predictive interval|predictive envelope'),
@@ -207,16 +211,18 @@ def publication_views(article_root: Path) -> dict[str, str]:
 def publication_checks(article_root: Path) -> list[tuple[str, bool, str]]:
     """Check exposition and retained appendix details in their actual scopes."""
     views = publication_views(article_root)
-    return publication_text_checks(views['main'], views['appendix'])
+    pointer = Path(article_root) / 'config/publication_authority.json'
+    qualified_nwm = (pointer.is_file() and json.loads(pointer.read_text()).get('kind') == 'emos_nwm_multimodel_extension')
+    return publication_text_checks(views['main'], views['appendix'], qualified_nwm=qualified_nwm)
 
 
-def publication_text_checks(main: str, appendix: str) -> list[tuple[str, bool, str]]:
+def publication_text_checks(main: str, appendix: str, *, qualified_nwm=False) -> list[tuple[str, bool, str]]:
     """Keep body exposition and appendix retention separately testable."""
     views = {'main': main, 'appendix': appendix, 'union': main + '\n' + appendix}
     checks = structure_checks(views['main'], views['appendix'])
     main_names = ['variants', 'scores', 'synthesis', 'origin_design', 'verification',
                   'likelihood', 'climate_covariates', 'data_roles', 'transfer_inputs',
-                  'latest_issue', 'uncertainty_estimands', 'prior_weighting']
+                  'forecast_issuance' if qualified_nwm else 'latest_issue', 'uncertainty_estimands', 'prior_weighting']
     checks += [('main:' + name, ok, detail)
                for name, ok, detail in scientific_checks(views['main'], main_names)]
     checks += [('package:' + name, ok, detail)
@@ -229,4 +235,8 @@ def publication_text_checks(main: str, appendix: str) -> list[tuple[str, bool, s
                 'explicit generalized inverse-Gaussian convention'),
                ('appendix:vb_computation', has_concepts(views['appendix'], r'variational', r'converg', r'Laplace', r'Delta'),
                 'variational updates, convergence and joint Laplace–Delta approximation')]
+    if qualified_nwm:
+        checks.append(('appendix:nwm_temporal_support',
+                       has_concepts(appendix, r'12\s*UTC', r'geometric', r'origin date', r'eighth group', r'192', r'204', r'partial|rather than a complete'),
+                       '12 UTC cycle, origin-date groups, geometric transformed averaging and partial final-group support'))
     return checks

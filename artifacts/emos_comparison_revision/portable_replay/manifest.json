@@ -1,0 +1,44 @@
+{
+  "kind": "EMOS_portable_fit_replay_source_freeze",
+  "schema": 1,
+  "created_utc": "2026-12-09T01:48:02.055516+00:00",
+  "source_files": {
+    "scripts/build_emos_nwm_multimodel.R": {
+      "sha256": "4ed80c8fb203b6fb7daa66afb5ed92b2d6ccc0fd2b0ab57dc30959451bff6705",
+      "bytes": 26979
+    },
+    "R/environmetrics/emos_comparison_helpers.R": {
+      "sha256": "d7fcc9d0542ebddca31b99b5dbc15cac2279be7e9dddc3fd0e940fe512bbd5f9",
+      "bytes": 12608
+    },
+    "scripts/build_comment2_external_baselines.R": {
+      "sha256": "b8630dd9e553db17795bb5cb95655b593dfce2287a668476678f0ab2555cb483",
+      "bytes": 32006
+    },
+    "R/environmetrics/no_refit_review_helpers.R": {
+      "sha256": "cea8250b537127692a05f9d79cb992e486396bc44e5aafc40581f4952441a900",
+      "bytes": 7893
+    },
+    "config/emos_nwm_multimodel_20261208.json": {
+      "sha256": "999ada8deb1bea7af6eb11884ea84dc3211056d79fb2a1405dae49d460645361",
+      "bytes": 1868
+    }
+  },
+  "original_execution_sources_preserved": true,
+  "original_export_source_manifest_sha256": "703a4b33ec23eb181facffb0ad30f49ae72d65d382b8291d548153685c7d50b8",
+  "original_export_checksums_sha256": "60d8b9b7de267aed1079d80fa1b84ba87cef1d0a21dc101e6c905ae537eeea61",
+  "original_execution_repeated": false,
+  "preflight": {
+    "status": "preflight_passed",
+    "source_mode": "portable_role_resolved_snapshots",
+    "eligible_fits": 80,
+    "minimum_training_cases": 162,
+    "source_hashes_verified": 21,
+    "fits_started": 0,
+    "output_written": false
+  },
+  "preflight_sha256": "56de68e736ce373e9dcba8b0d2b675125a1eb0c8551e146d80d1622b948301c6",
+  "validation_command": "Rscript --vanilla portable_replay/scripts/build_emos_nwm_multimodel.R --replay-bundle SOURCE_EXPORT --validate-only",
+  "fit_command": "Rscript --vanilla portable_replay/scripts/build_emos_nwm_multimodel.R --replay-bundle SOURCE_EXPORT --output-root NEW_EMPTY_OUTPUT",
+  "role_resolution": "All snapshot roles resolve inside the supplied source_export after hash and byte checks; original absolute source paths are provenance only. Original statistical helper bytes must match."
+}

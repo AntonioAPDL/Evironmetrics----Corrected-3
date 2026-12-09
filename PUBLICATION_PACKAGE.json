@@ -39,6 +39,12 @@
       "id": "gaussian_full_history_authority",
       "note": "Current 45-row authority with fifteen corrected Gaussian fits; previous scientific bundles are retained as historical evidence.",
       "path": "artifacts/gaussian_refit_revision/publication_manifest.csv"
+    },
+    {
+      "disposition": "repository",
+      "id": "emos_nwm_multimodel_extension",
+      "note": "Eighty lead-specific fits add NWM and multimodel EMOS; predecessor results are preserved.",
+      "path": "artifacts/emos_comparison_revision/acceptance.json"
     }
   ],
   "documents": {
@@ -257,7 +263,7 @@
       "path": "tables/compact_publication/main_aggregate.tex",
       "scope": "main",
       "sources": [
-        "artifacts/gaussian_refit_revision/comparisons/aggregate.csv"
+        "artifacts/emos_comparison_revision/comparisons/aggregate.csv"
       ]
     },
     {
@@ -279,7 +285,7 @@
       "path": "tables/compact_publication/main_calibration.tex",
       "scope": "main",
       "sources": [
-        "artifacts/gaussian_refit_revision/diagnostics/results/interval_summary.csv"
+        "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv"
       ]
     },
     {
@@ -290,7 +296,7 @@
       "path": "tables/compact_publication/si_origin_crps.tex",
       "scope": "appendix",
       "sources": [
-        "artifacts/gaussian_refit_revision/comparisons/by_origin_horizon.csv"
+        "artifacts/emos_comparison_revision/comparisons/by_origin_horizon.csv"
       ]
     },
     {
@@ -323,7 +329,7 @@
       "path": "tables/compact_publication/si_exact_score_sensitivity.tex",
       "scope": "appendix",
       "sources": [
-        "artifacts/gaussian_refit_revision/diagnostics/results/summary_pooled.csv"
+        "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv"
       ]
     },
     {
@@ -334,7 +340,7 @@
       "path": "tables/compact_publication/si_discharge_score.tex",
       "scope": "appendix",
       "sources": [
-        "artifacts/gaussian_refit_revision/diagnostics/results/summary_pooled.csv"
+        "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv"
       ]
     },
     {
@@ -345,7 +351,7 @@
       "path": "tables/compact_publication/si_origin_coverage.tex",
       "scope": "appendix",
       "sources": [
-        "artifacts/gaussian_refit_revision/diagnostics/results/interval_summary.csv"
+        "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv"
       ]
     },
     {
@@ -394,7 +400,7 @@
       "path": "Figures/manuscript/no_refit_quantile_reliability.png",
       "scope": "main",
       "sources": [
-        "artifacts/no_refit_revision/results/no_refit_quantile_reliability.png"
+        "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv"
       ]
     },
     {
@@ -467,6 +473,17 @@
         "artifacts/predictive_synthesis_figures/inputs/20220511/glofas_post_adapter.csv",
         "artifacts/predictive_synthesis_figures/inputs/20220511/nws_post_adapter.csv",
         "artifacts/predictive_synthesis_figures/inputs/20220511/retros_post_adapter.csv"
+      ]
+    },
+    {
+      "document": "main",
+      "id": "si_eight_day_quantile_loss",
+      "kind": "table",
+      "label": "tab:eight_day_quantile_loss",
+      "path": "tables/compact_publication/si_eight_day_quantile_loss.tex",
+      "scope": "appendix",
+      "sources": [
+        "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv"
       ]
     }
   ]

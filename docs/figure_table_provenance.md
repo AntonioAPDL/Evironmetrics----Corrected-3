@@ -1,3 +1,27 @@
+Current EMOS comparison revision (December 8, 2026)
+-------------------------------------------------
+
+`config/publication_authority.json` now selects the additive
+`artifacts/emos_comparison_revision/` authority. Aggregate, per-origin,
+interval, exact-score and discharge-score tables retain all previous method
+values and add NWM and multimodel EMOS for eight days only. The new appendix
+quantile-loss table covers all 16 methods on the same 40 eight-day cases.
+The existing four-method 28-day quantile-loss table is unchanged. The
+reliability figure uses the merged calibration summary, with the two new
+curves present only in the eight-day panel. All other submitted figures retain
+their parent hashes.
+
+The new authority checks 80 parameter vectors, all training cases and 160,000
+saved predictive-grid values, independently reconstructing scores, interval
+events, quantile losses and reliability. The complete Gaussian parent proof
+and historical presentation snapshots remain required. Source-cycle and NWM
+aggregation details are in Appendix A and
+`docs/latest_forecast_issue_contract.md`. Replay commands and result
+interpretation are in `docs/emos_comparison_revision.txt`.
+
+The entries below preserve earlier asset provenance and historical identities;
+they do not override the active publication-authority pointer.
+
 # Figure and Table Provenance Inventory
 
 ## Scope

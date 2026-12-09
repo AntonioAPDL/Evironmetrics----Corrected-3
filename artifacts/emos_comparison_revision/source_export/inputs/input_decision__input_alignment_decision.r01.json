@@ -1,0 +1,22 @@
+{
+  "aggregation_scale": "reference_log_log1p_cms",
+  "alignment_preflight": {
+    "bytes": 258659,
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_comparison_20261208_r01/nwm_preflight/alignment_preflight.json",
+    "sha256": "636f2fccb09fed46f4557de42bdbdbe8baf2b057e64d485b2e2e82e268ea8326"
+  },
+  "at_utc": "2026-12-09T01:40:14.953724+00:00",
+  "authorized_by": "explicit_user_reply",
+  "case_scope": "five_current_article_origins; new EMOS-NWM and EMOS-MULTI leads1to8",
+  "decision": "match_current_article_inputs_and_document_preprocessing",
+  "existing_Bayesian_and_GloFAS_EMOS_results_preserved": true,
+  "future_actual_UTC_input_study_unchanged": true,
+  "kind": "emos_input_alignment_decision",
+  "new_full_Bayesian_refits_authorized": false,
+  "new_small_EMOS_fits_authorized": 80,
+  "partial_last_day_bins": "explicit_reference_policy_only; retain actual counts; no complete_UTC_daily_claim",
+  "schema": 1,
+  "source_issue_hour_utc": 12,
+  "source_time_policy": "reference_date_only",
+  "user_reply": "Match current article inputs and document preprocessing"
+}
