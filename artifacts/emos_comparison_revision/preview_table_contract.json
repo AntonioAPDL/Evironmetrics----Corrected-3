@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "artifacts/emos_comparison_revision/comparisons/aggregate.csv": "b63a8ac320926f85e1cbe1413cb112bea88c2693fb3ad3b15b9682578b65044f",
+    "artifacts/emos_comparison_revision/comparisons/by_origin_horizon.csv": "343a2da507a267483c8648f7a5b513588289c6eabd7fd6fc8c291bdbd1557fde",
+    "artifacts/emos_comparison_revision/diagnostics/results/calibration_summary.csv": "48a6cda25de36b6c9d2f990c5a352508afc3eb7575be377723cab052ecce5f70",
+    "artifacts/emos_comparison_revision/diagnostics/results/interval_summary.csv": "d9572ba023aa4400a07e294054a08fc3442941f36059751ab3a7a9e4de6a3a25",
+    "artifacts/emos_comparison_revision/diagnostics/results/intervals_per_case.csv": "df0848ba995bde3310654bee32668b1611ed892e1d287ccecf98a9d14ff107c1",
+    "artifacts/emos_comparison_revision/diagnostics/results/summary_pooled.csv": "74662e564fd21cfdc26777ab4a6a23a55e950e1a1af3c299227bf2a2b4cbf092"
+  },
+  "outputs": {
+    "tables/compact_publication/main_aggregate.tex": "f162f6612f4ff2a1d73ba14694b587880bd5baec0e2b04b90299489fa2bfb15d",
+    "tables/compact_publication/main_calibration.tex": "d9297d2f3a21f0a37d190e119ed3f165d3d9e179da90444745c8cf79608d102e",
+    "tables/compact_publication/main_quantile_loss.tex": "7c1a3c228a745a4c1770eac7f3aa70b7333395b6ef750b2c4deacfbdd667a5b7",
+    "tables/compact_publication/si_component_comparison.tex": "e30b9dd76cfe68320f8128a4d9bd746747a8c4addd43b1db4e86f9494351e266",
+    "tables/compact_publication/si_discharge_score.tex": "64a4acd98cfd267d3a91e8a723b2efb9dfe7edf8e1f1b0bea5b43066305699c8",
+    "tables/compact_publication/si_eight_day_quantile_loss.tex": "817b01bd8611399c55756caaf447801134ef54c4e3aa14f16ff274ed46740a51",
+    "tables/compact_publication/si_exact_score_sensitivity.tex": "4260e2b42584ff882f92ebfa4732b13ebe99f595e7eb12cd56005bd5f3c04bf4",
+    "tables/compact_publication/si_origin_coverage.tex": "f8380bc50d35c2bf0749f3804369d580492b964ec6fc93e9dd654fd1e9858828",
+    "tables/compact_publication/si_origin_crps.tex": "e35597cce7dd5fd884bfb9423a6d5cc96a6a4fc1ac1f195cf1a867e3ac9b3382",
+    "tables/compact_publication/si_quantile_loss.tex": "ce21351a8de288d20e3df4c769bda7ec5379bb7b2674d69b853dd680865c289d"
+  },
+  "status": "review_preview_before_authority_activation"
+}

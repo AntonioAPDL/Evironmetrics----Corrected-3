@@ -29,6 +29,9 @@ ORIGIN_LABELS = ("Jan 2021", "Nov 2021", "Dec 2021", "May 2022", "Dec 2022")
 METHODS = ("N-U-T1", "N-M-T0", "N-M-T1", "AL-U-T1", "AL-M-T0", "AL-M-T1",
            "exAL-U-T1", "exAL-M-T0", "exAL-M-T1", "RAW-GLOFAS", "RAW-NWS",
            "CLIM-SEASONAL", "PERSISTENCE", "EMOS-GLOFAS")
+EMOS_METHODS = ("EMOS-NWM", "EMOS-MULTI")
+ALL_METHODS = METHODS + EMOS_METHODS
+EIGHT_DAY_ONLY = {"RAW-NWS", *EMOS_METHODS}
 QUANTILE_METHODS = ("AL-M-T1", "AL-U-T1", "exAL-M-T1", "exAL-U-T1")
 TAUS = (.05, .20, .35, .50, .65, .80, .95)
 COMPONENTS = ("RAW-GLOFAS", "RAW-NWS", "exAL-M-T1 (full)",
@@ -36,7 +39,8 @@ COMPONENTS = ("RAW-GLOFAS", "RAW-NWS", "exAL-M-T1 (full)",
               "exAL-M-T1-noH2", "exAL-M-T1-noH3")
 DISPLAY = {"RAW-GLOFAS": "GloFAS", "RAW-NWS": "NWS",
            "CLIM-SEASONAL": "Seasonal climatology", "PERSISTENCE": "Persistence",
-           "EMOS-GLOFAS": "GloFAS EMOS"}
+           "EMOS-GLOFAS": "GloFAS EMOS", "EMOS-NWM": "NWM EMOS",
+           "EMOS-MULTI": "Multimodel EMOS"}
 INPUTS = {
     "aggregate": "artifacts/comment2_revision/external_baselines/aggregate.csv",
     "origin_scores": "artifacts/comment2_revision/external_baselines/by_origin_horizon.csv",
@@ -92,8 +96,9 @@ def keyed(rows, key, expected=None, name="input"):
     return result
 
 
-def model_horizon_keys():
-    return {(m, h) for m in METHODS for h in (28, 8) if (m, h) != ("RAW-NWS", 28)}
+def model_horizon_keys(methods=METHODS):
+    return {(m, h) for m in methods for h in (28, 8)
+            if not (m in EIGHT_DAY_ONLY and h == 28)}
 
 
 def validate_fit_groups(fits, runs):
@@ -125,13 +130,17 @@ def effective_inputs(root: Path):
     pointer = root / "config/publication_authority.json"
     if pointer.is_file():
         active = json.loads(pointer.read_text())
-        require(active.get("schema") == 1 and active.get("kind") == "gaussian_correctness_refit", "Unknown current publication authority")
+        require(active.get("schema") == 1 and active.get("kind") in
+                ("gaussian_correctness_refit", "emos_nwm_multimodel_extension"), "Unknown current publication authority")
         bundle = root / active["bundle"]
         require(bundle.resolve().is_relative_to(root.resolve()), "Publication authority escapes article")
         require(digest((bundle / "manifest.json").read_bytes()) == active["manifest_sha256"], "Current authority manifest changed")
         manifest = json.loads((bundle / "manifest.json").read_text())
         require(manifest.get("status") == "validated", "Current publication inputs are not validated")
-        require(set(active["compact_inputs"]) == {"aggregate", "origin_scores", "pooled_scores", "intervals", "interval_cases"}, "Unexpected replacement scope")
+        expected = {"aggregate", "origin_scores", "pooled_scores", "intervals", "interval_cases"}
+        if active["kind"] == "emos_nwm_multimodel_extension":
+            expected.add("calibration")
+        require(set(active["compact_inputs"]) == expected, "Unexpected replacement scope")
         for name, rel in active["compact_inputs"].items():
             path = root / rel
             require(path.resolve().is_relative_to(bundle.resolve()), "Replacement input escapes validated bundle")
@@ -141,13 +150,21 @@ def effective_inputs(root: Path):
     return result
 
 
-def load(root: Path, refresh_sources=False):
+def load(root: Path, refresh_sources=False, *, preview_inputs=None):
     """Load and validate every required scientific key before rendering outputs."""
-    inputs = effective_inputs(root)
+    if preview_inputs is None:
+        inputs = effective_inputs(root)
+    else:
+        require(refresh_sources and set(preview_inputs) == {"aggregate","origin_scores","pooled_scores","intervals","interval_cases","calibration"},
+                "Prepared table preview requires an explicit complete input mapping")
+        require(all((root / rel).resolve().is_relative_to((root / "artifacts/emos_comparison_revision").resolve()) for rel in preview_inputs.values()),
+                "Prepared table preview escapes its candidate release")
+        inputs = dict(INPUTS,**preview_inputs)
     raw = {name: (root / rel).read_bytes() for name, rel in inputs.items()}
     data = {name: list(csv.DictReader(io.StringIO(blob.decode("utf-8-sig"))))
             for name, blob in raw.items()}
-    mh = model_horizon_keys()
+    methods = ALL_METHODS if "calibration" in inputs else METHODS
+    mh = model_horizon_keys(methods)
     aggregate = keyed(data["aggregate"], lambda r: (r["model"], int(r["horizon_days"])), mh, "aggregate")
     origins = keyed(data["origin_scores"], lambda r: (iso(r["cutoff_date"]), r["model"], int(r["horizon_days"])),
                     {(o, m, h) for o in ORIGINS for m, h in mh}, "origin score")
@@ -258,7 +275,15 @@ def load(root: Path, refresh_sources=False):
             counts = sorted({int(r["n_values_nominal"]) for r in entries if r["model_id"] == m})
             require(counts and min(counts) > 1, "Invalid replacement draw count")
             draw_counts[m] = str(counts[0]) if len(counts) == 1 else (str(min(counts)) + "--" + str(max(counts)))
-    return dict(raw=raw, inputs=inputs, draw_counts=draw_counts, aggregate=aggregate, origins=origins, components=components,
+    calibration = {}
+    if "calibration" in data:
+        calibration = keyed(data["calibration"], lambda r: (r["score_scale"], r["origin_or_pool"], r["model_id"], int(r["horizon_days"]), number(r["tau"])), name="calibration")
+        expected = {("log1p_cms", "POOL", m, 8, t) for m in methods for t in TAUS}
+        require(expected <= set(calibration), "Incomplete eight-day benchmark check losses")
+        for key in expected:
+            r = calibration[key]
+            require(int(r["n_valid"]) == 40 and number(r["mean_check_loss"]) >= 0, "Invalid eight-day benchmark check loss")
+    return dict(raw=raw, inputs=inputs, methods=methods, calibration=calibration, draw_counts=draw_counts, aggregate=aggregate, origins=origins, components=components,
                 pooled_losses=pooled_losses, origin_losses=origin_losses, scores=scores,
                 intervals=intervals, fits=fits, runs=runs, forecasts=forecasts)
 
@@ -336,9 +361,11 @@ def aggregate_extrema(aggregate):
 
 def render_tables(data):
     result = {}
+    methods = data.get("methods", METHODS)
+    emos_note = " NWM EMOS and multimodel EMOS are assessed only over the common eight-day horizon." if any(m in methods for m in EMOS_METHODS) else ""
     body = row("Method", "28-day CRPS", "28-day CRPSS", "8-day CRPS", "8-day CRPSS") + "\\hline\n"
     best = aggregate_extrema(data["aggregate"])
-    for m in METHODS:
+    for m in methods:
         cells = [display(m)]
         for h in (28, 8):
             r = data["aggregate"].get((m, h))
@@ -346,7 +373,7 @@ def render_tables(data):
                          for k in ("mean_crps", "crpss"))
         body += row(*cells)
     result["main_aggregate.tex"] = table("Mean forecast CRPS and skill relative to seasonal climatology across five origins.", "tab:external_benchmarks", "lrrrr", body,
-        SCALE_NOTE + " CRPS denotes the continuous ranked probability score; lower values are better. CRPSS is one minus the ratio of pooled mean CRPS to the matching climatology mean; higher values are better. Bold indicates the lowest CRPS or highest CRPSS in each column. Means use 140 daily cases at leads 1--28 and 40 at leads 1--8. NWS has eight daily leads. Scores use quantile-grid integration. " + MODEL_NOTE)
+        SCALE_NOTE + " CRPS denotes the continuous ranked probability score; lower values are better. CRPSS is one minus the ratio of pooled mean CRPS to the matching climatology mean; higher values are better. Bold indicates the lowest CRPS or highest CRPSS in each column. Means use 140 daily cases at leads 1--28 and 40 at leads 1--8. NWS has eight daily leads. Scores use quantile-grid integration. " + MODEL_NOTE + emos_note)
     body = row("Method", *(f"${t:.2f}$" for t in TAUS)) + "\\hline\n"
     best = {t: best_value(data["pooled_losses"][m, t] for m in QUANTILE_METHODS) for t in TAUS}
     for m in QUANTILE_METHODS:
@@ -355,7 +382,7 @@ def render_tables(data):
         "Columns are target probabilities; each entry averages 140 archived daily losses. Lower values are better; bold marks the minimum in each column. " + SCALE_NOTE + " " + MODEL_NOTE)
     body = row("Method", r"\multicolumn{3}{c}{28 days}", r"\multicolumn{3}{c}{8 days}")
     body += row("", "Covered", "Width", "Interval score", "Covered", "Width", "Interval score") + "\\hline\n"
-    calibration_methods = ("exAL-M-T1", "AL-M-T1", "exAL-U-T1", "AL-U-T1", "RAW-GLOFAS", "RAW-NWS", "CLIM-SEASONAL", "PERSISTENCE", "EMOS-GLOFAS")
+    calibration_methods = ("exAL-M-T1", "AL-M-T1", "exAL-U-T1", "AL-U-T1", "RAW-GLOFAS", "RAW-NWS", "CLIM-SEASONAL", "PERSISTENCE", "EMOS-GLOFAS") + tuple(m for m in EMOS_METHODS if m in methods)
     best = {h: best_value(data["intervals"]["log1p_cms", "POOL", m, h]["mean_interval_score"]
                           for m in calibration_methods if ("log1p_cms", "POOL", m, h) in data["intervals"])
             for h in (28, 8)}
@@ -370,23 +397,23 @@ def render_tables(data):
     body = row("Method", *ORIGIN_LABELS) + "\\hline\n"
     for h in (28, 8):
         body += panel(h, 6)
-        best = {o: best_value(data["origins"][o, m, h]["mean_crps"] for m in METHODS
+        best = {o: best_value(data["origins"][o, m, h]["mean_crps"] for m in methods
                               if (o, m, h) in data["origins"]) for o in ORIGINS}
-        for m in METHODS:
-            if (m, h) == ("RAW-NWS", 28):
+        for m in methods:
+            if m in EIGHT_DAY_ONLY and h == 28:
                 continue
             body += row(display(m), *(best_cell(data["origins"][o, m, h]["mean_crps"], best[o]) for o in ORIGINS))
         if h == 28:
             body += "\\hline\n"
     result["si_origin_crps.tex"] = table("Mean quantile-grid CRPS by forecast origin and horizon.", "tab:crps_all_origins", "lrrrrr", body,
-        SCALE_NOTE + " Each entry averages the stated number of daily leads. Bold marks the lowest CRPS in each origin column within each horizon. Origins are January 23, November 12 and December 21, 2021, and May 11 and December 25, 2022. NWS has only eight daily leads. " + MODEL_NOTE)
+        SCALE_NOTE + " Each entry averages the stated number of daily leads. Bold marks the lowest CRPS in each origin column within each horizon. Origins are January 23, November 12 and December 21, 2021, and May 11 and December 25, 2022. NWS has only eight daily leads. " + MODEL_NOTE + emos_note)
     body = row("Method", *ORIGIN_LABELS) + "\\hline\n"
     for h in (28, 8):
         body += panel(h, 6)
         best = {o: best_value(data["components"][o, m, h]["mean_crps"] for m in COMPONENTS
                               if (o, m, h) in data["components"]) for o in ORIGINS}
         for m in COMPONENTS:
-            if (m, h) == ("RAW-NWS", 28):
+            if m in EIGHT_DAY_ONLY and h == 28:
                 continue
             body += row(display(m), *(best_cell(data["components"][o, m, h]["mean_crps"], best[o]) for o in ORIGINS))
         if h == 28:
@@ -402,16 +429,25 @@ def render_tables(data):
             body += row(m, *(best_cell(data["origin_losses"][o, m, t], best[t]) for t in TAUS))
     result["si_quantile_loss.tex"] = table("Mean daily quantile check loss by forecast origin and probability.", "tab:quantile_check_loss", "lrrrrrrr", body,
         "Each entry averages 28 archived daily losses at the column probability. Bold marks the lowest loss at each probability within each origin. " + SCALE_NOTE + " " + MODEL_NOTE)
+    if data.get("calibration"):
+        compared = methods
+        losses = {(m, t): data["calibration"]["log1p_cms", "POOL", m, 8, t]["mean_check_loss"] for m in compared for t in TAUS}
+        best = {t: best_value(losses[m, t] for m in compared) for t in TAUS}
+        body = row("Method", *(f"${t:.2f}$" for t in TAUS)) + "\\hline\n"
+        for m in compared:
+            body += row(display(m), *(best_cell(losses[m, t], best[t]) for t in TAUS))
+        result["si_eight_day_quantile_loss.tex"] = table("Mean quantile check loss over the common eight-day horizon.", "tab:eight_day_quantile_loss", "lrrrrrrr", body,
+            "Each entry averages 40 daily cases across the five origins. Columns are target probabilities; lower values are better and bold marks the minimum in each column. Predictive quantiles follow the distribution-specific numerical conventions in Appendix~\\ref{app:numericalprediction}. " + SCALE_NOTE + " " + MODEL_NOTE)
     body = row("Method", "Exact CRPS", "CRPSS", "Adjusted CRPS") + "\\hline\n"
     for h in (28, 8):
         body += panel(h, 4)
         fields = (("mean_exact_ecdf_crps", "min"), ("ecdf_crpss", "max"),
                   ("mean_iid_adjusted_crps", "min"))
-        best = {field: best_value((data["scores"]["log1p_cms", m, h][field] for m in METHODS
+        best = {field: best_value((data["scores"]["log1p_cms", m, h][field] for m in methods
                                    if ("log1p_cms", m, h) in data["scores"]), direction)
                 for field, direction in fields}
-        for m in METHODS:
-            if (m, h) == ("RAW-NWS", 28):
+        for m in methods:
+            if m in EIGHT_DAY_ONLY and h == 28:
                 continue
             r = data["scores"]["log1p_cms", m, h]
             body += row(display(m), *(best_cell(r[field], best[field]) for field, _ in fields))
@@ -422,10 +458,10 @@ def render_tables(data):
     result["si_exact_score_sensitivity.tex"] = table("Exact empirical-distribution scores and independent-draw sensitivity.", "tab:exact_score_sensitivity", "lrrr", body,
         SCALE_NOTE + " Exact CRPS gives equal weight to each predictive sample or grid value; CRPSS uses the matching exact climatology score. Bold marks the lowest score or highest CRPSS in each horizon among applicable entries. Means pool 140 or 40 cases. Adjusted CRPS applies the pairwise correction for independent, identically distributed predictive draws. Independence of physical ensemble members is a sensitivity assumption. Counts are 2,000 for AL/exAL, " + gaussian_counts + ", 51 for GloFAS and seven for NWS. The adjustment is inapplicable to deterministic climatology and EMOS grids and to persistence; dashes denote this inapplicability. Adjusted skill is not reported. " + MODEL_NOTE)
     body = row("Method", "28-day CRPS", "28-day CRPSS", "8-day CRPS", "8-day CRPSS") + "\\hline\n"
-    best = {(h, field): best_value((data["scores"]["discharge_cms", m, h][field] for m in METHODS
+    best = {(h, field): best_value((data["scores"]["discharge_cms", m, h][field] for m in methods
                                     if ("discharge_cms", m, h) in data["scores"]), direction)
             for h in (28, 8) for field, direction in (("mean_exact_ecdf_crps", "min"), ("ecdf_crpss", "max"))}
-    for m in METHODS:
+    for m in methods:
         cells = [display(m)]
         for h in (28, 8):
             r = data["scores"].get(("discharge_cms", m, h))
@@ -436,8 +472,8 @@ def render_tables(data):
     body = row("Method", *ORIGIN_LABELS) + "\\hline\n"
     for h in (28, 8):
         body += panel(h, 6)
-        for m in METHODS:
-            if (m, h) == ("RAW-NWS", 28):
+        for m in methods:
+            if m in EIGHT_DAY_ONLY and h == 28:
                 continue
             cells = [display(m)]
             for o in ORIGINS:
@@ -475,9 +511,9 @@ def generate(root: Path, refresh_sources=False):
         "scope": "Presentation of archived summaries; no fits, predictive-cache reads, new draws or forecast scoring.",
         "source_files": {rel: {"sha256": digest(data["raw"][name]), "rows": len(list(csv.DictReader(io.StringIO(data["raw"][name].decode("utf-8-sig")))))} for name, rel in data["inputs"].items()},
         "outputs": {rel: {"sha256": digest(blob)} for rel, blob in outputs.items()},
-        "key_counts": {"aggregate_method_horizon": 27, "origin_method_horizon": 135, "component_origin_horizon": 75,
+        "key_counts": {"aggregate_method_horizon": len(data["aggregate"]), "origin_method_horizon": len(data["origins"]), "component_origin_horizon": 75,
                        "daily_check_loss": 3920, "pooled_quantile_loss": 28, "origin_quantile_loss": 140,
-                       "exact_score_scale_method_horizon": 54, "interval_scale_origin_method_horizon": 324,
+                       "exact_score_scale_method_horizon": len(data["scores"]), "interval_scale_origin_method_horizon": len(data["intervals"]),
                        "fits": 400, "runs": 70, "forecast_rows_per_origin": 47},
         "output_ownership": "Compact tables and scientific_records.json only; no figure outputs.",
         "predictive_figure_owner": {

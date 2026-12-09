@@ -1,0 +1,112 @@
+NWM AND MULTIMODEL EMOS COMPARISONS
+
+Scope
+-----
+The current publication authority adds EMOS-NWM and EMOS-MULTI over leads 1--8
+at the five existing origins. All Bayesian, raw-product, climatology, persistence
+and GloFAS EMOS results are preserved. No Bayesian refitting is included.
+The source workflow is AntonioAPDL/Project1, with the plan and execution record
+under docs/emos_nwm_multimodel_20261208/.
+
+Inputs and statistical definition
+--------------------------------
+The owner explicitly chose the same NWM inputs as the existing article, with
+exact preprocessing documented in Appendix A. All 280 forecast member values
+reproduce within 4.13e-13 cubic metres per second. The source is the archived
+12 UTC seven-member forecast. Native hours are grouped by the origin-date
+index, and log1p discharge is geometrically averaged within each member/group.
+The perturbed members' final group ends at forecast hour 204 and is partial.
+Only this declared support is allowed; missing members/other incomplete groups
+are not silently filled. This addition is separate from the later UTC-input
+study and does not establish a complete UTC daily aggregation.
+
+The single-product truncated-normal EMOS specification is unchanged. The
+multimodel extension uses separate product means and sample variances in
+location and variance regressions, so member counts do not implicitly set
+product weights. Nonnegative slopes and positive variance intercepts are
+estimated independently for each origin and lead. Each fit uses the preceding
+365 issue days, issues before the origin, targets through the origin, matching
+product families and at least 100 cases. Multimodel training intersects both
+products' eligible cases. The evaluated outcomes do not enter fitting.
+
+Execution and results
+---------------------
+Forty NWM and forty multimodel fits passed; all 520 optimizer starts converged.
+NWM fits use 198--365 training cases; multimodel fits use 162--364. The maximum
+scaled projected gradient is 1.289e-5. No artificial numerical safety boundary
+is active. One multimodel fit legitimately sets the NWM spread slope to zero.
+
+The eight-day transformed-scale quantile-grid CRPS values are:
+  N-U-T1              0.25613
+  exAL-M-T1           0.29926
+  Multimodel EMOS     0.32718
+  GloFAS EMOS         0.44450
+  NWM EMOS            0.47501
+
+Multimodel EMOS improves on exAL-M-T1 at three origins but has a larger pooled
+score. Its 95% interval coverage is 33/40, compared with exAL-M-T1's 29/40 and
+NWM EMOS's 27/40. These descriptive results are not significance tests.
+
+NWM-based EMOS has large discharge-scale tail scores. The exact scores of the
+retained 2,000-point empirical distributions are 18.98336 (multimodel) and
+815.60231 (NWM). The independent review traces this to fitted spread effects
+and broad transformed-normal tails, amplified by exponentiation. It also
+quantifies sensitivity to the number of tail grid points. The manuscript states
+that these discharge scores describe the retained finite representations,
+rather than exact CRPS integrals for the continuous transformed distribution.
+No clipping or evaluation-dependent parameter changes were made.
+
+Authority and portable replay
+-----------------------------
+config/publication_authority.json selects the additive successor bundle:
+  artifacts/emos_comparison_revision/
+Its parent_authority.json and parent_presentation/ retain the previous Gaussian
+release's numerical, Monte Carlo and presentation proof. Every original method
+row remains present. Historical artifact bundles are not rewritten.
+
+Validate all score grids, training sets, numerical summaries, inherited rows,
+source hashes, presentation and parent evidence without fitting:
+  python3 -B scripts/promote_emos_comparisons.py --check
+  python3 -B scripts/compact_publication.py --check
+  python3 -B scripts/publication_package.py --check
+
+Validate the portable fitting inputs without starting a fit:
+  Rscript --vanilla artifacts/emos_comparison_revision/portable_replay/scripts/build_emos_nwm_multimodel.R --replay-bundle artifacts/emos_comparison_revision/source_export --validate-only
+
+To repeat these 80 small EMOS fits, replace --validate-only with
+--output-root NEW_EMPTY_OUTPUT. Original heavy archives and absolute paths are
+not required: bound roles resolve to snapshots in source_export. Native NWM
+re-extraction separately requires the pinned scalar forecast archive.
+
+The original execution sources and the later portable replay source freeze are
+both retained. independent_review/ contains the separate SciPy/CDF integration
+review and its exact code and environment. Lead and calendar-group summaries
+compare all methods on matched eight-day cases, retaining case/origin counts
+and climatology denominators. October--April has four origins; May--September
+has one, so this is a descriptive calendar split.
+
+Presentation
+------------
+The aggregate and origin CRPS, predictive intervals, exact-score sensitivity,
+discharge-scale score tables and reliability graphic include both new methods.
+The four-model 28-day quantile-loss table keeps its original values. A separate
+appendix table compares all methods' eight-day quantile losses. Appendix A
+specifies the NWM reduction; Appendix C specifies the estimation. All material
+is part of the single article PDF, with local cross-references.
+
+Before publishing, compile and inspect the complete article, run the live
+Overleaf ancestry check, and use a normal pull-request merge. Corrected-2 is
+outside this revision. The background weather-input qualification continues
+separately; it does not replace these article inputs or launch Bayesian fits.
+
+Final release verification
+--------------------------
+The complete article regression suite passes 195 tests. The sealed scientific
+authority, current compact tables, publication inventory and unchanged synthesis
+figures all pass their independent checks. The reviewed 34-page PDF has stable
+labels and no unresolved citations/references or BibTeX warnings. Its three-page
+increase adds the new model definitions, precise input support and full common-
+horizon quantile comparison. The title-page class warnings match the 31-page
+parent and render correctly. docs/emos_comparison_release.json binds the PDF,
+all compiled sources, additional validator/test sources and verification logs.
+The workflow implementation is merged in Project1 pull request 21.

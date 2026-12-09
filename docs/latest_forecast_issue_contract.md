@@ -1,23 +1,27 @@
-# Latest Forecast Issue Contract
+# Forecast issue and daily-member definition
 
-This note documents the manuscript-facing HE-7 forecast-issuance protocol.
+The current NWM convention is specified and numerically qualified by
+`artifacts/emos_comparison_revision/` and Appendix A of the article. Its archived
+seven-member forecasts use the 12 UTC cycle. Labelled lead h groups native
+forecast hours in [24h, 24(h+1)) using the origin date as the index. Within each
+member, log1p discharge is geometrically averaged; the physical-scale member
+value is then exp(y)-1. The six perturbed members' eighth group ends at hour 204
+and has partial temporal support. Exact hourly or three-hourly point counts are
+retained. All 280 current article values reproduce under this definition.
 
-At each rolling-origin cutoff, the revised article uses the latest forecast
-products available at that origin. GloFAS contributes the daily issue associated
-with the cutoff. NWS/NWM contributes the most recent available issuance for each
-target time and ensemble member, after which the retained hourly values are
-aggregated to daily resolution.
+The owner explicitly chose this matched-input convention for the added NWM and
+multimodel EMOS comparisons. All methods use the same NWM member values. The
+article does not describe these groups as complete UTC daily means or as an
+arithmetic daily average. The future actual-UTC input study is separate.
+GloFAS continues to use the daily issue associated with each origin.
 
-Older forecast issuances are not averaged into the publication forecast
-matrices. The historical `weighted_daily` file names that remain in some
-workflow manifests are compatibility aliases for latest-issue member matrices.
+The earlier HE-7 note and immutable companion
+`artifacts/latest_forecast_issue/latest_forecast_issue_manifest.json` documented
+that the historical `weighted_daily` aliases equal the retained member
+matrices. That byte-identity evidence remains valid and is preserved. Its
+original general description of latest hourly target/member selection is
+superseded by the more precise NWM archive qualification above; alias equality
+alone did not establish the source-cycle timing or aggregation formula.
 
-Machine-readable companion:
-
-- `artifacts/latest_forecast_issue/latest_forecast_issue_manifest.json`
-
-The workflow repository contains the executable validator and runtime alias
-audit helper for this contract. The latest local alias audit checked the five
-publication cutoffs for both NWS and GloFAS and found that the legacy
-`*_weighted_daily.csv` aliases are byte-identical to the corresponding
-member-level forecast matrices.
+See `docs/emos_comparison_revision.txt` for the current authority, source
+receipts and portable reproduction commands.

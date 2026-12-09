@@ -1,0 +1,174 @@
+{
+  "kind": "independent_exported_emos_statistical_review",
+  "status": "passed_with_reported_tail_limitation",
+  "fits_reviewed": 80,
+  "training_rows_reviewed": 23594,
+  "minimum_training_cases": 162,
+  "all_training_case_sets_reconstructed": true,
+  "all_targets_mature_by_cutoff_date": true,
+  "all_training_issues_precede_cutoff": true,
+  "all_family_filters_match_current_origin": true,
+  "all_input_and_snapshot_hashes_unchanged": true,
+  "max_training_predictor_error": 8.881784197001252e-16,
+  "max_training_objective_error": 2.7755575615628914e-16,
+  "max_R_vs_scipy_quantile_error_log1p": 3.730349362740526e-13,
+  "max_score_reconstruction_error": 9.313225746154785e-10,
+  "independent_CDF_quadrature_cases": 35,
+  "max_R_analytic_vs_CDF_integral_error": 1.3280487820566123e-12,
+  "tail_diagnostics": [
+    {
+      "origin_date": "2021-01-23",
+      "lead_day": 5,
+      "model": "EMOS-NWM",
+      "mu": 0.8229741309048572,
+      "sigma": 6.27940175218859,
+      "c": 0.0022086847764329,
+      "d_N": 46.05675398765703,
+      "current_member_variance": 0.8560889395544328,
+      "training_member_variance_median_q95_max": [
+        0.0,
+        9.481025365135384e-05,
+        0.0505100701093975
+      ],
+      "full_original_scale_TN_CRPS_CDF_integral": 24491.766288152885,
+      "fixed_parameter_grids": [
+        {
+          "grid_points": 2000,
+          "exact_ECDF_CRPS": 17041.89404537715,
+          "grid_check_loss": 19748.874688344295,
+          "largest_quantile_cms": 5990809413.348001
+        },
+        {
+          "grid_points": 20000,
+          "exact_ECDF_CRPS": 22005.15594150126,
+          "grid_check_loss": 23276.748630545928,
+          "largest_quantile_cms": 226048357860.87515
+        },
+        {
+          "grid_points": 200000,
+          "exact_ECDF_CRPS": 23864.87219761312,
+          "grid_check_loss": 24260.125691801277,
+          "largest_quantile_cms": 5613394636663.508
+        }
+      ]
+    },
+    {
+      "origin_date": "2021-12-21",
+      "lead_day": 2,
+      "model": "EMOS-NWM",
+      "mu": 0.9957459801041588,
+      "sigma": 6.146979436716487,
+      "c": 0.0006749858189084,
+      "d_N": 159.98814272040264,
+      "current_member_variance": 0.2361717597761568,
+      "training_member_variance_median_q95_max": [
+        0.0,
+        0.00235931898542479,
+        0.2271388235273302
+      ],
+      "full_original_scale_TN_CRPS_CDF_integral": 18826.218684962765,
+      "fixed_parameter_grids": [
+        {
+          "grid_points": 2000,
+          "exact_ECDF_CRPS": 13612.37058378663,
+          "grid_check_loss": 15621.265443584583,
+          "largest_quantile_cms": 4346209600.974283
+        },
+        {
+          "grid_points": 20000,
+          "exact_ECDF_CRPS": 17166.59377456084,
+          "grid_check_loss": 18052.277137774323,
+          "largest_quantile_cms": 152618714802.45358
+        },
+        {
+          "grid_points": 200000,
+          "exact_ECDF_CRPS": 18426.252860732377,
+          "grid_check_loss": 18686.780745913926,
+          "largest_quantile_cms": 3553296352990.3643
+        }
+      ]
+    },
+    {
+      "origin_date": "2022-12-25",
+      "lead_day": 6,
+      "model": "EMOS-NWM",
+      "mu": 2.265766041707369,
+      "sigma": 4.903973823368662,
+      "c": 0.0090716505533699,
+      "d_N": 30.6271402835154,
+      "current_member_variance": 0.7849210663220421,
+      "training_member_variance_median_q95_max": [
+        3.382788484526382e-08,
+        0.005593329350779995,
+        0.3626625407009297
+      ],
+      "full_original_scale_TN_CRPS_CDF_integral": 1832.2759150172287,
+      "fixed_parameter_grids": [
+        {
+          "grid_points": 2000,
+          "exact_ECDF_CRPS": 1663.9358465037658,
+          "grid_check_loss": 1766.5444489873066,
+          "largest_quantile_cms": 166714209.45548138
+        },
+        {
+          "grid_points": 20000,
+          "exact_ECDF_CRPS": 1798.0089733827626,
+          "grid_check_loss": 1823.4496200324816,
+          "largest_quantile_cms": 2943031094.2646713
+        },
+        {
+          "grid_points": 200000,
+          "exact_ECDF_CRPS": 1826.7606805232354,
+          "grid_check_loss": 1831.3595992409528,
+          "largest_quantile_cms": 37069415277.402054
+        }
+      ]
+    },
+    {
+      "origin_date": "2021-12-21",
+      "lead_day": 2,
+      "model": "EMOS-MULTI",
+      "mu": 1.3238476412117914,
+      "sigma": 4.61976310957323,
+      "c": 0.000483205207732,
+      "d_N": 81.60595284618324,
+      "current_member_variance": 0.2361717597761568,
+      "training_member_variance_median_q95_max": [
+        0.0,
+        0.00415443152517014,
+        0.2271388235273302
+      ],
+      "full_original_scale_TN_CRPS_CDF_integral": 458.9928060167712,
+      "fixed_parameter_grids": [
+        {
+          "grid_points": 2000,
+          "exact_ECDF_CRPS": 430.22718906802766,
+          "grid_check_loss": 449.5571054561032,
+          "largest_quantile_cms": 28100573.68464402
+        },
+        {
+          "grid_points": 20000,
+          "exact_ECDF_CRPS": 453.76015285267204,
+          "grid_check_loss": 457.9116471901294,
+          "largest_quantile_cms": 413081646.00005686
+        },
+        {
+          "grid_points": 200000,
+          "exact_ECDF_CRPS": 458.22498592431657,
+          "grid_check_loss": 458.8957444036725,
+          "largest_quantile_cms": 4440840083.695156
+        }
+      ]
+    }
+  ],
+  "tail_interpretation": "Large d_N learned from mostly tiny historical member variances produces broad log1p-scale TN forecasts for dispersed issue ensembles; exponentiation amplifies the upper tail. Reported 2000-point scores are exact for those finite ECDFs, not exact integrals for the continuous transformed distribution. Finer-grid diagnostics changed no model parameters, selected methods or article scores.",
+  "no_future_verification_outcomes_in_exported_training_pairs": true,
+  "new_model_fits_started_by_this_review": 0,
+  "review_script": {
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/independent_emos_review.py",
+    "sha256": "071e7aec1c6d8ee0f33765564cfa0a23bde9d061696b374beedd7528495a00b5"
+  },
+  "source_manifest_sha256": "05429ca1ffb333c2c1ff1b6cb699d804feff8ee88d92c48e5803d45e9d0653c9",
+  "parameters_sha256": "dfe3d16c0aa511ed105ff944ef9a832231567ae379362c07595687d895ba171b",
+  "training_pairs_sha256": "8335226f111218f693431abfe583f360681558e3e19283ad16271bdfebdb4d38"
+}

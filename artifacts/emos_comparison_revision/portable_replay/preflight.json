@@ -1,0 +1,9 @@
+{
+  "status": "preflight_passed",
+  "source_mode": "portable_role_resolved_snapshots",
+  "eligible_fits": 80,
+  "minimum_training_cases": 162,
+  "source_hashes_verified": 21,
+  "fits_started": 0,
+  "output_written": false
+}

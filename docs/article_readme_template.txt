@@ -6,7 +6,7 @@ This repository is the submission-facing freeze of the revised manuscript, its m
 
 - `wileyNJD-APA.tex`: the complete article and only Overleaf root
 - `appendices.tex`: Appendices A--D, included in the article before its single bibliography
-- `wileyNJD-APA.pdf`: locally reviewed complete article PDF (not versioned)
+- `docs/emos_comparison_release.json`: current reviewed PDF location, source hashes and validation record
 - `PUBLICATION_PACKAGE.json`: authoritative inventory of the article, its main/appendix scopes and submitted assets
 - `docs/compact_publication.txt`: editorial dispositions, bounded regeneration and validation
 - `docs/presentation_revision.txt`: current presentation, uncertainty and table revisions
@@ -37,6 +37,23 @@ Authority promotion is workflow-first. This article repo snapshots the promoted
 manifest, generated tables, and figures after the workflow overlay and
 validators pass.
 
+## NWM and multimodel EMOS comparisons
+
+The current authority adds eight-day EMOS--NWM and multimodel EMOS to every
+existing result. `artifacts/emos_comparison_revision/` preserves the complete
+Gaussian parent proof, original presentation snapshots, compact fitting inputs,
+80 new fits and independently replayed scores. No Bayesian forecast is changed.
+See `docs/emos_comparison_revision.txt` for preprocessing, interpretation and
+portable fitting/scoring commands.
+
+Validate the current authority before publication:
+
+```sh
+python3 -B scripts/promote_emos_comparisons.py --check
+python3 -B scripts/compact_publication.py --check
+python3 -B scripts/publication_package.py --check
+```
+
 ## Directory roles
 
 - `Figures/`: manuscript-facing figures, appendix cutoff panels, and cutoff-wide forecast/synthesis figure families
@@ -65,7 +82,10 @@ fits models, produces forecasts or changes scores.
 The active inventory describes what readers receive; the older
 `MANUSCRIPT_ASSET_MANIFEST.json` retains the original scientific lineage.
 
-For the earlier additive saved-output revision, the retained commands are:
+The earlier saved-output validator remains unchanged and checks its historical
+presentation. Run these retained commands from the pre-EMOS release checkout;
+the current release uses `promote_emos_comparisons.py --check` above and preserves
+the historical figure in its parent-presentation snapshot:
 
 ```bash
 python3 -B scripts/no_refit_revision.py --check

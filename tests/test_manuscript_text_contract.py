@@ -14,6 +14,18 @@ from check_wiley_submission_requirements import check_document
 
 
 class ManuscriptTextContractTests(unittest.TestCase):
+    def test_qualified_nwm_definition_requires_body_and_temporal_support(self) -> None:
+        from manuscript_text_contract import publication_text_checks
+        main='GloFAS issues daily forecasts. NWM uses origin-date lead groups and transformed subdaily averages; the appendix gives time indexing and temporal support.'
+        appendix='The 12 UTC cycle uses the origin date, a geometric average and an eighth group covering 192 to 204 hours rather than a complete daily group.'
+        checks={name:ok for name,ok,_ in publication_text_checks(main,appendix,qualified_nwm=True)}
+        self.assertTrue(checks['main:forecast_issuance']);self.assertTrue(checks['appendix:nwm_temporal_support'])
+        legacy='GloFAS and NWS use the latest issuance for each member before daily aggregation.'
+        changed={name:ok for name,ok,_ in publication_text_checks(legacy,appendix,qualified_nwm=True)}
+        self.assertFalse(changed['main:forecast_issuance'])
+        changed={name:ok for name,ok,_ in publication_text_checks(main,appendix.replace('rather than a complete daily group',''),qualified_nwm=True)}
+        self.assertFalse(changed['appendix:nwm_temporal_support'])
+
     def test_comments_cannot_satisfy_a_scientific_or_label_check(self) -> None:
         text = 'Active forecast discussion. % CRPS\n% \\label{sec:data}'
         self.assertFalse(has_concepts(text, 'CRPS'))

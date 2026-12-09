@@ -1,0 +1,15 @@
+{
+  "accepted_cases": 80,
+  "grid_values": 160000,
+  "horizon_days": 8,
+  "intervals_reproduced": true,
+  "kind": "emos_nwm_multimodel_extension",
+  "methods": [
+    "EMOS-NWM",
+    "EMOS-MULTI"
+  ],
+  "parent_manifest_sha256": "72cb0b0761a62106d4bb7d4bd1ec8f660e03736fd0cfc53f519f926bf4122428",
+  "quantiles_reproduced": true,
+  "scoring_reproduced": true,
+  "state": "validated"
+}

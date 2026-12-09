@@ -1,0 +1,87 @@
+{
+  "absent_issues": [
+    "2020-03-12",
+    "2020-11-14"
+  ],
+  "all_eight_leads_eligible_origins": 1054,
+  "archive": {
+    "bytes": 166592726,
+    "hash_verified_before_and_after": true,
+    "native_pairs_scanned": 1832084,
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd/data/recovery_bootstrap/muscat_backup_20260406/results.pkl",
+    "selected_native_points": 1117006,
+    "sha256": "34bf8c085190afcde6afd71a70f2644eb904f923a42d48f624cf86b94159b947"
+  },
+  "complete_origin_lead_rows": 7396,
+  "contract": {
+    "aggregation_scale": "reference_log_log1p_cms",
+    "allow_reference_partial_day8": true,
+    "cycle_policy": "require_one_source_cycle_per_issue; preserve_source_cycle_in_outputs",
+    "daily_aggregation": "equal_mean_of_native_valid_hour_values_on_declared_scale_then_inverse",
+    "members": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "operational_reach_id_declared": 17684066,
+    "predictor_transform": "log1p_of_each_reduced_member_cms_then_ensemble_mean_and_sample_variance",
+    "reach_identity_basis": "existing recovery registry; source scalar dictionary has no reach field",
+    "source_edition_or_publication_qualification_inferred": false,
+    "time_policy": "reference_date_only",
+    "valid_hour_interval": "target_date 00:00 inclusive to next 00:00 exclusive",
+    "variance_denominator": 6
+  },
+  "created_utc": "2026-12-09T01:39:01.634770+00:00",
+  "cutoffs": [
+    "2021-01-23",
+    "2021-11-12",
+    "2021-12-21",
+    "2022-05-11",
+    "2022-12-25"
+  ],
+  "eligible_origin_lead_rows": 8453,
+  "extractor": {
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/nwm_preparation_sources_r01/prepare_emos_nwm_features.py",
+    "sha256": "a845dc2ff651b740cce90571cae2015e5b234ac59805a8b8e628485f342adc1b"
+  },
+  "issues_present": 1065,
+  "issues_requested": 1067,
+  "kind": "bounded_emos_nwm_predictor_preparation",
+  "model_fits_started": 0,
+  "native_parser": {
+    "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/nwm_preparation_sources_r01/origin_bundle_nwm.py",
+    "sha256": "603e72cca0e5a5edbdccfded2ae6724c07e0fdaa075af6d65ed5668937549d41"
+  },
+  "outcome_data_accessed": false,
+  "outputs": {
+    "nwm_daily_coverage.csv": {
+      "bytes": 4679012,
+      "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01/nwm_daily_coverage.csv",
+      "rows": 59752,
+      "sha256": "144f454ae6adfb38cf373a13df5246ec6c8dd975401971a3d1a89c638f2e710a"
+    },
+    "nwm_features.csv": {
+      "bytes": 875939,
+      "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01/nwm_features.csv",
+      "rows": 8536,
+      "sha256": "a7cc6c65b6d8d8c44533d3cb83ed89b980a3d1dcdff549128552073e4420e399"
+    },
+    "nwm_members_daily.csv": {
+      "bytes": 1582819,
+      "path": "/data/muscat_data/jaguir26/project1_ucsc_phd_runtime/emos_nwm_multimodel_20261208_r01/inputs/nwm_features_r01/nwm_members_daily.csv",
+      "rows": 8536,
+      "sha256": "ce8aabe4146d4521b20816fcad000b7879b3d7cda756df3906ba17d8592f6aa8"
+    }
+  },
+  "policy_adopted": false,
+  "reference_inputs_replaced": false,
+  "retention_limit_bytes": 67108864,
+  "schema_version": 1,
+  "total_origin_lead_rows": 8536,
+  "training_case_eligibility": "downstream: outcome observed by cutoff, lead-specific, same declared operational version and common-product support",
+  "training_days": 365
+}
